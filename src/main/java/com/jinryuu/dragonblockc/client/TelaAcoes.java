@@ -50,7 +50,7 @@ class TelaAcoes extends Screen {
         l.add(new Acao(I18n.format("dragonblockc.racial." + ClienteEstado.raca), 15, false, ClienteEstado.recargaRacial <= 0, acao(PacoteAcao.RACIAL)));
         l.add(new Acao(t("descer"), 19, false, f != null, acao(PacoteAcao.FORMA_DESCER)));
         l.add(opcao("protecao", 0, Ficha.PROTECAO, Habilidade.PROTECAO));
-        l.add(opcao("punho", 1, Ficha.PUNHO, Habilidade.PUNHO));
+        l.add(opcao("punho", 1, Ficha.PUNHO, ClienteEstado.hab(Habilidade.PUNHO) > 0 ? Habilidade.PUNHO : Habilidade.INFUSAO));
         l.add(new Acao(t("turbo"), 4, ClienteEstado.op(Ficha.TURBO), true, acao(PacoteAcao.TURBO)));
         l.add(new Acao(t("teleporte"), 22, false, ClienteEstado.hab(Habilidade.TELEPORTE) > 0, () -> PacoteComando.enviar(Tipo.TELEPORTE, Teclas.companheiro(), 0)));
         l.add(new Acao(t("disparar"), 17, false, true, acao(PacoteAcao.DISPARAR)));
@@ -64,7 +64,7 @@ class TelaAcoes extends Screen {
         por("formas", l);
 
         l = new ArrayList<>();
-        for (int i : TelaTecnicas.liberadas()) { int q = i; l.add(new Acao(TelaTecnicas.nome(i), 100 + i, ClienteEstado.tecnica == i, true, () -> PacoteComando.enviar(Tipo.TECNICA, q, 0))); }
+        for (int i : TelaTecnicas.liberadas()) { int q = i; l.add(new Acao(TelaTecnicas.nome(i), 1000 + i, ClienteEstado.tecnica == i, true, () -> PacoteComando.enviar(Tipo.TECNICA, q, 0))); }
         por("tecnicas", l);
 
         l = new ArrayList<>();
@@ -80,7 +80,8 @@ class TelaAcoes extends Screen {
 
         l = new ArrayList<>();
         l.add(abre(TelaDbc.FICHA, -1)); l.add(abre(TelaDbc.HABILIDADES, -2)); l.add(abre(TelaDbc.TECNICAS, -3)); l.add(abre(TelaDbc.SAGA, -7));
-        l.add(abre(TelaDbc.TREINO, -6)); l.add(abre(TelaDbc.GRUPO, -4)); l.add(abre(TelaDbc.AJUSTES, -9)); l.add(abre(TelaDbc.AJUDA, -8));
+        l.add(abre(TelaDbc.TREINO, -6)); l.add(abre(TelaDbc.GRUPO, -4)); l.add(new Acao(I18n.format("dragonblockc.espacos"), 200, false, true, () -> PacoteComando.enviar(Tipo.ESPACOS, 0, 0))); l.add(abre(TelaDbc.AJUDA, -8));
+        l.add(abre(TelaDbc.AJUSTES, -9));
         por("menus", l);
         pagina = Math.floorMod(pagina, paginas.size());
     }
@@ -157,9 +158,10 @@ class TelaAcoes extends Screen {
         com.mojang.blaze3d.systems.RenderSystem.popMatrix();
     }
 
-    /** 0 a 31 icons4 (estados), negativos icons3 (paginas), 100+ tecnica. */
+    /** 0 a 31 icons4 (estados), negativos icons3 (paginas), 200 espacos extras, 1000+ tecnica. */
     private static void desenho(int i, int x, int y, float a) {
-        if (i >= 100) { net.minecraft.client.gui.AbstractGui.fill(x + 1, y + 1, x + 14, y + 14, 0xFF202838); TelaTecnicas.icone(TelaTecnicas.golpe(i - 100), x + 3, y + 3); return; }
+        if (i == 200) { Gui.usar("icons3"); Gui.cor(0xFFFFFF, a); Gui.parte(x, y, 16, 0, 16, 16); Gui.normal(); return; }
+        if (i >= 1000) { net.minecraft.client.gui.AbstractGui.fill(x + 1, y + 1, x + 14, y + 14, 0xFF202838); TelaTecnicas.icone(TelaTecnicas.golpe(i - 1000), x + 3, y + 3); return; }
         Gui.usar(i < 0 ? "icons3" : "icons4");
         Gui.cor(0xFFFFFF, a);
         if (i < 0) Gui.parte(x, y, -i * 16, 0, 16, 16); else Gui.parte(x, y, i % 16 * 16, i / 16 * 16, 16, 16);

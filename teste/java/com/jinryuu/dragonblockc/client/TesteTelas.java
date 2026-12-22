@@ -20,6 +20,11 @@ public class TesteTelas {
     public static void personagem(int raca) { TelaPersonagem t = new TelaPersonagem(); mc.displayGuiScreen(t); for (int i = 0; i < raca; i++) t.mouseClicked(t.children().isEmpty() ? 0 : ((net.minecraft.client.gui.widget.Widget) t.children().get(1)).x + 2, ((net.minecraft.client.gui.widget.Widget) t.children().get(1)).y + 2, 0); }
     public static void nave() { TelaNave.abrir(); }
     public static void desejos() { TelaDesejos.abrir(0, false, 1, new java.util.ArrayList<>()); }
+    public static void porunga() { TelaDesejos.abrir(0, true, 3, new java.util.ArrayList<>()); }
+    public static void mirar() { Mira.soltar(); mc.player.rotationPitch = 0; for (net.minecraft.entity.Entity e : mc.world.getAllEntities()) if (e instanceof com.jinryuu.dragonblockc.LutadorEntity) mc.player.lookAt(net.minecraft.command.arguments.EntityAnchorArgument.Type.EYES, e.getEyePosition(1)); Mira.alternar(mc.player); System.out.println("TESTE MIRA " + Mira.alvo()); }
+    public static void desenhoMira(int i) { Ajustes.mudar(Ajustes.MIRA, i); }
+    /** Aperta o n-esimo botao sem texto. */
+    public static void sinal(int n) { int k = 0; for (net.minecraft.client.gui.IGuiEventListener w : mc.currentScreen.children()) if (w instanceof Botao && ((Botao) w).getMessage().isEmpty() && k++ == n) { ((Botao) w).mouseClicked(((Botao) w).x + 2, ((Botao) w).y + 2, 0); return; } }
     public static void hud(int e, int c) { Ajustes.mudar(Ajustes.ENERGIA, e); Ajustes.mudar(Ajustes.CORPO, c); }
     public static void scouter() { Scouter.trocar(mc); }
     public static void voar() { Voo.tecla(mc.player); }

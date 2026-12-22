@@ -83,7 +83,8 @@ public class TecnicasKi {
         escolher(p, i);
     }
 
-    private static boolean serve(PlayerEntity p, Tecnica t) { return (!t.premio() || premios(p).getBoolean(t.id)) && t.pontos <= CoreDados.totalPontos(p) && t.serve(CoreDados.raca(p)); }
+    /** Aprendida com um mestre (ou ganha), vale para qualquer raca e com quaisquer pontos. */
+    public static boolean serve(PlayerEntity p, Tecnica t) { return premios(p).getBoolean(t.id) || !t.premio() && t.pontos <= CoreDados.totalPontos(p) && t.serve(CoreDados.raca(p)); }
 
     /** Primeiro as do jogo, depois as criadas; d = 1 avanca, -1 volta. */
     public static void proxima(ServerPlayerEntity p, int d) {
@@ -94,7 +95,7 @@ public class TecnicasKi {
         escolher(p, l.get(i));
         if (l.get(i) != 0) return;
         for (Tecnica t : Tecnica.values()) {
-            if (t.premio() || t.pontos <= CoreDados.totalPontos(p) || !t.serve(CoreDados.raca(p))) continue; // mostra a proxima a liberar quando a lista da a volta
+            if (t.premio() || serve(p, t) || t.pontos <= CoreDados.totalPontos(p) || !t.serve(CoreDados.raca(p))) continue; // mostra a proxima a liberar quando a lista da a volta
             p.sendStatusMessage(nome(p, 0).appendSibling(new TranslationTextComponent("dragonblockc.tecnica.proxima", t.pontos)), true);
             break;
         }

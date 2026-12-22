@@ -42,6 +42,8 @@ class Roteiro {
         for (int r : new int[]{3, 6, 7}) { int q = r; tela("01_criacao_raca" + q, () -> TesteTelas.personagem(q)); }
         passo(5, "confirma raca", () -> { mc.displayGuiScreen(null); Visual v = new Visual(); v.raca = 1; v.cabelo = 3; Rede.CANAL.sendToServer(new PacotePersonagem(v)); cmd("gamerule doDaylightCycle false"); cmd("time set 6000"); cmd("weather clear 100000"); cmd("gamerule doMobSpawning false"); });
         passo(40, "pontos", () -> { noServidor(() -> { for (int k = 0; k < 6; k++) CoreDados.setAttr(eu(), k, 400); CoreDados.setTp(eu(), 100000); CoreRegras.aplicarVida(eu()); eu().setHealth(200); CoreDados.setKi(eu(), CoreRegras.kiMax(eu()) * 7 / 10); Rede.sincronizar(eu()); }); mc.gameSettings.thirdPersonView = 0; });
+        novo();
+        if (RAPIDO) return;
         passo(100, "loc", () -> mc.player.sendChatMessage("/dbc loc"));
         passo(30, "foto loc", () -> { mc.displayGuiScreen(new net.minecraft.client.gui.screen.ChatScreen("")); });
         passo(10, "foto loc", () -> foto("02_loc"));
@@ -120,4 +122,53 @@ class Roteiro {
         passo(20, "saga final", () -> TesteTelas.pagina(7)); passo(20, "foto", () -> foto("28_saga_fim"));
     }
     static int voltas; static double vx;
+    static final boolean RAPIDO = true;
+    static net.minecraft.item.Item item(String n) { return net.minecraftforge.registries.ForgeRegistries.ITEMS.getValue(new net.minecraft.util.ResourceLocation("dragonblockc", n)); }
+    static void traz(String skin, int alin) {
+        passo(5, "traz " + skin, () -> { mc.displayGuiScreen(null); noServidor(() -> {
+            for (LutadorEntity x : eu().world.getEntitiesWithinAABB(LutadorEntity.class, eu().getBoundingBox().grow(40))) x.remove();
+            CoreDados.dados(eu()).putInt("alinhamento", alin); Rede.sincronizar(eu());
+            LutadorEntity l = ModEntidades.LUTADOR.get().create(eu().world); l.vestir(skin); l.comoMorador(); l.fixar(eu().getPosition()); l.setPosition(eu().getPosX() + 1, eu().getPosY(), eu().getPosZ() + 3); eu().world.addEntity(l); }); });
+        passo(20, "fala " + skin, () -> noServidor(() -> { for (LutadorEntity x : eu().world.getEntitiesWithinAABB(LutadorEntity.class, eu().getBoundingBox().grow(12))) x.processInteract(eu(), net.minecraft.util.Hand.MAIN_HAND); }));
+        passo(20, "foto " + skin, () -> foto("30_" + skin + "_" + alin));
+    }
+    static void aperta(String b, String f) { passo(3, "aperta " + b, () -> diz("BOTAO " + b + " " + TesteTelas.botao(b) + " tela " + (mc.currentScreen == null ? "fechada" : mc.currentScreen.getClass().getSimpleName()))); passo(14, "foto " + f, () -> foto("31_" + f)); }
+    static void estado(String o) { passo(5, "estado", () -> noServidor(() -> diz("ESTADO " + o + " tp=" + CoreDados.tp(eu()) + " raca=" + CoreDados.raca(eu()) + " attr0=" + CoreDados.attr(eu(), 0) + " medit=" + Habilidade.MEDITACAO.nivel(eu()) + " premios=" + TecnicasKi.premios(eu()) + " dados=" + CoreDados.dados(eu()).getBoolean("semCauda") + CoreDados.dados(eu()).getBoolean("majin") + " alin=" + Ficha.alinhamento(eu()) + " kg=" + com.jinryuu.dragonblockc.mundo.Gravidade.peso(eu()) + " g=" + CoreDados.dados(eu()).getInt("gravidade") + " dim=" + eu().dimension + " inv=" + eu().inventory.mainInventory.stream().filter(x -> !x.isEmpty()).map(x -> x + "" + (x.hasTag() ? x.getTag() : "")).collect(java.util.stream.Collectors.toList())))); }
+    /** Etapa 10, segunda parte: janelas dos mestres, espacos extras, gravidade, receitas, desejos, nave e mira. */
+    static void novo() {
+        for (int k = 1; k <= 16; k++) { }
+        passo(5, "limpa", () -> noServidor(() -> { eu().inventory.clear(); CoreDados.setTp(eu(), 3000); Rede.sincronizar(eu()); }));
+        traz("kami", 80); aperta("Aprender hab", "kami_hab"); aperta("Medit", "kami_hab2"); aperta("<", "kami_volta"); aperta("Pedir um peso", "kami_peso"); aperta("Camiseta", "kami_peso2"); aperta("Cortar", "kami_cauda"); aperta("Sim", "kami_cauda2");
+        estado("kami"); aperta("Fazer a cauda", "kami_cresce"); aperta("Sim", "kami_cresce2");
+        traz("goku", 50); aperta("Aprender t", "goku_tec"); passo(3, "compra", () -> diz("BOTAO TP " + TesteTelas.botao("TP"))); passo(14, "foto", () -> foto("31_goku_tec2")); aperta("<", "goku_volta"); aperta("Li", "goku_licao"); estado("goku");
+        traz("karin", 80); aperta("Pedir sementes", "karin_senzu"); aperta("Nuvem", "karin_nuvem"); traz("kaionorth", 60); aperta("Aprender t", "kaioh_tec"); traz("whis", 90); traz("guru", 60); traz("freeza1", 10); aperta("Aprender hab", "freeza_hab"); traz("cell3", 10); aperta("Aprender t", "cell_tec"); traz("cell3", 90);
+        traz("babidi", 40); aperta("Receber", "babidi"); aperta("Sim", "babidi2"); estado("babidi"); passo(5, "selo", () -> { mc.displayGuiScreen(null); mc.gameSettings.thirdPersonView = 2; }); passo(20, "selo", () -> foto("31_selo")); passo(3, "fim selo", () -> mc.gameSettings.thirdPersonView = 0);
+        traz("trunks1", 60); traz("gohan1", 60); traz("jin", 60); traz("piccolo1", 60); traz("vegeta2", 60); traz("master_roshi", 60); traz("chiaotzu_a", 60); traz("enma", 60);
+        passo(5, "morre", () -> noServidor(() -> { CoreDados.dados(eu()).putBoolean("morto", true); CoreDados.iniciarRecarga(eu(), "julgamento", 1200); Rede.sincronizar(eu()); }));
+        traz("enma", 80); aperta("Reencarnar", "enma_reencarna"); passo(215, "foto", () -> foto("31_enma_reencarna2")); aperta("N\u00e3o", "enma_volta"); passo(5, "vive", () -> noServidor(() -> { CoreDados.dados(eu()).putBoolean("morto", false); Rede.sincronizar(eu()); }));
+        // espacos extras
+        passo(5, "espacos", () -> { mc.displayGuiScreen(null); noServidor(() -> { com.jinryuu.dragonblockc.core.Espacos e = new com.jinryuu.dragonblockc.core.Espacos(eu()); eu().setGameType(GameType.SURVIVAL);
+            e.setInventorySlotContents(0, new ItemStack(item("weight_cape"))); e.setInventorySlotContents(1, new ItemStack(item("roupa_bodysuit1_chest") == net.minecraft.item.Items.AIR ? item("weight_shirt") : item("roupa_bodysuit1_chest"))); e.setInventorySlotContents(2, new ItemStack(item("scouter_red"))); e.setInventorySlotContents(3, new ItemStack(item("vanity_halo"))); e.setInventorySlotContents(4, new ItemStack(item("roupa_vegetas_legs"))); }); });
+        passo(20, "abre espacos", () -> com.jinryuu.dragonblockc.rede.PacoteComando.enviar(com.jinryuu.dragonblockc.rede.PacoteComando.Tipo.ESPACOS, 0, 0)); passo(20, "foto", () -> foto("32_espacos"));
+        passo(5, "veste", () -> { mc.displayGuiScreen(null); mc.gameSettings.thirdPersonView = 2; }); passo(25, "veste", () -> foto("32_vestido")); passo(3, "x", () -> mc.gameSettings.thirdPersonView = 1); passo(15, "x", () -> foto("32_vestido2")); passo(3, "x", () -> mc.gameSettings.thirdPersonView = 0); passo(110, "x", () -> foto("32_scouter"));
+        estado("espacos");
+        // gravidade
+        passo(5, "gravidade", () -> noServidor(() -> { eu().inventory.clear(); BlockPos b = eu().getPosition().add(2, 0, 0); eu().world.setBlockState(b, ModExtras.bloco("gravity_device").getDefaultState()); com.jinryuu.dragonblockc.mundo.GravidadeTile g = (com.jinryuu.dragonblockc.mundo.GravidadeTile) eu().world.getTileEntity(b); g.combustivel.setInventorySlotContents(0, new ItemStack(net.minecraft.item.Items.COAL, 5)); eu().world.getBlockState(b).onBlockActivated(eu().world, eu(), net.minecraft.util.Hand.MAIN_HAND, new BlockRayTraceResult(new Vec3d(b), net.minecraft.util.Direction.UP, b, false)); }));
+        passo(20, "foto", () -> foto("33_gravidade")); passo(3, "sobe", () -> { for (int k = 0; k < 4; k++) TesteTelas.sinal(1); }); aperta("Atualizar", "gravidade_fechou"); passo(60, "x", () -> { }); estado("gravidade");
+        passo(5, "reabre", () -> noServidor(() -> { BlockPos b = eu().getPosition().add(2, 0, 0); eu().world.getBlockState(b).onBlockActivated(eu().world, eu(), net.minecraft.util.Hand.MAIN_HAND, new BlockRayTraceResult(new Vec3d(b), net.minecraft.util.Direction.UP, b, false)); })); passo(20, "foto", () -> foto("33_gravidade2"));
+        passo(3, "tira", () -> { mc.displayGuiScreen(null); noServidor(() -> eu().world.removeBlock(eu().getPosition().add(2, 0, 0), false)); });
+        // ajuda, receitas, ajustes, desejos, nave
+        tela("34_ajuda0", () -> TesteTelas.ajuda(0)); aperta("Receitas", "receitas"); aperta("Roupas", "receitas_roupas"); aperta("Blocos", "receitas_blocos"); tela("34_ajuda1", () -> TesteTelas.ajuda(1)); tela("34_ajuda18", () -> TesteTelas.ajuda(18)); tela("34_habilidades", () -> TesteTelas.pagina(2));
+        tela("34_ajustes", () -> TesteTelas.pagina(9)); aperta("Tela", "ajustes2");
+        tela("35_shenron", TesteTelas::desejos); passo(3, "rola", () -> mc.currentScreen.mouseScrolled(0, 0, -1)); passo(8, "x", () -> foto("35_shenron2")); aperta("aura", "cores"); tela("35_porunga", TesteTelas::porunga);
+        tela("36_nave0", TesteTelas::nave); aperta("Ligar", "nave1"); passo(20, "x", () -> foto("36_nave2")); aperta("OK", "nave3"); aperta("Selecionar", "nave4");
+        // mira
+        for (int k = 1; k <= 6; k++) { int q = k; passo(5, "mira" + k, () -> { mc.displayGuiScreen(null); if (q == 1) TesteTelas.mirar(); TesteTelas.desenhoMira(q); }); passo(10, "foto", () -> foto("37_mira" + q)); }
+        passo(5, "acoes", TesteTelas::acoes); for (int k = 0; k < 7; k++) { int q = k; passo(3, "pagina", () -> TesteTelas.clicar(mc.currentScreen.width / 2.0, mc.currentScreen.height / 2.0)); passo(5, "x", () -> foto("38_acoes" + q)); }
+        // recomecar
+        traz("kami", 60); aperta("Recome", "recomecar"); aperta("Sim", "recomecar2"); passo(20, "foto", () -> foto("31_recomecar3")); estado("recomecar");
+        passo(5, "volta", () -> { mc.displayGuiScreen(null); Visual v = new Visual(); v.raca = 1; v.cabelo = 3; Rede.CANAL.sendToServer(new PacotePersonagem(v)); });
+        passo(30, "pontos", () -> noServidor(() -> { eu().setGameType(GameType.CREATIVE); eu().inventory.clear(); for (int k = 0; k < 6; k++) CoreDados.setAttr(eu(), k, 400); CoreDados.setTp(eu(), 100000); CoreRegras.aplicarVida(eu()); eu().setHealth(200); Rede.sincronizar(eu()); for (LutadorEntity x : eu().world.getEntitiesWithinAABB(LutadorEntity.class, eu().getBoundingBox().grow(40))) x.remove(); }));
+        estado("fim");
+    }
 }

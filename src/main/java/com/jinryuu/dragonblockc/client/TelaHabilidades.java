@@ -19,7 +19,7 @@ class TelaHabilidades extends TelaDbc {
         Habilidade[] h = Habilidade.values();
         for (int i = topo; i < Math.min(h.length, topo + LINHAS); i++) {
             int q = i, y = gt + 19 + (i - topo) * 10;
-            addButton(Botao.sinal(gl + 5, y, '+', false, b -> PacoteComando.enviar(PacoteComando.Tipo.HABILIDADE, q, 0)));
+            addButton(Botao.sinal(gl + 5, y, '+', false, b -> PacoteComando.enviar(PacoteComando.Tipo.HABILIDADE, q, 0))).active = ClienteEstado.hab(h[i]) > 0;
             addButton(Botao.sinal(gl + 241, y, '-', false, b -> {
                 if (certeza == q) { PacoteComando.enviar(PacoteComando.Tipo.ESQUECER, q, 0); certeza = -1; } else certeza = q;
             }).dica(t("dragonblockc.hab.esquecer")));
@@ -28,6 +28,13 @@ class TelaHabilidades extends TelaDbc {
             addButton(Botao.sinal(gl + 225, gt + 143, '^', false, b -> rolar(-1)));
             addButton(Botao.sinal(gl + 237, gt + 143, 'v', false, b -> rolar(1)));
         }
+    }
+
+    /** Quem ensina o primeiro nivel. */
+    private String mestres(Habilidade h) {
+        String s = "";
+        for (com.jinryuu.dragonblockc.core.Mestre m : com.jinryuu.dragonblockc.core.Mestre.values()) if (m.tem(h) && m.ensina(ficha().getInt("alin"))) s += (s.isEmpty() ? "" : ", ") + t("dragonblockc.npc." + m.npc);
+        return s.isEmpty() ? "-" : font.trimStringToWidth(s, 110);
     }
 
     private void rolar(int d) { topo = MathHelper.clamp(topo + d, 0, Math.max(0, Habilidade.values().length - LINHAS)); refazer(); }
@@ -42,6 +49,7 @@ class TelaHabilidades extends TelaDbc {
             int y = gt + 20 + (i - topo) * 10, n = ClienteEstado.hab(h[i]);
             escrever(t("dragonblockc.hab." + h[i].id) + " \u00a78" + n + "/" + h[i].maximo, gl + 18, y);
             if (n >= h[i].maximo) direita("\u00a71MAX", gl + 238, y);
+            else if (n == 0) direita("\u00a78" + mestres(h[i]), gl + 238, y);
             else direita((h[i].custo(n) <= ClienteEstado.tp ? "\u00a78" : "\u00a74") + "TP: " + Efeitos.curto(h[i].custo(n)) + (h[i].mente(n) > 0 ? (h[i].mente(n) <= mente ? " \u00a78" : " \u00a74") + "M: " + h[i].mente(n) : ""), gl + 238, y);
             if (em(mx, my, gl + 18, y - 1, 220, 10)) dica = certeza == i ? t("dragonblockc.hab.certeza") : t("dragonblockc.hab." + h[i].id + ".ajuda");
         }

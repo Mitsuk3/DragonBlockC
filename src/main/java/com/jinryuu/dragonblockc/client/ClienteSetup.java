@@ -55,6 +55,8 @@ public class ClienteSetup {
         RenderingRegistry.registerEntityRenderingHandler(ModEntidades.DRAGAO.get(), DragaoRenderer::new);
         RenderingRegistry.registerEntityRenderingHandler(ModEntidades.NUVEM.get(), NuvemRenderer::new);
         RenderingRegistry.registerEntityRenderingHandler(ModEntidades.KI.get(), KiRenderer::new);
+        net.minecraft.client.gui.ScreenManager.registerFactory(com.jinryuu.dragonblockc.Recipientes.EXTRAS.get(), TelaEspacos::new);
+        net.minecraft.client.gui.ScreenManager.registerFactory(com.jinryuu.dragonblockc.Recipientes.GRAVIDADE.get(), TelaGravidade::new);
         Teclas.registrar();
     }
 

@@ -69,7 +69,7 @@ public class Ficha {
 
     private static boolean precisaRadar(ServerPlayerEntity p) {
         return p.getHeldItemMainhand().getItem() instanceof com.jinryuu.dragonblockc.RadarItem || p.getHeldItemOffhand().getItem() instanceof com.jinryuu.dragonblockc.RadarItem
-                || p.getItemStackFromSlot(net.minecraft.inventory.EquipmentSlotType.HEAD).getItem() instanceof com.jinryuu.dragonblockc.ScouterItem;
+                || !Espacos.scouter(p).isEmpty();
     }
 
     /** x, z e estrelas de cada esfera ativa ate 1000 blocos. */

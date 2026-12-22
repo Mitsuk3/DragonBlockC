@@ -19,7 +19,7 @@ public class CoreRegras {
     public static double efetivo(PlayerEntity p, int i) {
         Raca r = Raca.porIndice(CoreDados.raca(p));
         double v = (5.0 + CoreDados.attr(p, i) + Fusao.extra(p, i)) * r.mult[i] * Fusao.fator(p) * Idade.fator(p, i) * Ficha.fatorClasse(p, i);
-        if (i != VON && i != MEN) v *= formaMult(p);
+        if (i != VON && i != MEN) v *= formaMult(p) * (CoreDados.dados(p).getBoolean("majin") ? 1.2 : 1);
         return v;
     }
 

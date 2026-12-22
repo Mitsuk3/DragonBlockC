@@ -23,11 +23,11 @@ class TelaAjustes extends TelaDbc {
         }));
     }
     private void chave(ForgeConfigSpec.BooleanValue c) {
-        int y = gt + 20 + linha++ * 11;
-        addButton(new Botao(gl + 188, y - 2, 60, 11, t(c.get() ? "options.on" : "options.off"), b -> { Ajustes.mudar(c, !c.get()); refazer(); }));
+        int y = gt + 19 + linha++ * 10;
+        addButton(new Botao(gl + 188, y - 2, 60, 10, t(c.get() ? "options.on" : "options.off"), b -> { Ajustes.mudar(c, !c.get()); refazer(); }));
     }
     private void numero(ForgeConfigSpec.IntValue c, int passo, int min, int max) {
-        int y = gt + 20 + linha++ * 11;
+        int y = gt + 19 + linha++ * 10;
         addButton(Botao.sinal(gl + 188, y - 1, '<', false, b -> { Ajustes.mudar(c, c.get() - passo < min ? max : c.get() - passo); refazer(); }));
         addButton(Botao.sinal(gl + 238, y - 1, '>', false, b -> { Ajustes.mudar(c, c.get() + passo > max ? min : c.get() + passo); refazer(); }));
     }
@@ -43,7 +43,7 @@ class TelaAjustes extends TelaDbc {
             boolean teste = ClienteEstado.op(Ficha.TESTE);
             addButton(new Botao(gl + 188, y - 3, 60, 14, t(teste ? "options.on" : "options.off"), b -> { PacoteComando.enviar(PacoteComando.Tipo.TESTE, teste ? 0 : 1, 0); onClose(); }));
         } else {
-            numero(Ajustes.ENERGIA, 1, 0, 3); numero(Ajustes.CORPO, 1, 0, 3); numero(Ajustes.X, 10, 0, 300); numero(Ajustes.Y, 10, 0, 200); numero(Ajustes.TAMANHO, 10, 50, 200); numero(Ajustes.IMPACTO, 25, 0, 200);
+            numero(Ajustes.ENERGIA, 1, 0, 3); numero(Ajustes.CORPO, 1, 0, 3); numero(Ajustes.X, 10, 0, 300); numero(Ajustes.Y, 10, 0, 200); numero(Ajustes.TAMANHO, 10, 50, 200); numero(Ajustes.IMPACTO, 25, 0, 200); numero(Ajustes.MIRA, 1, 0, 6);
             chave(Ajustes.TEXTOS); chave(Ajustes.TECNICAS); chave(Ajustes.ICONES); chave(Ajustes.SAGA); chave(Ajustes.CORACOES); chave(Ajustes.NUMEROS);
         }
     }
@@ -52,12 +52,12 @@ class TelaAjustes extends TelaDbc {
     protected void pintar(int mx, int my, float parcial) {
         escrever("\u00a71" + t(M + AJUSTES), gl + 8, gt + 6);
         String[] n = aba == 0 ? new String[]{"pressao", "destruicao", "protecao", "punho", "cenas", "teste"}
-                : new String[]{"energia", "corpo", "x", "y", "tamanho", "impacto", "textos", "tecnicas", "icones", "saga", "coracoes", "numeros"};
-        int[] v = {Ajustes.ENERGIA.get(), Ajustes.CORPO.get(), Ajustes.X.get(), Ajustes.Y.get(), Ajustes.TAMANHO.get(), Ajustes.IMPACTO.get()};
+                : new String[]{"energia", "corpo", "x", "y", "tamanho", "impacto", "mira", "textos", "tecnicas", "icones", "saga", "coracoes", "numeros"};
+        int[] v = {Ajustes.ENERGIA.get(), Ajustes.CORPO.get(), Ajustes.X.get(), Ajustes.Y.get(), Ajustes.TAMANHO.get(), Ajustes.IMPACTO.get(), Ajustes.MIRA.get()};
         for (int i = 0; i < n.length; i++) {
-            int y = aba == 0 ? gt + 22 + i * 15 : gt + 20 + i * 11;
+            int y = aba == 0 ? gt + 22 + i * 15 : gt + 19 + i * 10;
             escrever(t(S + n[i]), gl + 8, y);
-            if (aba == 1 && i < v.length) meio("\u00a78" + (i < 2 ? v[i] + 1 : v[i] + (i > 3 ? "%" : "")), gl + 218, y);
+            if (aba == 1 && i < v.length) meio("\u00a78" + (i < 2 ? v[i] + 1 : v[i] + (i == 4 || i == 5 ? "%" : "")), gl + 218, y);
             if (em(mx, my, gl + 8, y - 2, 175, 12)) dica = t(S + n[i] + ".ajuda");
         }
     }

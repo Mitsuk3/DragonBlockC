@@ -37,6 +37,9 @@ public class CamadaPersonagem extends LayerRenderer<AbstractClientPlayerEntity, 
     private final ModeloPecas tronco = new ModeloPecas("feminino.txt", 64, 64);
     private final CabeloProprio mechas = new CabeloProprio();
     private final Vestes vestes = new Vestes();
+    private final RoupasExtras extras = new RoupasExtras();
+    /** O "M" do Babidi na testa: centro e meia largura de cada traco. */
+    private static final float[][] SELO = {{-1.2f, -6.3f, 0.2f, 0.9f}, {1.2f, -6.3f, 0.2f, 0.9f}, {-0.7f, -6.8f, 0.35f, 0.2f}, {0.7f, -6.8f, 0.35f, 0.2f}, {0, -6.3f, 0.35f, 0.2f}};
     private static final float[] CINTURA = {0.92f, 0.75f, 0.85f, 0.95f};
     private final PlanoAura aura = new PlanoAura();
 
@@ -70,6 +73,7 @@ public class CamadaPersonagem extends LayerRenderer<AbstractClientPlayerEntity, 
         cabeca(pilha, buffer, luz, camada, j, v, raca, forma, pele, ssj, corCabelo);
         if (raca == Raca.KAIOSHIN && v.corpo) orelhas(pilha, buffer.getBuffer(RenderType.getEntityCutoutNoCull(BRANCO)), luz, camada, pele);
         if (raca == Raca.ANDROIDE && v.corpo) brincos(pilha, buffer.getBuffer(RenderType.getEntityCutoutNoCull(BRANCO)), camada, forma != null ? forma.cor : 0xE0C040, forma != null);
+        if (v.majin) for (float[] q : SELO) caixinha(pilha, buffer.getBuffer(RenderType.getEntityCutoutNoCull(BRANCO)), LUZ_MAXIMA, camada, q[0], q[1], -4.12f, q[2], q[3], 0.15f, 0x501040);
         if (v.morto) mechas.aureola(pilha, buffer.getBuffer(RenderType.getEntityCutoutNoCull(BRANCO)), OverlayTexture.NO_OVERLAY, idade);
         pilha.pop();
 
@@ -79,6 +83,7 @@ public class CamadaPersonagem extends LayerRenderer<AbstractClientPlayerEntity, 
         pilha.pop();
 
         vestes.desenhar(pilha, buffer, luz, camada, j, getEntityModel());
+        if (v.espacos != null) extras.desenhar(pilha, buffer, luz, camada, j, v, getEntityModel(), vestes, passo, forcaPasso, idade, yawCabeca, pitchCabeca);
 
         if (v.carregando || forma != null || a != null && a.cena >= 0) aura(pilha, buffer, forma != null ? forma.cor : v.corAura >= 0 ? v.corAura : 0x80C8FF, idade, v.carregando || a != null && a.cena >= 0);
     }
@@ -218,6 +223,7 @@ public class CamadaPersonagem extends LayerRenderer<AbstractClientPlayerEntity, 
                        int corCabelo, float idade, float forcaPasso) {
         String grupo;
         int cor;
+        if (Visual.temCaudaSaiyajin(v.raca) && v.semCauda) return;
         if (Visual.temCaudaSaiyajin(v.raca)) { grupo = v.caudaEnrolada ? "cauda_enrolada" : "cauda"; cor = forma == Forma.SSJ4 || forma != null && forma.oozaru() ? corPelo(forma) : ssj ? corCabelo : CAUDA; }
         else if (raca == Raca.ARCOSIANO) { grupo = "cauda_arco"; cor = pele; }
         else return;

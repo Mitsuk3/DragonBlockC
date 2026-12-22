@@ -26,7 +26,7 @@ class TelaTecnicas extends TelaDbc {
         List<Integer> l = new ArrayList<>();
         long total = 0;
         if (ClienteEstado.status != null) for (long a : ClienteEstado.status.atributos) total += a;
-        for (Tecnica t : Tecnica.values()) if (t.serve(ClienteEstado.raca) && t.pontos <= total && (!t.premio() || ficha().getCompound("premios").getBoolean(t.id))) l.add(t.ordinal());
+        for (Tecnica t : Tecnica.values()) if (ficha().getCompound("premios").getBoolean(t.id) || !t.premio() && t.serve(ClienteEstado.raca) && t.pontos <= total) l.add(t.ordinal());
         for (int i = 0; i < ClienteEstado.tecnicas.size(); i++) l.add(TecnicasKi.PROPRIA + i);
         return l;
     }

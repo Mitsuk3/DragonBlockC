@@ -37,13 +37,13 @@ public class Lugares extends WorldSavedData {
     public enum Onde { FIXO, PLANICIE, AGUA, NAMEK }
 
     public enum Tipo {
-        ALEM("alem", Onde.FIXO, 0, false, npc("enma", 75, 91, 53), npc("kaionorth", 107, 116, -3719), npc("hell01", 76, 31, 68)),
+        ALEM("alem", Onde.FIXO, 0, false, npc("enma", 75, 91, 53), npc("kaionorth", 107, 116, -3719), npc("hell01", 76, 31, 68), npc("jin", 80, 91, 58)),
         TEMPO("tempo", Onde.FIXO, 0, false),
-        KAMI("kami", Onde.FIXO, 0, true, npc("kami", 86, 217, 50), npc("piccolo1", 97, 217, 80), npc("vegeta2", 73, 217, 58), npc("karin", 77, 127, 40), npc("whis", 83, 217, 58)),
+        KAMI("kami", Onde.FIXO, 0, true, npc("kami", 86, 217, 50), npc("piccolo1", 97, 217, 80), npc("vegeta2", 73, 217, 58), npc("karin", 77, 127, 40), npc("whis", 83, 217, 58), npc("trunks1", 57, 217, 80)),
         CASA_KAME("casa_kame", Onde.AGUA, 250, true, npc("master_roshi", -2, -1, 6)),
-        CASA_GOKU("casa_goku", Onde.PLANICIE, 300, true, npc("goku", 8, -1, 6)),
-        ARENA_CELL("arena_cell", Onde.PLANICIE, 700, true),
-        NAVE_FREEZA("nave_freeza", Onde.NAMEK, 150, true, npc("!soldier1", 12, -1, 0), npc("!soldier2", 12, -1, 4), npc("!soldier3", -12, -1, 0)),
+        CASA_GOKU("casa_goku", Onde.PLANICIE, 300, true, npc("goku", 8, -1, 6), npc("gohan1", 8, -1, 11)),
+        ARENA_CELL("arena_cell", Onde.PLANICIE, 700, true, npc("cell3", 0, 2, 0)),
+        NAVE_FREEZA("nave_freeza", Onde.NAMEK, 150, true, npc("!soldier1", 12, -1, 0), npc("!soldier2", 12, -1, 4), npc("!soldier3", -12, -1, 0), npc("freeza1", 12, -1, -5)),
         CASA_PATRIARCA("casa_patriarca", Onde.NAMEK, 200, true, npc("guru", -5, 1, -7), npc("namek01", -5, 1, -2)),
         /** No original a nave do Babidi fica enterrada: so a cupula aparece no fundo da cratera. */
         NAVE_BABIDI("nave_babidi", Onde.PLANICIE, 500, false, npc("babidi", 6, -20, 0), npc("!puipui", -9, -33, 4)),

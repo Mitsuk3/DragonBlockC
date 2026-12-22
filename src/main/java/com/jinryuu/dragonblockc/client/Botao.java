@@ -5,7 +5,7 @@ import net.minecraft.client.gui.widget.button.Button;
 
 /** Botoes do JRMCore: faixa clara tingida, aba, so texto, setas, "+", lixeira e os icones do menu. */
 class Botao extends Button {
-    enum Estilo { FAIXA, ABA, TEXTO, ICONE, MENU, DBC }
+    enum Estilo { FAIXA, ABA, TEXTO, ICONE, MENU, DBC, NAVE }
     private final Estilo estilo;
     private int u, v, passo, cor = 0x7EC3FA;
     /** Marcado (aba aberta, opcao escolhida). */
@@ -19,6 +19,9 @@ class Botao extends Button {
     static Botao texto(int x, int y, String t, IPressable p) { return new Botao(Estilo.TEXTO, x, y, Minecraft.getInstance().fontRenderer.getStringWidth(t) + 2, 10, t, p); }
     /** Botoes vermelhos do DBC (dialogos, nave, desejos). */
     static Botao dbc(int x, int y, int w, int h, String t, IPressable p) { return new Botao(Estilo.DBC, x, y, w, h, t, p); }
+
+    /** Botoes do painel da nave: verdes, e o de ligar vermelho. */
+    static Botao nave(int x, int y, int w, int h, boolean vermelho, String t, IPressable p) { Botao b = new Botao(Estilo.NAVE, x, y, w, h, t, p); b.ligado = vermelho; return b; }
 
     private static Botao icone(int x, int y, int w, int h, int u, int v, int passo, IPressable p) {
         Botao b = new Botao(Estilo.ICONE, x, y, w, h, "", p);
@@ -68,6 +71,19 @@ class Botao extends Button {
                 lt = mc.fontRenderer.getStringWidth(t);
                 if (estilo == Estilo.DBC || !active) mc.fontRenderer.drawStringWithShadow(t, x + (width - lt) / 2f, y + (height - 8) / 2f, !active ? 0xA0A0A0 : s == 2 ? 0xFFFFA0 : 0xFFFFFF);
                 else mc.fontRenderer.drawString(t, x + (width - lt) / 2f, y + (height - 8) / 2f, 0x101828);
+                break;
+            }
+            case NAVE: {
+                Gui.usar(ligado ? "guibutton05" : "guibutton06"); Gui.normal();
+                Gui.parte(x, y, 0, 46 + s * 20, width / 2, height);
+                Gui.parte(x + width / 2, y, 200 - width / 2, 46 + s * 20, width / 2, height);
+                String t = getMessage();
+                float q = Math.min(1, (width - 4f) / Math.max(1, mc.fontRenderer.getStringWidth(t)));
+                com.mojang.blaze3d.systems.RenderSystem.pushMatrix();
+                com.mojang.blaze3d.systems.RenderSystem.translatef(x + (width - mc.fontRenderer.getStringWidth(t) * q) / 2f, y + (height - 8 * q) / 2f, 0);
+                com.mojang.blaze3d.systems.RenderSystem.scalef(q, q, 1);
+                mc.fontRenderer.drawStringWithShadow(t, 0, 0, !active ? 0xA0A0A0 : s == 2 ? 0xFFFFA0 : 0xE0E0E0);
+                com.mojang.blaze3d.systems.RenderSystem.popMatrix();
                 break;
             }
             case ABA: {

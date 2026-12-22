@@ -103,7 +103,7 @@ public class Treino {
     public static void tick(TickEvent.PlayerTickEvent e) {
         if (e.phase != TickEvent.Phase.END || !(e.player instanceof ServerPlayerEntity) || e.player.ticksExisted % 100 != 0 || !CoreDados.racaEscolhida(e.player)) return;
         ServerPlayerEntity p = (ServerPlayerEntity) e.player;
-        boolean peso = false;
+        boolean peso = !com.jinryuu.dragonblockc.core.Espacos.ler(p, com.jinryuu.dragonblockc.core.Espacos.PESO).isEmpty();
         for (net.minecraft.item.ItemStack i : p.getArmorInventoryList()) if (i.getItem() instanceof com.jinryuu.dragonblockc.PesoItem) peso = true;
         int v = (CoreRegras.CARREGANDO.contains(p.getUniqueID()) ? 1 : 0) + (peso && p.isSprinting() ? 1 : 0) + (CoreDados.dados(p).getInt("gravidade") >= 2 ? 2 : 0);
         if (v == 0) return;

@@ -131,9 +131,15 @@ public class CoreEventos {
             PlayerEntity atacante = (PlayerEntity) e.getSource().getTrueSource();
             double soma = CoreRegras.bonusDano(atacante);
             int punho = Habilidade.PUNHO.nivel(atacante);
-            if (atacante instanceof ServerPlayerEntity && punho > 0 && Ficha.op(atacante, Ficha.PUNHO)) { // Punho de Ki: soma espirito e gasta ki
+            if (atacante instanceof ServerPlayerEntity && punho > 0 && atacante.getHeldItemMainhand().isEmpty() && Ficha.op(atacante, Ficha.PUNHO)) { // Punho de Ki: soma espirito e gasta ki
                 long custo = Math.max(1, CoreRegras.kiMax(atacante) / 150);
                 if (CoreDados.ki(atacante) >= custo) { CoreDados.setKi(atacante, CoreDados.ki(atacante) - custo); soma += CoreRegras.efetivo(atacante, CoreRegras.ESP) * 0.02 * punho; }
+            }
+            int lamina = Habilidade.INFUSAO.nivel(atacante);
+            net.minecraft.item.Item arma = atacante.getHeldItemMainhand().getItem();
+            if (atacante instanceof ServerPlayerEntity && lamina > 0 && Ficha.op(atacante, Ficha.PUNHO) && (arma instanceof net.minecraft.item.SwordItem || arma instanceof net.minecraft.item.AxeItem)) { // Infusao de Ki: a mesma ideia, na arma
+                long custo = Math.max(1, CoreRegras.kiMax(atacante) / 150);
+                if (CoreDados.ki(atacante) >= custo) { CoreDados.setKi(atacante, CoreDados.ki(atacante) - custo); soma += CoreRegras.efetivo(atacante, CoreRegras.ESP) * 0.02 * lamina; }
             }
             e.setAmount((float) ((e.getAmount() + soma) * (1 + 0.01 * Habilidade.PENETRACAO.nivel(atacante))));
         }

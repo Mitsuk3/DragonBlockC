@@ -149,7 +149,7 @@ public class SagaServidor {
     }
 
     private static void dar(ServerPlayerEntity p, String id, int n) {
-        if (id.equals("!gi")) { for (String s : new String[]{"chest", "legs", "boots"}) dar(p, "roupa_gi1_" + s, 1); return; }
+        if (id.equals("!gi")) { for (String s : new String[]{"chest", "legs", "boots"}) dar(p, "roupa_zfighter1_" + s, 1); return; }
         if (id.startsWith("!")) { // esferas: uma que ainda falte ao jogador, das menores para as maiores
             for (int i = 0; i < n; i++) {
                 String base = id.equals("!namek") ? "namek_dragon_ball_" : "dragon_ball_";
@@ -406,8 +406,8 @@ public class SagaServidor {
             if (passo == 0 && l.get(0).botao()) s.putInt("passo", ++passo);
             if (passo >= l.size() || l.get(passo).tipo != Tipo.FALA || !l.get(passo).quem.equals(skin)) continue;
             Objetivo o = l.get(passo);
-            if (!o.fala.isEmpty()) PacoteTexto.fala(p, "dragonblockc.npc." + skin, o.fala);
-            if (!o.fim.isEmpty()) PacoteTexto.fala(p, o.fim.endsWith(".b") ? "dragonblockc.saga.voce_fala" : "dragonblockc.npc." + skin, o.fim);
+            if (!o.fala.isEmpty()) com.jinryuu.dragonblockc.rede.PacoteConversa.dizer(p, "dragonblockc.npc." + skin, o.fala);
+            if (!o.fim.isEmpty()) com.jinryuu.dragonblockc.rede.PacoteConversa.dizer(p, o.fim.endsWith(".b") ? "dragonblockc.saga.voce_fala" : "dragonblockc.npc." + skin, o.fim);
             s.putInt("conta", 1);
             andar(p, t);
             return true;

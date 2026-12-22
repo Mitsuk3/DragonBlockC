@@ -13,7 +13,7 @@ public class Rede {
     /** Ultima ficha enviada a cada jogador. */
     private static final java.util.Map<java.util.UUID, CompoundNBT> ULTIMAS = new java.util.HashMap<>();
     public static void esquecer(java.util.UUID u) { ULTIMAS.remove(u); }
-    private static final String PROTOCOLO = "7";
+    private static final String PROTOCOLO = "8";
     public static final SimpleChannel CANAL = NetworkRegistry.newSimpleChannel(
             new ResourceLocation(DragonBlockC.MODID, "principal"), () -> PROTOCOLO, PROTOCOLO::equals, PROTOCOLO::equals);
 
@@ -34,6 +34,7 @@ public class Rede {
         CANAL.registerMessage(id++, PacoteStatus.class, PacoteStatus::codificar, PacoteStatus::decodificar, PacoteStatus::tratar);
         CANAL.registerMessage(id++, PacoteMelhorar.class, PacoteMelhorar::codificar, PacoteMelhorar::decodificar, PacoteMelhorar::tratar);
         CANAL.registerMessage(id++, PacoteViagem.class, PacoteViagem::codificar, PacoteViagem::decodificar, PacoteViagem::tratar);
+        CANAL.registerMessage(id++, PacoteConversa.class, PacoteConversa::codificar, PacoteConversa::decodificar, PacoteConversa::tratar);
         CANAL.registerMessage(id++, PacoteComando.class, PacoteComando::codificar, PacoteComando::decodificar, PacoteComando::tratar);
     }
 

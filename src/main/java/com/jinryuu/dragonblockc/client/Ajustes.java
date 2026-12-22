@@ -6,7 +6,7 @@ import net.minecraftforge.fml.config.ModConfig;
 
 /** config/dragonblockc-client.toml: aparencia das barras e efeitos, mudados na pagina Ajustes. */
 public class Ajustes {
-    static final ForgeConfigSpec.IntValue ENERGIA, CORPO, X, Y, TAMANHO, IMPACTO;
+    static final ForgeConfigSpec.IntValue ENERGIA, CORPO, X, Y, TAMANHO, IMPACTO, MIRA;
     static final ForgeConfigSpec.BooleanValue TEXTOS, TECNICAS, ICONES, SAGA, NUMEROS, CORACOES, CAMERA_VOO, DICAS;
     static final ForgeConfigSpec.IntValue AVISO_LIDO;
     private static final ForgeConfigSpec SPEC;
@@ -19,6 +19,7 @@ public class Ajustes {
         X = b.defineInRange("x", 10, 0, 1000);
         Y = b.defineInRange("y", 10, 0, 1000);
         TAMANHO = b.comment("Tamanho das barras em %").defineInRange("tamanho", 100, 50, 200);
+        MIRA = b.comment("Desenho em volta do alvo travado: 1 a 6, 0 = nenhum").defineInRange("mira", 1, 0, 6);
         TEXTOS = b.define("textos", true);
         TECNICAS = b.define("tecnicas", true);
         ICONES = b.define("icones", true);

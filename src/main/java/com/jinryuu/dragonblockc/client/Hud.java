@@ -232,6 +232,11 @@ public class Hud {
     private static void alvo(Minecraft mc, FontRenderer f, int larg) {
         LivingEntity a = Mira.alvo();
         if (a == null) return;
+        if (Ajustes.MIRA.get() > 0 && mc.currentScreen == null) { // cresce conforme o alvo se aproxima, como no original
+            int lado = MathHelper.clamp((int) (640 / Math.max(1, a.getDistance(mc.player))), 24, 256), alto = mc.getMainWindow().getScaledHeight();
+            Gui.usar("mira" + Ajustes.MIRA.get()); Gui.normal();
+            Gui.inteira((larg - lado) / 2, (alto - lado) / 2, lado, lado);
+        }
         int w = 140, x = (larg - w) / 2, y = 34;
         Efeitos.centro(f, a.getDisplayName().getFormattedText(), larg / 2, y - 11, 0xFFFFFF, 1, 1);
         barra(x, y, w, 4, a.getHealth() / a.getMaxHealth(), 0xE03030);

@@ -95,7 +95,9 @@ public class Teclas {
         Minecraft mc = Minecraft.getInstance();
         GameSettings g = mc.gameSettings;
         if (e.phase == TickEvent.Phase.START) {
-            if (mc.player != null && ClienteEstado.raca >= 0) { calar(g.keyBindSwapHands, VOAR); calar(g.keyBindAdvancements, SAGA); }
+            if (mc.player != null && ClienteEstado.raca >= 0) { calar(g.keyBindSwapHands, VOAR); calar(g.keyBindAdvancements, SAGA);
+                // Funcao 2 + inventario: espacos extras, como no original.
+                if (FN2.isKeyDown() && mc.currentScreen == null && !Cinema.ativo() && g.keyBindInventory.isPressed()) { while (g.keyBindInventory.isPressed()) { } PacoteComando.enviar(PacoteComando.Tipo.ESPACOS, 0, 0); } }
             return;
         }
         if (mc.world == null) { criacaoAberta = false; if (ClienteEstado.recebido) ClienteEstado.limpar(); }
@@ -114,6 +116,7 @@ public class Teclas {
             Rede.CANAL.sendToServer(new PacoteMovimento(bloqueia ? PacoteMovimento.BLOQUEIO_ON : PacoteMovimento.BLOQUEIO_OFF));
         }
         if (!livre) { for (KeyBinding k : TODAS) while (k.isPressed()) { } return; }
+        if (ClienteEstado.raca >= 0) criacaoAberta = false; // recomecar no Kami ou no Enma abre a criacao de novo
         if (ClienteEstado.recebido && ClienteEstado.raca < 0 && !criacaoAberta) { // primeira vez neste mundo
             criacaoAberta = true;
             mc.displayGuiScreen(new TelaPersonagem());

@@ -7,7 +7,7 @@ public enum Habilidade {
     PULO("pulo", 10, 20, 0, 1), DASH("dash", 10, 25, 0, 1), VOO("voo", 10, 40, 5, 1), RESISTENCIA("resistencia", 10, 60, 10, 0),
     POTENCIAL("potencial", 10, 120, 20, 0), SENTIR_KI("sentir_ki", 10, 30, 10, 1), MEDITACAO("meditacao", 10, 50, 15, 0), KAIOKEN("kaioken", 10, 100, 20, 1),
     PROTECAO("protecao", 10, 80, 20, 0), PUNHO("punho", 10, 80, 15, 0), IMPULSO("impulso", 10, 90, 20, 0), PENETRACAO("penetracao", 10, 90, 20, 0),
-    TELEPORTE("teleporte", 10, 200, 40, 0), FUSAO("fusao", 10, 150, 20, 1);
+    TELEPORTE("teleporte", 10, 200, 40, 0), FUSAO("fusao", 10, 150, 20, 1), INFUSAO("infusao", 10, 80, 15, 0);
 
     public final String id;
     public final int maximo;

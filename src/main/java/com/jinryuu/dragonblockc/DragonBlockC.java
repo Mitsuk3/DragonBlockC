@@ -45,7 +45,9 @@ public class DragonBlockC {
         ModEntidades.ENTIDADES.register(bus);
         ModSons.SONS.register(bus);
         Medicinal.FLUIDOS.register(bus);
+        com.jinryuu.dragonblockc.mundo.GravidadeTile.registrar();
         TronoTile.TIPOS.register(bus);
+        Recipientes.TIPOS.register(bus);
         ModNamek.registrar(bus);
         com.jinryuu.dragonblockc.mundo.ModMundos.registrar(bus);
         bus.addListener(this::comum);

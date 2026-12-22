@@ -30,6 +30,10 @@ public class Visual {
     /** Poder de luta mostrado pelo scouter. */
     public long poder;
     public int fusao;
+    /** Cauda cortada pelo Kami; marca do Babidi na testa. */
+    public boolean semCauda, majin;
+    /** O que esta nos espacos extras (null = nada). */
+    public net.minecraft.item.ItemStack[] espacos;
     /** Estados passageiros, usados pelas poses. */
     public boolean voando, bloqueando, turbo;
     /** Pose da tecnica sendo preparada (Golpe.Lancamento; -1 = nenhuma). */
@@ -40,7 +44,7 @@ public class Visual {
         v.raca = raca; v.forma = forma; v.cabelo = cabelo; v.rosto = rosto; v.corPele = corPele; v.corCabelo = corCabelo;
         v.corOlhos = corOlhos; v.corAura = corAura; v.corpo = corpo; v.caudaEnrolada = caudaEnrolada; v.carregando = carregando;
         v.feminino = feminino; v.mechas = mechas; v.morto = morto; v.fusao = fusao; v.idade = idade; v.poder = poder;
-        v.voando = voando; v.bloqueando = bloqueando; v.turbo = turbo; v.preparo = preparo;
+        v.semCauda = semCauda; v.majin = majin; v.espacos = espacos; v.voando = voando; v.bloqueando = bloqueando; v.turbo = turbo; v.preparo = preparo;
         return v;
     }
 
@@ -75,6 +79,14 @@ public class Visual {
         v.carregando = CoreRegras.CARREGANDO.contains(p.getUniqueID());
         v.morto = CoreDados.morto(p);
         v.poder = CoreRegras.poder(p);
+        v.semCauda = CoreDados.dados(p).getBoolean("semCauda");
+        v.majin = CoreDados.dados(p).getBoolean("majin");
+        for (int i = 0; i < Espacos.TAMANHO; i++) {
+            net.minecraft.item.ItemStack s = Espacos.ler(p, i);
+            if (s.isEmpty()) continue;
+            if (v.espacos == null) { v.espacos = new net.minecraft.item.ItemStack[Espacos.TAMANHO]; java.util.Arrays.fill(v.espacos, net.minecraft.item.ItemStack.EMPTY); }
+            v.espacos[i] = s;
+        }
         Fusao.vestir(p, v);
         v.voando = com.jinryuu.dragonblockc.movimento.Movimento.VOANDO.contains(p.getUniqueID());
         v.bloqueando = com.jinryuu.dragonblockc.movimento.Movimento.bloqueando(p);
@@ -88,6 +100,8 @@ public class Visual {
         b.writeInt(corOlhos); b.writeInt(corAura); b.writeBoolean(corpo); b.writeBoolean(caudaEnrolada); b.writeBoolean(carregando);
         b.writeInt(feminino); b.writeString(mechas, Mechas.TAMANHO); b.writeBoolean(morto); b.writeInt(fusao); b.writeInt(idade); b.writeLong(poder);
         b.writeBoolean(voando); b.writeBoolean(bloqueando); b.writeBoolean(turbo); b.writeInt(preparo);
+        b.writeBoolean(semCauda); b.writeBoolean(majin); b.writeBoolean(espacos != null);
+        if (espacos != null) for (net.minecraft.item.ItemStack s : espacos) b.writeItemStack(s);
     }
 
     public static Visual ler(PacketBuffer b) {
@@ -96,11 +110,15 @@ public class Visual {
         v.corOlhos = b.readInt(); v.corAura = b.readInt(); v.corpo = b.readBoolean(); v.caudaEnrolada = b.readBoolean(); v.carregando = b.readBoolean();
         v.feminino = b.readInt(); v.mechas = b.readString(Mechas.TAMANHO); v.morto = b.readBoolean(); v.fusao = b.readInt(); v.idade = b.readInt(); v.poder = b.readLong();
         v.voando = b.readBoolean(); v.bloqueando = b.readBoolean(); v.turbo = b.readBoolean(); v.preparo = b.readInt();
+        v.semCauda = b.readBoolean(); v.majin = b.readBoolean();
+        if (b.readBoolean()) { v.espacos = new net.minecraft.item.ItemStack[Espacos.TAMANHO]; for (int i = 0; i < v.espacos.length; i++) v.espacos[i] = b.readItemStack(); }
         return v;
     }
 
     /** Resumo para saber se algo mudou desde o ultimo envio. */
     public int resumo() {
-        return Objects.hash(raca, forma, cabelo, rosto, corPele, corCabelo, corOlhos, corAura, corpo, caudaEnrolada, carregando, voando, bloqueando, turbo, preparo, feminino, mechas, morto, fusao, idade, poder);
+        int e = 1;
+        if (espacos != null) for (net.minecraft.item.ItemStack s : espacos) e = e * 31 + (s.isEmpty() ? 0 : Objects.hash(net.minecraft.item.Item.getIdFromItem(s.getItem()), s.getTag()));
+        return Objects.hash(semCauda, majin, e, raca, forma, cabelo, rosto, corPele, corCabelo, corOlhos, corAura, corpo, caudaEnrolada, carregando, voando, bloqueando, turbo, preparo, feminino, mechas, morto, fusao, idade, poder);
     }
 }

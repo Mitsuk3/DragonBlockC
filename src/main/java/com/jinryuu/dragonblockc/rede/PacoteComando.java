@@ -19,7 +19,7 @@ import java.util.function.Supplier;
 
 /** Cliente -> servidor: pedidos dos menus. O servidor confere tudo. */
 public class PacoteComando {
-    public enum Tipo { HABILIDADE, ESQUECER, OPCAO, FORMA, DIFICULDADE, CLASSE, SAGA, PREMIO_SAGA, GRUPO_CONVIDAR, GRUPO_ACEITAR, GRUPO_SAIR, GRUPO_TIRAR, TREINO, TREINO_FIM, TREINO_PREMIO, TELEPORTE, TESTE, TECNICA, ENSINAR }
+    public enum Tipo { HABILIDADE, ESQUECER, OPCAO, FORMA, DIFICULDADE, CLASSE, SAGA, PREMIO_SAGA, GRUPO_CONVIDAR, GRUPO_ACEITAR, GRUPO_SAIR, GRUPO_TIRAR, TREINO, TREINO_FIM, TREINO_PREMIO, TELEPORTE, TESTE, TECNICA, ENSINAR, MESTRE, ESPACOS, GRAVIDADE }
     private final Tipo tipo;
     private final int a, b;
     private final String s;
@@ -36,7 +36,9 @@ public class PacoteComando {
             ServerPlayerEntity j = ctx.get().getSender();
             if (j == null || !j.isAlive() || Cenas.emCena(j) || !CoreDados.racaEscolhida(j)) return;
             switch (p.tipo) {
-                case HABILIDADE: j.sendStatusMessage(new TranslationTextComponent(Habilidade.melhorar(j, p.a)), true); break;
+                case HABILIDADE:
+                    if (p.a >= 0 && p.a < Habilidade.values().length && Habilidade.values()[p.a].nivel(j) == 0) { j.sendStatusMessage(new TranslationTextComponent("dragonblockc.hab.mestre"), true); break; } // o primeiro nivel e com um mestre
+                    j.sendStatusMessage(new TranslationTextComponent(Habilidade.melhorar(j, p.a)), true); break;
                 case ESQUECER: Habilidade.esquecer(j, p.a); break;
                 case OPCAO: opcao(j, p.a, p.b != 0); break;
                 case FORMA: CoreRegras.escolherForma(j, p.a); break;
@@ -54,6 +56,14 @@ public class PacoteComando {
                 case TELEPORTE: Teleporte.usar(j, p.a); break;
                 case TESTE: Treino.teste(j, p.a != 0); break;
                 case TECNICA: TecnicasKi.escolher(j, p.a, true); break;
+                case MESTRE: com.jinryuu.dragonblockc.saga.Conversas.pedir(j, p.s, p.a, p.b); break;
+                case ESPACOS: com.jinryuu.dragonblockc.Recipientes.abrirExtras(j); break;
+                case GRAVIDADE: {
+                    if (!(j.openContainer instanceof com.jinryuu.dragonblockc.Recipientes.Gravidade)) break;
+                    com.jinryuu.dragonblockc.mundo.GravidadeTile t = ((com.jinryuu.dragonblockc.Recipientes.Gravidade) j.openContainer).aparelho;
+                    if (t != null) t.escolher(p.a);
+                    break;
+                }
                 default: break;
             }
             Rede.sincronizar(j);
@@ -64,7 +74,7 @@ public class PacoteComando {
 
     private static void opcao(ServerPlayerEntity j, int bit, boolean liga) {
         if (bit < 0 || bit > 15 || bit == Ficha.TESTE) return;
-        if (liga && bit == Ficha.PROTECAO && Habilidade.PROTECAO.nivel(j) == 0 || liga && bit == Ficha.PUNHO && Habilidade.PUNHO.nivel(j) == 0) {
+        if (liga && bit == Ficha.PROTECAO && Habilidade.PROTECAO.nivel(j) == 0 || liga && bit == Ficha.PUNHO && Habilidade.PUNHO.nivel(j) == 0 && Habilidade.INFUSAO.nivel(j) == 0) {
             j.sendStatusMessage(new TranslationTextComponent("dragonblockc.hab.falta"), true);
             return;
         }

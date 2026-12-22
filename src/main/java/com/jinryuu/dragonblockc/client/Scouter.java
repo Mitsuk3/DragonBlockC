@@ -8,7 +8,6 @@ import com.jinryuu.dragonblockc.core.Visual;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.FontRenderer;
 import net.minecraft.entity.LivingEntity;
-import net.minecraft.inventory.EquipmentSlotType;
 import net.minecraft.item.ItemStack;
 import net.minecraft.util.math.MathHelper;
 
@@ -20,7 +19,7 @@ class Scouter {
     private static float contando;
 
     static void trocar(Minecraft mc) {
-        if (!(mc.player.getItemStackFromSlot(EquipmentSlotType.HEAD).getItem() instanceof ScouterItem)) return;
+        if (com.jinryuu.dragonblockc.core.Espacos.scouter(mc.player).isEmpty()) return;
         funcao = (funcao + 1) % 4;
         contando = 0;
         mc.player.playSound(ModSons.SCOUTER_LIGAR.get(), 0.4f, 1.4f);
@@ -34,7 +33,7 @@ class Scouter {
     private static void camada(String n, int cor, float a, int larg, int alt) { Gui.usar("scouter/" + n); Gui.cor(cor, a); Gui.inteira(0, 0, larg, alt); Gui.normal(); }
 
     static void desenhar(Minecraft mc, FontRenderer f, int larg, int alt) {
-        ItemStack i = mc.player.getItemStackFromSlot(EquipmentSlotType.HEAD);
+        ItemStack i = com.jinryuu.dragonblockc.core.Espacos.scouter(mc.player);
         if (!(i.getItem() instanceof ScouterItem) || mc.gameSettings.thirdPersonView != 0) { lido = null; ligado = 0; rachado = 0; return; }
         ScouterItem s = (ScouterItem) i.getItem();
         int qual = 5;
