@@ -1,5 +1,6 @@
 package com.jinryuu.dragonblockc;
 
+import com.jinryuu.dragonblockc.mundo.ModNamek;
 import com.mojang.brigadier.CommandDispatcher;
 import com.mojang.brigadier.arguments.IntegerArgumentType;
 import com.mojang.brigadier.arguments.StringArgumentType;
@@ -15,7 +16,7 @@ import net.minecraft.world.server.ServerWorld;
 
 import java.util.Map;
 
-/** /dbc esferas espalhar|espalhar_namek|remover|listar  e  /dbc npc <nome>|listar  (somente administradores) */
+/** /dbc esferas espalhar|espalhar_namek|remover|listar, /dbc viajar  e  /dbc npc <nome>|listar  (somente administradores) */
 public class ComandosDbc {
     public static void registrar(CommandDispatcher<CommandSource> d) {
         d.register(Commands.literal("dbc").requires(s -> s.hasPermissionLevel(2))
@@ -24,6 +25,10 @@ public class ComandosDbc {
                         .then(espalharCom("espalhar_namek", true))
                         .then(Commands.literal("remover").executes(ComandosDbc::remover))
                         .then(Commands.literal("listar").executes(ComandosDbc::listar)))
+                .then(Commands.literal("viajar").executes(c -> {
+                    ModNamek.agendarViagem(c.getSource().asPlayer());
+                    return 1;
+                }))
                 .then(Commands.literal("npc")
                         .then(Commands.literal("listar").executes(ComandosDbc::listarNpcs))
                         .then(Commands.argument("nome", StringArgumentType.word())

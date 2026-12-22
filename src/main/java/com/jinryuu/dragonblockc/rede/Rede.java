@@ -1,6 +1,7 @@
 package com.jinryuu.dragonblockc.rede;
 
 import com.jinryuu.dragonblockc.DragonBlockC;
+import com.jinryuu.dragonblockc.core.Visual;
 import net.minecraft.entity.player.ServerPlayerEntity;
 import net.minecraft.util.ResourceLocation;
 import net.minecraftforge.fml.network.NetworkRegistry;
@@ -8,7 +9,7 @@ import net.minecraftforge.fml.network.PacketDistributor;
 import net.minecraftforge.fml.network.simple.SimpleChannel;
 
 public class Rede {
-    private static final String PROTOCOLO = "2";
+    private static final String PROTOCOLO = "3";
     public static final SimpleChannel CANAL = NetworkRegistry.newSimpleChannel(
             new ResourceLocation(DragonBlockC.MODID, "principal"), () -> PROTOCOLO, PROTOCOLO::equals, PROTOCOLO::equals);
 
@@ -18,6 +19,18 @@ public class Rede {
         CANAL.registerMessage(id++, PacoteSync.class, PacoteSync::codificar, PacoteSync::decodificar, PacoteSync::tratar);
         CANAL.registerMessage(id++, PacoteAbrirDesejos.class, PacoteAbrirDesejos::codificar, PacoteAbrirDesejos::decodificar, PacoteAbrirDesejos::tratar);
         CANAL.registerMessage(id++, PacoteDesejo.class, PacoteDesejo::codificar, PacoteDesejo::decodificar, PacoteDesejo::tratar);
+        CANAL.registerMessage(id++, PacoteVisual.class, PacoteVisual::codificar, PacoteVisual::decodificar, PacoteVisual::tratar);
+        CANAL.registerMessage(id++, PacotePersonagem.class, PacotePersonagem::codificar, PacotePersonagem::decodificar, PacotePersonagem::tratar);
+    }
+
+    /** Aparencia de p para ele mesmo e para todos que o enxergam. */
+    public static void enviarVisual(ServerPlayerEntity p) {
+        CANAL.send(PacketDistributor.TRACKING_ENTITY_AND_SELF.with(() -> p), new PacoteVisual(p.getUniqueID(), Visual.de(p)));
+    }
+
+    /** Aparencia de 'alvo' so para quem acabou de comecar a enxerga-lo. */
+    public static void enviarVisual(ServerPlayerEntity alvo, ServerPlayerEntity para) {
+        CANAL.send(PacketDistributor.PLAYER.with(() -> para), new PacoteVisual(alvo.getUniqueID(), Visual.de(alvo)));
     }
 
     public static void sincronizar(ServerPlayerEntity p) {

@@ -2,6 +2,7 @@ package com.jinryuu.dragonblockc;
 
 import com.jinryuu.dragonblockc.client.ClienteSetup;
 import com.jinryuu.dragonblockc.core.CoreComandos;
+import com.jinryuu.dragonblockc.mundo.ModNamek;
 import com.jinryuu.dragonblockc.rede.Rede;
 import net.minecraft.item.ItemGroup;
 import net.minecraft.item.ItemStack;
@@ -40,6 +41,7 @@ public class DragonBlockC {
         ModItems.ITEMS.register(bus);
         ModEntidades.ENTIDADES.register(bus);
         ModSons.SONS.register(bus);
+        ModNamek.registrar(bus);
         bus.addListener(this::comum);
         DistExecutor.runWhenOn(Dist.CLIENT, () -> () -> ClienteSetup.registrar(bus));
         MinecraftForge.EVENT_BUS.register(this);
@@ -47,6 +49,7 @@ public class DragonBlockC {
 
     private void comum(FMLCommonSetupEvent e) {
         GeracaoMinerios.registrar();
+        ModNamek.configurar();
         Rede.registrar();
     }
 

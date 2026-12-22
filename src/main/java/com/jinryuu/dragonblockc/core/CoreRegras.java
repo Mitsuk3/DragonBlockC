@@ -1,17 +1,11 @@
 package com.jinryuu.dragonblockc.core;
 
-import net.minecraft.entity.LivingEntity;
 import net.minecraft.entity.SharedMonsterAttributes;
 import net.minecraft.entity.ai.attributes.AttributeModifier;
 import net.minecraft.entity.ai.attributes.IAttributeInstance;
 import net.minecraft.entity.player.PlayerEntity;
 import net.minecraft.entity.player.ServerPlayerEntity;
-import net.minecraft.particles.ParticleTypes;
-import net.minecraft.util.DamageSource;
-import net.minecraft.util.math.AxisAlignedBB;
-import net.minecraft.util.math.Vec3d;
 import net.minecraft.util.text.StringTextComponent;
-import net.minecraft.world.server.ServerWorld;
 
 import java.util.Set;
 import java.util.UUID;
@@ -101,34 +95,5 @@ public class CoreRegras {
         CoreDados.setLib(p, CoreDados.lib(p) + delta);
         p.sendStatusMessage(new StringTextComponent("Liberação de poder: " + CoreDados.lib(p) + "%"), true);
         aplicarVida(p);
-    }
-
-    /** Rajada de ki: gasta ki e causa dano no primeiro alvo a frente (ate 20 blocos). */
-    public static void dispararKi(ServerPlayerEntity p) {
-        int lib = CoreDados.lib(p);
-        double custo = (20 + kiMax(p) * 0.05) * lib / 100.0;
-        custo *= 100.0 / (100.0 + Math.max(0, efetivo(p, MEN) - 5));
-        long gasto = Math.max(1, (long) custo);
-        long ki = CoreDados.ki(p);
-        if (ki < gasto) {
-            p.sendStatusMessage(new StringTextComponent("Ki insuficiente!"), true);
-            return;
-        }
-        CoreDados.setKi(p, ki - gasto);
-        double dano = 4 + efetivo(p, ESP) * 0.4 * lib / 100.0;
-        Vec3d olhar = p.getLookVec();
-        Vec3d inicio = p.getEyePosition(1.0f);
-        ServerWorld mundo = (ServerWorld) p.world;
-        for (int i = 1; i <= 20; i++) {
-            Vec3d ponto = inicio.add(olhar.scale(i));
-            mundo.spawnParticle(ParticleTypes.END_ROD, ponto.x, ponto.y, ponto.z, 3, 0.1, 0.1, 0.1, 0.0);
-            AxisAlignedBB caixa = new AxisAlignedBB(ponto.x - 1.2, ponto.y - 1.2, ponto.z - 1.2, ponto.x + 1.2, ponto.y + 1.2, ponto.z + 1.2);
-            for (LivingEntity alvo : mundo.getEntitiesWithinAABB(LivingEntity.class, caixa)) {
-                if (alvo != p) {
-                    alvo.attackEntityFrom(DamageSource.causePlayerDamage(p), (float) dano);
-                    return;
-                }
-            }
-        }
     }
 }

@@ -1,0 +1,20 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "O",
+    "N",
+    "O"
+  ],
+  "key": {
+    "O": {
+      "item": "minecraft:obsidian"
+    },
+    "N": {
+      "item": "dragonblockc:nuvem_voadora"
+    }
+  },
+  "result": {
+    "item": "dragonblockc:nuvem_negra",
+    "count": 1
+  }
+}

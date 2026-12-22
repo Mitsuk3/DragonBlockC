@@ -1,6 +1,7 @@
 package com.jinryuu.dragonblockc;
 
 import com.jinryuu.dragonblockc.core.CoreDados;
+import com.jinryuu.dragonblockc.mundo.ModNamek;
 import com.jinryuu.dragonblockc.rede.PacoteAbrirDesejos;
 import com.jinryuu.dragonblockc.rede.Rede;
 import net.minecraft.entity.CreatureEntity;
@@ -141,7 +142,11 @@ public class DragaoEntity extends CreatureEntity {
         WorldInfo info = mundo.getWorldInfo();
         info.setRaining(false);
         info.setThundering(false);
-        EsferasMundo.espalhar(mundo, new BlockPos(getPosX(), getPosY(), getPosZ()), EsferasMundo.RAIO_PADRAO,
+        // As esferas voltam sempre para o planeta delas, mesmo que o dragao tenha sido chamado em outro.
+        ServerWorld planeta = ModNamek.mundo(mundo.getServer(), ehPorunga());
+        BlockPos centro = planeta == mundo || ehPorunga() ? new BlockPos(getPosX(), getPosY(), getPosZ()) : planeta.getSpawnPoint();
+        BolasDragaoDados.obter(planeta).marcarGeradas();
+        EsferasMundo.espalhar(planeta, centro, EsferasMundo.RAIO_PADRAO,
                 ehPorunga() ? "namek_dragon_ball_stone" : "dragon_ball_stone");
     }
 

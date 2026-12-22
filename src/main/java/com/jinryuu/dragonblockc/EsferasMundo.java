@@ -64,11 +64,18 @@ public class EsferasMundo {
         if (!(e.getPlayer() instanceof ServerPlayerEntity)) return;
         ServerWorld mundo = ((ServerPlayerEntity) e.getPlayer()).getServerWorld();
         if (mundo.getDimension().getType() != DimensionType.OVERWORLD) return;
+        garantir(mundo, "dragon_ball", (ServerPlayerEntity) e.getPlayer());
+    }
+
+    /** Espalha as esferas do planeta se ele ainda nunca teve nenhuma. */
+    public static void garantir(ServerWorld mundo, String tipo, ServerPlayerEntity jogador) {
         BolasDragaoDados dados = BolasDragaoDados.obter(mundo);
         if (dados.jaGeradas()) return;
         dados.marcarGeradas();
-        espalhar(mundo, mundo.getSpawnPoint(), RAIO_PADRAO, "dragon_ball");
-        e.getPlayer().sendMessage(new StringTextComponent("As 7 Esferas do Dragão foram espalhadas pelo mundo. Use o Radar do Dragão!"));
+        boolean terra = mundo.getDimension().getType() == DimensionType.OVERWORLD;
+        BlockPos centro = terra ? mundo.getSpawnPoint() : new BlockPos(jogador.getPosX(), 0, jogador.getPosZ());
+        espalhar(mundo, centro, RAIO_PADRAO, tipo);
+        jogador.sendMessage(new StringTextComponent("As 7 Esferas do Dragão deste planeta foram espalhadas. Use o Radar do Dragão!"));
     }
 
     /** A cada 5 s, desperta no maximo uma esfera de pedra cujo tempo acabou. */

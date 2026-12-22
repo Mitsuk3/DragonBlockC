@@ -1,12 +1,24 @@
 package com.jinryuu.dragonblockc.core;
 
+import java.util.HashMap;
+import java.util.Map;
+import java.util.UUID;
+
 /** Copia, no cliente, dos dados do jogador enviados pelo servidor (usada pelo HUD). */
 public class ClienteEstado {
     public static long ki, kiMax, tp;
     public static int lib = 100, raca = -1, forma = -1;
     public static boolean carregando;
+    public static int tecnica;
+    /** true depois do primeiro pacote do servidor (antes disso raca = -1 nao quer dizer nada). */
+    public static boolean recebido;
+    public static final Map<UUID, Visual> VISUAIS = new HashMap<>();
 
-    public static void atualizar(long ki, long kiMax, long tp, int lib, int raca, int forma, boolean carregando) {
+    /** Ao sair do mundo. */
+    public static void limpar() { recebido = false; raca = -1; forma = -1; tecnica = 0; carregando = false; VISUAIS.clear(); }
+
+    public static void atualizar(long ki, long kiMax, long tp, int lib, int raca, int forma, boolean carregando, int tecnica) {
+        recebido = true; ClienteEstado.tecnica = tecnica;
         ClienteEstado.ki = ki; ClienteEstado.kiMax = kiMax; ClienteEstado.tp = tp;
         ClienteEstado.lib = lib; ClienteEstado.raca = raca; ClienteEstado.forma = forma; ClienteEstado.carregando = carregando;
     }

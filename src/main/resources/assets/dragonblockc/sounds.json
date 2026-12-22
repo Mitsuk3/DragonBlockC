@@ -1,5 +1,104 @@
 {
-  "dragao.invocar": {"category": "neutral", "sounds": ["dragonblockc:dragao/makeone"]},
-  "dragao.conceder": {"category": "neutral", "sounds": ["dragonblockc:dragao/grant"]},
-  "dragao.partir": {"category": "neutral", "sounds": ["dragonblockc:dragao/fly"]}
+  "dragao.invocar": {
+    "category": "neutral",
+    "sounds": [
+      "dragonblockc:dragao/makeone"
+    ]
+  },
+  "dragao.conceder": {
+    "category": "neutral",
+    "sounds": [
+      "dragonblockc:dragao/grant"
+    ]
+  },
+  "dragao.partir": {
+    "category": "neutral",
+    "sounds": [
+      "dragonblockc:dragao/fly"
+    ]
+  },
+  "ki.rajada": {
+    "category": "player",
+    "sounds": [
+      "dragonblockc:ki/kiball_release"
+    ]
+  },
+  "ki.kamehameha_carga": {
+    "category": "player",
+    "sounds": [
+      "dragonblockc:ki/hame"
+    ]
+  },
+  "ki.kamehameha": {
+    "category": "player",
+    "sounds": [
+      "dragonblockc:ki/hafire"
+    ]
+  },
+  "ki.galick_carga": {
+    "category": "player",
+    "sounds": [
+      "dragonblockc:ki/cgallitgun"
+    ]
+  },
+  "ki.galick": {
+    "category": "player",
+    "sounds": [
+      "dragonblockc:ki/fgallitgun"
+    ]
+  },
+  "ki.makanko_carga": {
+    "category": "player",
+    "sounds": [
+      "dragonblockc:ki/cspecialbeamcannon"
+    ]
+  },
+  "ki.makanko": {
+    "category": "player",
+    "sounds": [
+      "dragonblockc:ki/fspecialbeamcannon"
+    ]
+  },
+  "ki.kienzan_carga": {
+    "category": "player",
+    "sounds": [
+      "dragonblockc:ki/ckidisc"
+    ]
+  },
+  "ki.kienzan": {
+    "category": "player",
+    "sounds": [
+      "dragonblockc:ki/disc_fire"
+    ]
+  },
+  "ki.dodonpa": {
+    "category": "player",
+    "sounds": [
+      "dragonblockc:ki/fingerleser"
+    ]
+  },
+  "ki.genki_carga": {
+    "category": "player",
+    "sounds": [
+      "dragonblockc:ki/cspiritbomb"
+    ]
+  },
+  "ki.genki": {
+    "category": "player",
+    "sounds": [
+      "dragonblockc:ki/fspiritbomb"
+    ]
+  },
+  "ki.chuva": {
+    "category": "player",
+    "sounds": [
+      "dragonblockc:ki/renzoku"
+    ]
+  },
+  "ki.explosao": {
+    "category": "player",
+    "sounds": [
+      "dragonblockc:ki/expl"
+    ]
+  }
 }

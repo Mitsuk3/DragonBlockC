@@ -1,6 +1,7 @@
 package com.jinryuu.dragonblockc.core;
 
 import com.jinryuu.dragonblockc.DragonBlockC;
+import com.jinryuu.dragonblockc.ki.KiEntity;
 import com.jinryuu.dragonblockc.rede.Rede;
 import net.minecraft.entity.LivingEntity;
 import net.minecraft.entity.player.PlayerEntity;
@@ -16,8 +17,21 @@ import net.minecraftforge.event.entity.player.PlayerEvent;
 import net.minecraftforge.eventbus.api.SubscribeEvent;
 import net.minecraftforge.fml.common.Mod;
 
+import java.util.HashMap;
+import java.util.Map;
+import java.util.UUID;
+
 @Mod.EventBusSubscriber(modid = DragonBlockC.MODID)
 public class CoreEventos {
+    /** Resumo da ultima aparencia enviada de cada jogador: so reenvia quando muda. */
+    private static final Map<UUID, Integer> ENVIADOS = new HashMap<>();
+
+    @SubscribeEvent
+    public static void comecouAVer(PlayerEvent.StartTracking e) {
+        if (e.getTarget() instanceof ServerPlayerEntity && e.getPlayer() instanceof ServerPlayerEntity) {
+            Rede.enviarVisual((ServerPlayerEntity) e.getTarget(), (ServerPlayerEntity) e.getPlayer());
+        }
+    }
 
     @SubscribeEvent
     public static void login(PlayerEvent.PlayerLoggedInEvent e) {
@@ -25,6 +39,7 @@ public class CoreEventos {
             ServerPlayerEntity p = (ServerPlayerEntity) e.getPlayer();
             CoreRegras.CARREGANDO.remove(p.getUniqueID());
             CoreRegras.aplicarVida(p);
+            ENVIADOS.remove(p.getUniqueID()); // forca o envio da aparencia no proximo tick
             Rede.sincronizar(p);
         }
     }
@@ -32,6 +47,7 @@ public class CoreEventos {
     @SubscribeEvent
     public static void logout(PlayerEvent.PlayerLoggedOutEvent e) {
         CoreRegras.CARREGANDO.remove(e.getPlayer().getUniqueID());
+        ENVIADOS.remove(e.getPlayer().getUniqueID());
     }
 
     @SubscribeEvent
@@ -86,16 +102,20 @@ public class CoreEventos {
         forma = CoreRegras.forma(p);
         if (forma != null) aura(mundo, p, forma.cor);
         Rede.sincronizar(p);
+        int resumo = Visual.de(p).resumo();
+        Integer ultimo = ENVIADOS.put(p.getUniqueID(), resumo);
+        if (ultimo == null || ultimo != resumo) Rede.enviarVisual(p);
     }
 
     private static void aura(ServerWorld mundo, ServerPlayerEntity p, int cor) {
         float r = ((cor >> 16) & 0xFF) / 255f, g = ((cor >> 8) & 0xFF) / 255f, b = (cor & 0xFF) / 255f;
-        mundo.spawnParticle(new RedstoneParticleData(r, g, b, 1.5f), p.getPosX(), p.getPosY() + 1.0, p.getPosZ(), 8, 0.4, 0.9, 0.4, 0.0);
+        mundo.spawnParticle(new RedstoneParticleData(r, g, b, 1.5f), p.getPosX(), p.getPosY() + 1.0, p.getPosZ(), 3, 0.4, 0.9, 0.4, 0.0);
     }
 
     @SubscribeEvent
     public static void dano(LivingHurtEvent e) {
-        if (e.getSource().getTrueSource() instanceof PlayerEntity) {
+        // Ki ja calcula o proprio dano pelo espirito; a forca so soma em golpes fisicos.
+        if (e.getSource().getTrueSource() instanceof PlayerEntity && !KiEntity.TIPO_DANO.equals(e.getSource().getDamageType())) {
             PlayerEntity atacante = (PlayerEntity) e.getSource().getTrueSource();
             e.setAmount((float) (e.getAmount() + CoreRegras.bonusDano(atacante)));
         }

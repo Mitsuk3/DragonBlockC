@@ -1,6 +1,7 @@
 package com.jinryuu.dragonblockc.rede;
 
 import com.jinryuu.dragonblockc.core.CoreRegras;
+import com.jinryuu.dragonblockc.ki.TecnicasKi;
 import net.minecraft.entity.player.ServerPlayerEntity;
 import net.minecraft.network.PacketBuffer;
 import net.minecraftforge.fml.network.NetworkEvent;
@@ -9,7 +10,7 @@ import java.util.function.Supplier;
 
 /** Cliente -> servidor: acoes das teclas (carregar ki, liberacao de poder, disparar). */
 public class PacoteAcao {
-    public static final int CARREGAR_ON = 0, CARREGAR_OFF = 1, LIB_MAIS = 2, LIB_MENOS = 3, DISPARAR = 4, FORMA_SUBIR = 5, FORMA_DESCER = 6;
+    public static final int CARREGAR_ON = 0, CARREGAR_OFF = 1, LIB_MAIS = 2, LIB_MENOS = 3, DISPARAR = 4, FORMA_SUBIR = 5, FORMA_DESCER = 6, TECNICA = 7;
     private final int acao;
 
     public PacoteAcao(int acao) { this.acao = acao; }
@@ -26,9 +27,10 @@ public class PacoteAcao {
                 case CARREGAR_OFF: CoreRegras.CARREGANDO.remove(j.getUniqueID()); break;
                 case LIB_MAIS: CoreRegras.ajustarLiberacao(j, 5); break;
                 case LIB_MENOS: CoreRegras.ajustarLiberacao(j, -5); break;
-                case DISPARAR: CoreRegras.dispararKi(j); break;
+                case DISPARAR: TecnicasKi.disparar(j); break;
                 case FORMA_SUBIR: CoreRegras.subirForma(j); break;
                 case FORMA_DESCER: CoreRegras.descerForma(j); break;
+                case TECNICA: TecnicasKi.proxima(j); break;
                 default: break;
             }
             Rede.sincronizar(j);

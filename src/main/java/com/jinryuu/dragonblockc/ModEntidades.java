@@ -1,5 +1,6 @@
 package com.jinryuu.dragonblockc;
 
+import com.jinryuu.dragonblockc.ki.KiEntity;
 import net.minecraft.entity.EntityClassification;
 import net.minecraft.entity.EntityType;
 import net.minecraftforge.fml.RegistryObject;
@@ -17,4 +18,14 @@ public class ModEntidades {
             () -> EntityType.Builder.<DragaoEntity>create(DragaoEntity::new, EntityClassification.MISC)
                     .size(4.0f, 20.0f).immuneToFire().setTrackingRange(16).setUpdateInterval(3)
                     .build(DragonBlockC.MODID + ":dragao"));
+
+    public static final RegistryObject<EntityType<NuvemEntity>> NUVEM = ENTIDADES.register("nuvem",
+            () -> EntityType.Builder.<NuvemEntity>create(NuvemEntity::new, EntityClassification.MISC)
+                    .size(1.6f, 0.9f).immuneToFire().setTrackingRange(10).setUpdateInterval(1).setShouldReceiveVelocityUpdates(false)
+                    .build(DragonBlockC.MODID + ":nuvem"));
+
+    public static final RegistryObject<EntityType<KiEntity>> KI = ENTIDADES.register("ki",
+            () -> EntityType.Builder.<KiEntity>create(KiEntity::new, EntityClassification.MISC)
+                    .size(0.5f, 0.5f).immuneToFire().setTrackingRange(10).setUpdateInterval(1).setShouldReceiveVelocityUpdates(true)
+                    .build(DragonBlockC.MODID + ":ki"));
 }

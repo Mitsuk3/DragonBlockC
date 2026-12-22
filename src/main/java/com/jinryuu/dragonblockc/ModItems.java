@@ -1,5 +1,6 @@
 package com.jinryuu.dragonblockc;
 
+import com.jinryuu.dragonblockc.mundo.NaveItem;
 import net.minecraft.inventory.EquipmentSlotType;
 import net.minecraft.item.ArmorItem;
 import net.minecraft.item.AxeItem;
@@ -87,6 +88,9 @@ public class ModItems {
     public static final RegistryObject<Item> SMALL_CLUB = espada("small_club", ModTiers.CLAVA, 1, -2.6f);
 
     public static final RegistryObject<Item> POWER_POLE = espada("power_pole", ModTiers.BASTAO, 3, -2.2f);
+    public static final RegistryObject<Item> NAVE_ESPACIAL = ITEMS.register("nave_espacial", () -> new NaveItem(p().maxStackSize(1)));
+    public static final RegistryObject<Item> NUVEM_VOADORA = ITEMS.register("nuvem_voadora", () -> new NuvemItem(false, p().maxStackSize(1)));
+    public static final RegistryObject<Item> NUVEM_NEGRA = ITEMS.register("nuvem_negra", () -> new NuvemItem(true, p().maxStackSize(1)));
     public static final RegistryObject<Item> ALIEN_CHIP_1 = simples("alien_chip_1");
 
     public static final RegistryObject<Item> KATANA_BLADE = simples("katana_blade");

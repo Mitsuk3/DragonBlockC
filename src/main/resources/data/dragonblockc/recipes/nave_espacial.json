@@ -1,0 +1,26 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "LVL",
+    "LRL",
+    "DDD"
+  ],
+  "key": {
+    "L": {
+      "item": "dragonblockc:lehnori_ingot"
+    },
+    "V": {
+      "item": "minecraft:glass"
+    },
+    "R": {
+      "item": "minecraft:redstone_block"
+    },
+    "D": {
+      "item": "dragonblockc:dlog_ingot"
+    }
+  },
+  "result": {
+    "item": "dragonblockc:nave_espacial",
+    "count": 1
+  }
+}

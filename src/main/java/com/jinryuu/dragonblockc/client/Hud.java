@@ -29,9 +29,10 @@ public class Hud {
         if (ClienteEstado.raca >= 0) {
             f.drawStringWithShadow(I18n.format("dragonblockc.raca." + ClienteEstado.raca), x, y + 29, 0xAAAAAA);
         }
+        f.drawStringWithShadow(I18n.format("dragonblockc.tecnica." + com.jinryuu.dragonblockc.ki.Tecnica.porOrdinal(ClienteEstado.tecnica).id), x, y + 39, 0x80D8FF);
         com.jinryuu.dragonblockc.core.Forma forma = com.jinryuu.dragonblockc.core.Forma.porOrdinal(ClienteEstado.forma);
         if (forma != null) {
-            f.drawStringWithShadow(I18n.format("dragonblockc.forma." + forma.id), x, y + 39, forma.cor | 0xFF000000);
+            f.drawStringWithShadow(I18n.format("dragonblockc.forma." + forma.id), x, y + 49, forma.cor | 0xFF000000);
         }
     }
 }

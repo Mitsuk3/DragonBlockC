@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "CCC",
+    "CWC"
+  ],
+  "key": {
+    "C": {
+      "item": "dragonblockc:yellow_cloud"
+    },
+    "W": {
+      "item": "dragonblockc:warenai_crystal"
+    }
+  },
+  "result": {
+    "item": "dragonblockc:nuvem_voadora",
+    "count": 1
+  }
+}
