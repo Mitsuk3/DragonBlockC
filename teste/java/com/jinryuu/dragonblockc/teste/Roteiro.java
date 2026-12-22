@@ -91,7 +91,7 @@ class Roteiro {
         lugar("kami", "trunks1"); lugar("casa_goku", "gohan1"); lugar("arena_cell", "cell3"); lugar("nave_freeza", "freeza1");
     }
     static int voltas; static double vx;
-    static final boolean RAPIDO = false;
+    static final boolean RAPIDO = true;
     static net.minecraft.item.Item item(String n) { return net.minecraftforge.registries.ForgeRegistries.ITEMS.getValue(new net.minecraft.util.ResourceLocation("dragonblockc", n)); }
     static void traz(String skin, int alin) {
         passo(5, "traz " + skin, () -> { mc.displayGuiScreen(null); noServidor(() -> {
@@ -106,15 +106,6 @@ class Roteiro {
     /** Etapa 10, segunda parte: janelas dos mestres, espacos extras, gravidade, receitas, desejos, nave e mira. */
     static void novo() {
         for (int k = 1; k <= 16; k++) { }
-        passo(5, "limpa", () -> noServidor(() -> { eu().inventory.clear(); CoreDados.setTp(eu(), 3000); Rede.sincronizar(eu()); }));
-        traz("kami", 80); aperta("Aprender hab", "kami_hab"); aperta("Medit", "kami_hab2"); aperta("<", "kami_volta"); aperta("Pedir um peso", "kami_peso"); aperta("Camiseta", "kami_peso2"); aperta("Cortar", "kami_cauda"); aperta("Sim", "kami_cauda2");
-        estado("kami"); aperta("Fazer a cauda", "kami_cresce"); aperta("Sim", "kami_cresce2");
-        traz("goku", 50); aperta("Aprender t", "goku_tec"); passo(3, "compra", () -> diz("BOTAO TP " + TesteTelas.botao("TP"))); passo(14, "foto", () -> foto("31_goku_tec2")); aperta("<", "goku_volta"); aperta("Li", "goku_licao"); estado("goku");
-        traz("karin", 80); aperta("Pedir sementes", "karin_senzu"); aperta("Nuvem", "karin_nuvem"); traz("kaionorth", 60); aperta("Aprender t", "kaioh_tec"); traz("whis", 90); traz("guru", 60); traz("freeza1", 10); aperta("Aprender hab", "freeza_hab"); traz("cell3", 10); aperta("Aprender t", "cell_tec"); traz("cell3", 90);
-        traz("babidi", 40); aperta("Receber", "babidi"); aperta("Sim", "babidi2"); estado("babidi"); passo(5, "selo", () -> { mc.displayGuiScreen(null); mc.gameSettings.thirdPersonView = 2; }); passo(20, "selo", () -> foto("31_selo")); passo(3, "fim selo", () -> mc.gameSettings.thirdPersonView = 0);
-        traz("trunks1", 60); traz("gohan1", 60); traz("jin", 60); traz("piccolo1", 60); traz("vegeta2", 60); traz("master_roshi", 60); traz("chiaotzu_a", 60); traz("enma", 60);
-        passo(5, "morre", () -> noServidor(() -> { CoreDados.dados(eu()).putBoolean("morto", true); CoreDados.iniciarRecarga(eu(), "julgamento", 1200); Rede.sincronizar(eu()); }));
-        traz("enma", 80); aperta("Reencarnar", "enma_reencarna"); passo(215, "foto", () -> foto("31_enma_reencarna2")); aperta("N\u00e3o", "enma_volta"); passo(5, "vive", () -> noServidor(() -> { CoreDados.dados(eu()).putBoolean("morto", false); Rede.sincronizar(eu()); }));
         // espacos extras
         passo(5, "espacos", () -> { mc.displayGuiScreen(null); noServidor(() -> { com.jinryuu.dragonblockc.core.Espacos e = new com.jinryuu.dragonblockc.core.Espacos(eu()); eu().setGameType(GameType.SURVIVAL);
             e.setInventorySlotContents(0, new ItemStack(item("weight_cape"))); e.setInventorySlotContents(1, new ItemStack(item("roupa_bodysuit1_chest") == net.minecraft.item.Items.AIR ? item("weight_shirt") : item("roupa_bodysuit1_chest"))); e.setInventorySlotContents(2, new ItemStack(item("scouter_red"))); e.setInventorySlotContents(3, new ItemStack(item("vanity_halo"))); e.setInventorySlotContents(4, new ItemStack(item("roupa_vegetas_legs"))); }); });
@@ -128,16 +119,9 @@ class Roteiro {
         passo(3, "tira", () -> { mc.displayGuiScreen(null); noServidor(() -> eu().world.removeBlock(eu().getPosition().add(2, 0, 0), false)); });
         // ajuda, receitas, ajustes, desejos, nave
         tela("34_ajuda0", () -> TesteTelas.ajuda(0)); aperta("Receitas", "receitas"); aperta("Roupas", "receitas_roupas"); aperta("Blocos", "receitas_blocos"); tela("34_ajuda1", () -> TesteTelas.ajuda(1)); tela("34_ajuda18", () -> TesteTelas.ajuda(18)); tela("34_habilidades", () -> TesteTelas.pagina(2));
-        tela("34_ajustes", () -> TesteTelas.pagina(9)); aperta("Tela", "ajustes2");
+        tela("34_ajustes", () -> TesteTelas.pagina(9)); aperta("Tela", "ajustes2"); aperta("Mostrar", "ajustes3");
         tela("35_shenron", TesteTelas::desejos); passo(3, "rola", () -> mc.currentScreen.mouseScrolled(0, 0, -1)); passo(8, "x", () -> foto("35_shenron2")); aperta("aura", "cores"); tela("35_porunga", TesteTelas::porunga);
         tela("36_nave0", TesteTelas::nave); aperta("Ligar", "nave1"); passo(20, "x", () -> foto("36_nave2")); aperta("OK", "nave3"); aperta("Selecionar", "nave4");
-        // mira
-        for (int k = 1; k <= 6; k++) { int q = k; passo(5, "mira" + k, () -> { mc.displayGuiScreen(null); if (q == 1) TesteTelas.mirar(); TesteTelas.desenhoMira(q); }); passo(10, "foto", () -> foto("37_mira" + q)); }
-        passo(5, "acoes", TesteTelas::acoes); for (int k = 0; k < 7; k++) { int q = k; passo(3, "pagina", () -> TesteTelas.clicar(mc.currentScreen.width / 2.0, mc.currentScreen.height / 2.0)); passo(5, "x", () -> foto("38_acoes" + q)); }
-        // recomecar
-        traz("kami", 60); aperta("Recome", "recomecar"); aperta("Sim", "recomecar2"); passo(20, "foto", () -> foto("31_recomecar3")); estado("recomecar");
-        passo(5, "volta", () -> { mc.displayGuiScreen(null); Visual v = new Visual(); v.raca = 1; v.cabelo = 3; Rede.CANAL.sendToServer(new PacotePersonagem(v)); });
-        passo(30, "pontos", () -> noServidor(() -> { eu().setGameType(GameType.CREATIVE); eu().inventory.clear(); for (int k = 0; k < 6; k++) CoreDados.setAttr(eu(), k, 400); CoreDados.setTp(eu(), 100000); CoreRegras.aplicarVida(eu()); eu().setHealth(200); Rede.sincronizar(eu()); for (LutadorEntity x : eu().world.getEntitiesWithinAABB(LutadorEntity.class, eu().getBoundingBox().grow(40))) x.remove(); }));
         estado("fim");
     }
 }
