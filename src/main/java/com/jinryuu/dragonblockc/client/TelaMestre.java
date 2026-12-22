@@ -277,7 +277,7 @@ public class TelaMestre extends Screen {
         Gui.normal();
         super.render(mx, my, parcial);
         if (pagina == Pagina.HABILIDADES && mestre != null) for (int i = 0; i < mestre.habilidades.length; i++)
-            if (TelaDbc.em(mx, my, x + 5, linha(i), 240, 20)) { renderTooltip(font.listFormattedStringToWidth(t("dragonblockc.hab." + mestre.habilidades[i].id + ".ajuda"), 190), mx, my); com.mojang.blaze3d.systems.RenderSystem.disableLighting(); }
+            if (TelaDbc.em(mx, my, x + 125, linha(i), 125, 20)) { renderTooltip(font.listFormattedStringToWidth(t("dragonblockc.hab." + mestre.habilidades[i].id + ".ajuda"), 190), mx, my); com.mojang.blaze3d.systems.RenderSystem.disableLighting(); }
     }
 
     private void aviso() { if (!resposta.isEmpty()) font.drawString(t(resposta), x + 246 - font.getStringWidth(t(resposta)), y + 5, 0x800000); }

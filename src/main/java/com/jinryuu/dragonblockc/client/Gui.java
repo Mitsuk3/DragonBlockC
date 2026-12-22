@@ -46,6 +46,16 @@ class Gui {
 
     static int texto(FontRenderer f, String t, int x, int y, int cor) { return f.drawString(t, x, y, cor); }
 
+    /** Encolhe so o que nao couber em w. */
+    static void cabe(FontRenderer f, String t, int x, int y, int w, int cor) {
+        float q = Math.min(1, w / (float) Math.max(1, f.getStringWidth(t)));
+        RenderSystem.pushMatrix();
+        RenderSystem.translatef(x, y + (1 - q) * 4, 0);
+        RenderSystem.scalef(q, q, 1);
+        f.drawString(t, 0, 0, cor);
+        RenderSystem.popMatrix();
+    }
+
     /** Numero curto com contorno, como nas barras originais. */
     static void contorno(FontRenderer f, String t, float x, float y, int cor, int fora) {
         f.drawString(t, x + 1, y, fora); f.drawString(t, x - 1, y, fora); f.drawString(t, x, y + 1, fora); f.drawString(t, x, y - 1, fora);

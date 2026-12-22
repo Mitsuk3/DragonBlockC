@@ -58,10 +58,8 @@ class Botao extends Button {
                 Gui.usar(estilo == Estilo.DBC ? "guibutton01" : "button1");
                 if (estilo == Estilo.DBC) Gui.normal(); else Gui.cor(!active ? 0xFFFFFF : s == 2 ? 0x90F090 : ligado ? 0xFFE070 : cor, 1);
                 int m = width / 2;
-                for (int dy = 0; dy < height; dy += 10) { // alturas diferentes de 20 usam so as bordas
-                    int alto = dy == 0 ? Math.min(10, height) : height - 10, vy = 46 + s * 20 + (dy == 0 ? 0 : 20 - alto);
-                    if (dy > 0 && dy + 10 < height) continue;
-                    int yy = dy == 0 ? y : y + 10;
+                for (int k = 0; k < 2; k++) { // metade de cima e metade de baixo: alturas menores que 20 perdem so o meio
+                    int cima = Math.min(10, (height + 1) / 2), alto = k == 0 ? cima : height - cima, vy = 46 + s * 20 + (k == 0 ? 0 : 20 - alto), yy = k == 0 ? y : y + cima;
                     Gui.parte(x, yy, 0, vy, m, alto);
                     Gui.parte(x + m, yy, 200 - (width - m), vy, width - m, alto);
                 }

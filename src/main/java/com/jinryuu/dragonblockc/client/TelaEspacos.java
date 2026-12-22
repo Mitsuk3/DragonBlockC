@@ -24,8 +24,8 @@ class TelaEspacos extends ContainerScreen<Recipientes.Extras> {
     @Override
     protected void drawGuiContainerForegroundLayer(int x, int y) {
         String[] n = {I18n.format("dragonblockc.espacos.peso"), I18n.format("dragonblockc.espacos.corpo"), I18n.format("dragonblockc.espacos.cabeca")};
-        font.drawString(font.trimStringToWidth(title.getFormattedText(), 53), 82, 12, 0x404040);
-        for (int i = 0; i < 3; i++) font.drawString(font.trimStringToWidth(n[i], 35), 100, 66 - i * 18, 0x404040);
+        Gui.cabe(font, title.getFormattedText(), 81, 12, 53, 0x404040);
+        for (int i = 0; i < 3; i++) Gui.cabe(font, n[i], 99, 66 - i * 18, 35, 0x404040);
     }
 
     @Override

@@ -14,6 +14,7 @@ Mod unico. Original: JinRyuu (Dragon Block C, JRMCore, JBRA). Port para Minecraf
 | Z | Travar a mira |
 | V | Ficha do personagem e as outras paginas do menu |
 | L / K | Sagas / ajuda |
+| Ctrl + E (inventario) | Espacos extras de roupa |
 | F4 | Funcao do scouter |
 | Ctrl + botao direito | Disparar a tecnica |
 | Ctrl + roda do mouse | Trocar de tecnica |
@@ -28,8 +29,13 @@ As teclas antigas do `options.txt` nao valem mais: todas comecam no padrao novo.
 - **Saga original completa:** as 153 missoes da saga principal (Imperador Pilaf ate o Torneio do Poder), o filme do Broly e a Invasao dos Saibamen, com os mesmos inimigos, objetivos, falas, transformacoes e premios, em portugues e ingles. No fim de cada luta voce escolhe por que lutou, e isso muda o alinhamento. A vida e o dano dos inimigos partem dos numeros originais, mas ficam presos ao que o jogador aguenta. Quem estava na saga antiga continua do ponto equivalente.
 - **Missoes novas:** Convocacao de Zeno (6, no Reino Nulo, com roupas e tecnicas) e o Caminho da Raca (4 para cada raca).
 - **`/dbc loc`** (qualquer jogador): coordenadas de todas as construcoes de todos os mundos, mesmo as que ninguem visitou, e dos biomas que a saga pede. Entraram a **nave do Babidi**, com o interior enterrado, e uma **vila namekuseijin**.
-- **Telas e barras do JRMCore/DBC:** ficha, habilidades, tecnicas, grupo, servidor, treino, sagas, ajuda (17 guias), ajustes, avisos e novidades; menu de acoes; quatro barras de energia, quatro de vida e vigor; scouter com visor e quatro funcoes; Radar do Dragao na tela; janelas de desejos, nave e dialogos.
-- **Sistemas do original:** 14 habilidades com nivel, vigor, classe, alinhamento, dificuldade, nivel e grupo.
+- **Telas e barras do JRMCore/DBC:** ficha, habilidades, tecnicas, grupo, servidor, treino, sagas, ajuda (18 guias e pagina de receitas), ajustes, avisos e novidades; menu de acoes; quatro barras de energia, quatro de vida e vigor; scouter com visor e quatro funcoes; Radar do Dragao na tela; janelas de desejos, nave e dialogos.
+- **Janelas dos mestres**, com o desenho e as posicoes do original: aprender habilidades e tecnicas, pedir peso de treino (1 a 5.000 pontos, 100 kg cada), licao do dia. Cada mestre so ensina ao alinhamento que aceita. Kami corta ou devolve a cauda e recomeca o personagem; Karin da sementes e a nuvem; Kaioh volta a dificuldade ao normal e tira o selo Majin; Babidi poe o selo (+20% de poder, alinhamento mau); Enma revive, manda ao inferno ou reencarna (ficam 25% dos atributos).
+- **Mestres novos no mundo:** Trunks (Plataforma), Gohan (casa do Goku), Cell (arena), Freeza (perto da nave), Jin (sala do Enma).
+- **Espacos extras** (Ctrl + E, ou menu X > Menus): peso, corpo, cabeca e 8 enfeites. Aparecem no corpo, para todos, e nao caem ao morrer.
+- **Aparelho de gravidade** com a tela original: combustivel de fornalha, 1 a 1000 G, alcance de 10 blocos. Substitui o de clicar.
+- **Desejos** (amarela do Shenron, verde do Porunga), **painel da Nave**, seis desenhos de **mira travada** e a pagina de **receitas**, todos com a arte original.
+- **Sistemas do original:** 15 habilidades com nivel, vigor, classe, alinhamento, dificuldade, nivel e grupo.
 - **Racas novas:** Androide (energia que se refaz) e Kaioshin (cura e teletransporte), com quatro formas cada. Entrou tambem o Super Saiyajin Deus.
 - **Tecnicas-premio (7)** ganhas na saga, no Reino Nulo e nos torneios. As tecnicas do jogo agora tem recarga.
 - **Treino:** nivel, limite diario, tempo, Concentracao e Boxe Aereo, e um modo de teste com boneco em que nada fere nem gasta.
@@ -42,7 +48,8 @@ Config (`dragonblockc-common.toml`, secao `equilibrio`): `ganhoTp`, `danoKi`, `c
 
 ### Limitacoes da etapa 10
 - O bioma rochoso do original nao existe na 1.15.2: valem montanhas, badlands e praia de pedra.
-- Os espacos extras de roupa do original (Ctrl + inventario) nao foram portados; as roupas de enfeite usam os espacos de armadura.
+- O primeiro nivel das habilidades agora se aprende com um mestre, como no original. Pulo, dash, voo, Sentir Ki, Kaioken e fusao ja vem no nivel 1.
+- As tecnicas do jogo liberam sozinhas pelos pontos; com um mestre da para compra-las antes, com TP, e tambem as de outras racas.
 - Mundo antigo: a nave do Babidi e a vila entram em terreno que ainda nao estava carregado; se cairem perto de algo seu, desligue `construcoes` antes de entrar.
 
 ## Novo na etapa 9

@@ -34,7 +34,7 @@ class TelaHabilidades extends TelaDbc {
     private String mestres(Habilidade h) {
         String s = "";
         for (com.jinryuu.dragonblockc.core.Mestre m : com.jinryuu.dragonblockc.core.Mestre.values()) if (m.tem(h) && m.ensina(ficha().getInt("alin"))) s += (s.isEmpty() ? "" : ", ") + t("dragonblockc.npc." + m.npc);
-        return s.isEmpty() ? "-" : font.trimStringToWidth(s, 110);
+        return s.isEmpty() ? "-" : s;
     }
 
     private void rolar(int d) { topo = MathHelper.clamp(topo + d, 0, Math.max(0, Habilidade.values().length - LINHAS)); refazer(); }
@@ -49,9 +49,9 @@ class TelaHabilidades extends TelaDbc {
             int y = gt + 20 + (i - topo) * 10, n = ClienteEstado.hab(h[i]);
             escrever(t("dragonblockc.hab." + h[i].id) + " \u00a78" + n + "/" + h[i].maximo, gl + 18, y);
             if (n >= h[i].maximo) direita("\u00a71MAX", gl + 238, y);
-            else if (n == 0) direita("\u00a78" + mestres(h[i]), gl + 238, y);
+            else if (n == 0) direita("\u00a78" + font.trimStringToWidth(mestres(h[i]), 214 - font.getStringWidth(t("dragonblockc.hab." + h[i].id) + " 0/10")), gl + 238, y);
             else direita((h[i].custo(n) <= ClienteEstado.tp ? "\u00a78" : "\u00a74") + "TP: " + Efeitos.curto(h[i].custo(n)) + (h[i].mente(n) > 0 ? (h[i].mente(n) <= mente ? " \u00a78" : " \u00a74") + "M: " + h[i].mente(n) : ""), gl + 238, y);
-            if (em(mx, my, gl + 18, y - 1, 220, 10)) dica = certeza == i ? t("dragonblockc.hab.certeza") : t("dragonblockc.hab." + h[i].id + ".ajuda");
+            if (em(mx, my, gl + 18, y - 1, 220, 10)) dica = certeza == i ? t("dragonblockc.hab.certeza") : t("dragonblockc.hab." + h[i].id + ".ajuda") + (n == 0 ? "\n" + t("dragonblockc.hab.quem", mestres(h[i])) : "");
         }
         escrever("TP: \u00a78" + Efeitos.curto(ClienteEstado.tp) + "  \u00a70" + t("dragonblockc.status.atributo.4") + ": \u00a78" + Efeitos.curto(mente), gl + 10, gt + 146);
     }
