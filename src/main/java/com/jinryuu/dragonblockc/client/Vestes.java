@@ -18,18 +18,19 @@ public class Vestes {
     private final ModeloPecas pecas = new ModeloPecas("vestes.txt", 64, 32);
 
     void desenhar(MatrixStack p, IRenderTypeBuffer buffer, int luz, int camada, AbstractClientPlayerEntity j, PlayerModel<AbstractClientPlayerEntity> m) {
-        for (EquipmentSlotType s : ONDE) {
-            Item i = j.getItemStackFromSlot(s).getItem();
-            if (!(i instanceof Vestida) || ((Vestida) i).veste().isEmpty()) continue;
-            String v = ((Vestida) i).veste();
-            RenderType t = RenderType.getEntityCutoutNoCull(new ResourceLocation(DragonBlockC.MODID, "textures/entity/vestes/" + v + ".png"));
-            parte(p, buffer, t, luz, camada, v + ".cabeca", m.bipedHead);
-            parte(p, buffer, t, luz, camada, v + ".corpo", m.bipedBody);
-            parte(p, buffer, t, luz, camada, v + ".bracoD", m.bipedRightArm);
-            parte(p, buffer, t, luz, camada, v + ".bracoE", m.bipedLeftArm);
-            parte(p, buffer, t, luz, camada, v + ".pernaD", m.bipedRightLeg);
-            parte(p, buffer, t, luz, camada, v + ".pernaE", m.bipedLeftLeg);
-        }
+        for (EquipmentSlotType s : ONDE) desenhar(p, buffer, luz, camada, j.getItemStackFromSlot(s).getItem(), m);
+    }
+
+    void desenhar(MatrixStack p, IRenderTypeBuffer buffer, int luz, int camada, Item i, PlayerModel<AbstractClientPlayerEntity> m) {
+        if (!(i instanceof Vestida) || ((Vestida) i).veste().isEmpty()) return;
+        String v = ((Vestida) i).veste();
+        RenderType t = RenderType.getEntityCutoutNoCull(new ResourceLocation(DragonBlockC.MODID, "textures/entity/vestes/" + v + ".png"));
+        parte(p, buffer, t, luz, camada, v + ".cabeca", m.bipedHead);
+        parte(p, buffer, t, luz, camada, v + ".corpo", m.bipedBody);
+        parte(p, buffer, t, luz, camada, v + ".bracoD", m.bipedRightArm);
+        parte(p, buffer, t, luz, camada, v + ".bracoE", m.bipedLeftArm);
+        parte(p, buffer, t, luz, camada, v + ".pernaD", m.bipedRightLeg);
+        parte(p, buffer, t, luz, camada, v + ".pernaE", m.bipedLeftLeg);
     }
 
     private void parte(MatrixStack p, IRenderTypeBuffer buffer, RenderType t, int luz, int camada, String grupo, ModelRenderer corpo) {

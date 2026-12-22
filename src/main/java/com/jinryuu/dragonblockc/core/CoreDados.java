@@ -29,7 +29,7 @@ public class CoreDados {
     public static void setKi(PlayerEntity p, long v) { dados(p).putLong("ki", Math.max(0, v)); }
 
     public static int lib(PlayerEntity p) { return dados(p).contains("lib") ? dados(p).getInt("lib") : 100; }
-    public static void setLib(PlayerEntity p, int v) { dados(p).putInt("lib", Math.max(5, Math.min(100, v))); }
+    public static void setLib(PlayerEntity p, int v) { dados(p).putInt("lib", Math.max(5, Math.min(Ficha.liberacaoMax(p), v))); }
 
     public static int forma(PlayerEntity p) { return dados(p).contains("forma") ? dados(p).getInt("forma") : -1; }
     public static void setForma(PlayerEntity p, int o) { dados(p).putInt("forma", o); }

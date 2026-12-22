@@ -94,7 +94,10 @@ public class ModExtras {
         semItem("medical_moss_crop", () -> new MusgoBlock(false, planta()));
         reg("wild_medical_moss", () -> new MusgoBlock(true, planta()));
         ModItems.ITEMS.register("medical_moss", () -> new MusgoItem(p()));
-        ModItems.ITEMS.register("medical_liquid_bucket", () -> new BaldeMedicinalItem(p().maxStackSize(1)));
+        Medicinal.registrar();
+        // Pedras com padrao do original: nao se quebram com poder; uma tinta muda a cor.
+        for (int i = 1; i <= 5; i++) for (int k = 0; k < 16; k++) { int n = i, cor = k; reg("pattern_stone" + i + "_" + CORES[k], () -> new PadraoBlock(n, cor, pedra(3, 6000000).harvestLevel(1))); }
+        reg("namekian_throne", () -> new TronoBlock(pedra(3, 30).notSolid()));
 
         reg("gravity_device", () -> new com.jinryuu.dragonblockc.mundo.GravidadeBlock(Block.Properties.create(Material.IRON).hardnessAndResistance(4, 10).harvestTool(ToolType.PICKAXE).sound(SoundType.METAL)));
 

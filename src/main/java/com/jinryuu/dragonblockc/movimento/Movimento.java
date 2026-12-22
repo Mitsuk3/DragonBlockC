@@ -5,6 +5,7 @@ import com.jinryuu.dragonblockc.ModSons;
 import com.jinryuu.dragonblockc.cena.Cenas;
 import com.jinryuu.dragonblockc.core.CoreDados;
 import com.jinryuu.dragonblockc.core.CoreRegras;
+import com.jinryuu.dragonblockc.core.Habilidade;
 import com.jinryuu.dragonblockc.ki.KiEntity;
 import com.jinryuu.dragonblockc.rede.PacoteEfeito;
 import com.jinryuu.dragonblockc.rede.Rede;
@@ -100,7 +101,7 @@ public class Movimento {
     /** Ki gasto em meio segundo de voo. */
     public static long gastoVoo(ServerPlayerEntity p, long max) {
         if (!VOANDO.contains(p.getUniqueID()) || p.isCreative()) return 0;
-        double taxa = (RAPIDO.contains(p.getUniqueID()) ? 0.008 : 0.003) * 100.0 / (100.0 + Math.max(0, CoreRegras.efetivo(p, CoreRegras.MEN) - 5));
+        double taxa = (RAPIDO.contains(p.getUniqueID()) ? 0.008 : 0.003) * 100.0 / (100.0 + Math.max(0, CoreRegras.efetivo(p, CoreRegras.MEN) - 5)) * (1.05 - 0.05 * Habilidade.VOO.nivel(p));
         long gasto = Math.max(1, (long) (max * taxa));
         if (CoreDados.ki(p) <= gasto) {
             voar(p, false);
@@ -117,8 +118,7 @@ public class Movimento {
         long t = agora(p);
         if (perseguir(p, l, t) || esquivar(p, l, t)) return;
         if (duplo ? t > l.duploPermitido || t < l.duploAte : t < l.dashAte) return;
-        long custo = Math.max(2, CoreRegras.kiMax(p) / (duplo ? 40 : 80));
-        if (!gastar(p, custo)) return;
+        if (!com.jinryuu.dragonblockc.core.Ficha.gastarVigor(p, (duplo ? 0.12 : 0.07) * (1 - 0.04 * Habilidade.DASH.nivel(p)))) return;
         l.dashAte = t + RECARGA_DASH;
         if (duplo) { l.duploAte = t + RECARGA_DUPLO; l.duploPermitido = 0; } else l.duploPermitido = t + JANELA_DUPLO;
 
@@ -126,7 +126,7 @@ public class Movimento {
         Vec3d f = new Vec3d(-Math.sin(yaw), 0, Math.cos(yaw)), d = new Vec3d(-Math.cos(yaw), 0, -Math.sin(yaw));
         Vec3d dir = f.scale(Math.signum(frente)).add(d.scale(Math.signum(lado)));
         dir = dir.lengthSquared() < 0.01 ? f : dir.normalize();
-        double forca = (1.15 + com.jinryuu.dragonblockc.core.SemLimite.teto(Math.max(0, CoreRegras.efetivo(p, CoreRegras.DES) - 5) * 0.004, 1.4)) * (duplo ? 1.5 : 1.0);
+        double forca = (1.15 + com.jinryuu.dragonblockc.core.SemLimite.teto(Math.max(0, CoreRegras.efetivo(p, CoreRegras.DES) - 5) * 0.004, 1.4)) * (duplo ? 1.5 : 1.0) * (0.95 + 0.05 * Habilidade.DASH.nivel(p));
         boolean voando = VOANDO.contains(p.getUniqueID());
         impulso(p, dir.scale(voando ? forca * 1.4 : forca).add(0, voando ? 0 : p.onGround ? 0.32 : 0.18, 0));
         ((ServerWorld) p.world).spawnParticle(ParticleTypes.CLOUD, p.getPosX(), p.getPosY() + 0.3, p.getPosZ(), 12, 0.3, 0.1, 0.3, 0.05);
@@ -190,6 +190,14 @@ public class Movimento {
         return false;
     }
 
+    /** Leva o jogador a um ponto livre, com o som e a fumaca do teletransporte. */
+    static void sumir(ServerPlayerEntity p, double x, double y, double z) {
+        efeitoSumir(p);
+        p.connection.setPlayerLocation(x, y, z, p.rotationYaw, p.rotationPitch);
+        p.fallDistance = 0;
+        efeitoSumir(p);
+    }
+
     private static boolean livre(World w, double x, double y, double z) {
         BlockPos b = new BlockPos(x, y + 0.1, z);
         return !w.getBlockState(b).getMaterial().blocksMovement() && !w.getBlockState(b.up()).getMaterial().blocksMovement();
@@ -245,9 +253,7 @@ public class Movimento {
                     }
                     return;
                 }
-                long custo = Math.max(1, CoreRegras.kiMax(p) / 50);
-                if (CoreDados.ki(p) >= custo) {
-                    CoreDados.setKi(p, CoreDados.ki(p) - custo);
+                if (com.jinryuu.dragonblockc.core.Ficha.gastarVigor(p, 0.05)) {
                     e.setAmount(e.getAmount() * 0.35f);
                 } else bloquear(p, false); // defesa quebrada
             }
@@ -311,11 +317,21 @@ public class Movimento {
         if (p.ticksExisted % 10 == 0) velocidade(p);
     }
 
+    /** Turbo (R): corre e voa mais rapido enquanto houver vigor. */
+    public static void turbo(ServerPlayerEntity p) {
+        boolean liga = !com.jinryuu.dragonblockc.core.Ficha.op(p, com.jinryuu.dragonblockc.core.Ficha.TURBO);
+        if (liga && com.jinryuu.dragonblockc.core.Ficha.vigor(p) < com.jinryuu.dragonblockc.core.Ficha.vigorMax(p) * 0.1) { p.sendStatusMessage(new TranslationTextComponent("dragonblockc.sem_vigor"), true); return; }
+        com.jinryuu.dragonblockc.core.Ficha.op(p, com.jinryuu.dragonblockc.core.Ficha.TURBO, liga);
+        p.sendStatusMessage(new TranslationTextComponent(liga ? "dragonblockc.turbo.ligou" : "dragonblockc.turbo.desligou"), true);
+        if (liga) { ModSons.tocar(p, ModSons.FORMA_AURA.get(), 0.7f); ((ServerWorld) p.world).spawnParticle(ParticleTypes.CLOUD, p.getPosX(), p.getPosY() + 0.3, p.getPosZ(), 16, 0.4, 0.2, 0.4, 0.08); }
+        Rede.enviarVisual(p);
+    }
+
     /** Destreza deixa a corrida mais rapida (sem teto; use a liberacao de poder para correr mais devagar). */
     private static void velocidade(ServerPlayerEntity p) {
         IAttributeInstance a = p.getAttribute(SharedMonsterAttributes.MOVEMENT_SPEED);
         double bonus = CoreDados.racaEscolhida(p) && p.isSprinting()
-                ? com.jinryuu.dragonblockc.core.SemLimite.teto(Math.max(0, CoreRegras.efetivo(p, CoreRegras.DES) - 5) * 0.003 * CoreDados.lib(p) / 100.0, 0.9) : 0;
+                ? com.jinryuu.dragonblockc.core.SemLimite.teto(Math.max(0, CoreRegras.efetivo(p, CoreRegras.DES) - 5) * 0.003 * CoreDados.lib(p) / 100.0, 0.9) + (com.jinryuu.dragonblockc.core.Ficha.op(p, com.jinryuu.dragonblockc.core.Ficha.TURBO) ? 0.7 : 0) : 0;
         AttributeModifier m = a.getModifier(VELOCIDADE);
         if (m != null && Math.abs(m.getAmount() - bonus) < 0.001) return;
         if (m != null) a.removeModifier(m);
@@ -327,6 +343,23 @@ public class Movimento {
         if (!(e.getEntityLiving() instanceof ServerPlayerEntity)) return;
         ServerPlayerEntity p = (ServerPlayerEntity) e.getEntityLiving();
         if (CoreDados.racaEscolhida(p)) e.setDistance((float) (e.getDistance() - CoreRegras.efetivo(p, CoreRegras.CON) * 0.1));
+    }
+
+    /**
+     * O servidor compara o deslocamento com a velocidade que ele conhece e recusa mais de 10 blocos por tick. Entre um tick e outro, quando os
+     * pacotes de movimento sao lidos, quem voa recebe a velocidade permitida; durante o tick ela volta a zero, para nao virar empurrao.
+     */
+    @SubscribeEvent
+    public static void limiteDeVoo(TickEvent.ServerTickEvent e) {
+        net.minecraft.server.MinecraftServer s = net.minecraftforge.fml.server.ServerLifecycleHooks.getCurrentServer();
+        if (s == null || VOANDO.isEmpty()) return;
+        Vec3d v = e.phase == TickEvent.Phase.END ? new Vec3d(0, com.jinryuu.dragonblockc.Config.VOO_MAXIMO.get() + 4, 0) : Vec3d.ZERO;
+        for (ServerPlayerEntity p : s.getPlayerList().getPlayers()) if (VOANDO.contains(p.getUniqueID())) p.setMotion(v);
+    }
+
+    @SubscribeEvent(priority = EventPriority.HIGHEST)
+    public static void antesDoGolpe(LivingAttackEvent e) {
+        if (e.getEntityLiving() instanceof ServerPlayerEntity && VOANDO.contains(e.getEntityLiving().getUniqueID())) e.getEntityLiving().setMotion(Vec3d.ZERO);
     }
 
     /** Aviso para o cliente quando o golpe e anulado pela esquiva. */

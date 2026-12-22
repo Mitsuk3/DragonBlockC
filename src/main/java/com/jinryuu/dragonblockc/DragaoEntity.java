@@ -107,7 +107,7 @@ public class DragaoEntity extends CreatureEntity {
         if (mao != Hand.MAIN_HAND) return false;
         if (jogador instanceof ServerPlayerEntity) {
             if (podePedir((ServerPlayerEntity) jogador)) abrirPedidos((ServerPlayerEntity) jogador);
-            else jogador.sendStatusMessage(new StringTextComponent("Só quem reuniu as esferas pode fazer o pedido."), true);
+            else jogador.sendStatusMessage(new net.minecraft.util.text.TranslationTextComponent("dragonblockc.dragao.so_quem"), true);
         }
         return true;
     }

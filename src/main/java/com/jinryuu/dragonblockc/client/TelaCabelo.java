@@ -76,7 +76,7 @@ public class TelaCabelo extends Screen {
     }
 
     private Button botao(int x, int y, int l, int a, String chave, Runnable acao) {
-        return addButton(new Button(x, y, l, a, I18n.format(chave), b -> { aviso = ""; acao.run(); guardar(); init(Minecraft.getInstance(), width, height); }));
+        return addButton(new Botao(x, y, l, a, I18n.format(chave), b -> { aviso = ""; acao.run(); guardar(); init(Minecraft.getInstance(), width, height); }));
     }
 
     private int quantas() { return Mechas.COLUNAS[face] * Mechas.LINHAS[face]; }
@@ -132,8 +132,8 @@ public class TelaCabelo extends Screen {
         InventoryScreen.drawEntityOnScreen(px, topo() + 60 + tam * 3 / 2, tam, 0, 0, Minecraft.getInstance().player);
         CabeloProprio.destaque = -1;
         int x = esquerda();
-        fill(x - 5, 0, width, height, 0xC0101018);
-        drawCenteredString(font, title.getFormattedText(), x + LARG / 2, topo() - 11, 0xFFDD55);
+        Gui.janela("gui", x - 7, topo() - 6, LARG + 14, Math.min(height, ajusteY(5) + 66) - topo(), 256, 159);
+        drawCenteredString(font, title.getFormattedText(), px, 6, 0xFFDD55);
         for (int i = 0; i < quantas(); i++) {
             int n = Mechas.inicio(face) + i, cx = x + i % Mechas.COLUNAS[face] * CELULA, cy = gradeY() + i / Mechas.COLUNAS[face] * CELULA;
             fill(cx, cy, cx + CELULA - 1, cy + CELULA - 1, n == mecha ? 0xFFFF40FF : 0xFF000000);
@@ -142,8 +142,8 @@ public class TelaCabelo extends Screen {
         }
         for (int i = 0; i < Mechas.CAMPOS; i++) {
             int valor = m[mecha][i] - (i >= Mechas.INCLINA ? 8 : 0);
-            font.drawStringWithShadow(I18n.format(C + "campo." + i), x, ajusteY(i) + 4, 0xFFFFFF);
-            drawCenteredString(font, String.valueOf(valor), x + LARG - 58, ajusteY(i) + 4, 0xFFFF80);
+            font.drawString(I18n.format(C + "campo." + i), x, ajusteY(i) + 4, 0);
+            font.drawString(String.valueOf(valor), x + LARG - 58 - font.getStringWidth(String.valueOf(valor)) / 2f, ajusteY(i) + 4, 0x0000A0);
         }
         drawCenteredString(font, I18n.format(aviso.isEmpty() ? C + "girar" : aviso), px, height - 14, aviso.isEmpty() ? 0x999999 : 0xFFDD55);
         super.render(mx, my, parcial);

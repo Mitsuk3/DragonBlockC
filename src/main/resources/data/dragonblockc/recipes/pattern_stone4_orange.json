@@ -1,0 +1,8 @@
+{
+ "type":"minecraft:stonecutting",
+ "ingredient":{
+  "item":"dragonblockc:colored_stone_orange"
+ },
+ "result":"dragonblockc:pattern_stone4_orange",
+ "count":1
+}

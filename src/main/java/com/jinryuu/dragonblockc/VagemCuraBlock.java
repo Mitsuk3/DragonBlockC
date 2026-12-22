@@ -30,7 +30,7 @@ public class VagemCuraBlock extends Block {
             libera = 0;
         }
         if (agora < libera) {
-            jogador.sendStatusMessage(new StringTextComponent("A Vagem de Cura está recarregando (" + ((libera - agora) / 20 + 1) + " s)."), true);
+            jogador.sendStatusMessage(new net.minecraft.util.text.TranslationTextComponent("dragonblockc.vagem.recarga", (libera - agora) / 20 + 1), true);
             return ActionResultType.SUCCESS;
         }
         jogador.setHealth(jogador.getMaxHealth());
@@ -38,7 +38,7 @@ public class VagemCuraBlock extends Block {
         jogador.clearActivePotions();
         CoreDados.setKi(jogador, CoreRegras.kiMax(jogador));
         jogador.getPersistentData().putLong("vagemRecarga", agora + RECARGA_TICKS);
-        jogador.sendStatusMessage(new StringTextComponent("Vida, fome e ki restaurados!"), true);
+        jogador.sendStatusMessage(new net.minecraft.util.text.TranslationTextComponent("dragonblockc.vagem.curou"), true);
         if (jogador instanceof ServerPlayerEntity) Rede.sincronizar((ServerPlayerEntity) jogador);
         return ActionResultType.SUCCESS;
     }

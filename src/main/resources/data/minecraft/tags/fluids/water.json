@@ -1,0 +1,7 @@
+{
+ "replace":false,
+ "values":[
+  "dragonblockc:medical_liquid",
+  "dragonblockc:flowing_medical_liquid"
+ ]
+}

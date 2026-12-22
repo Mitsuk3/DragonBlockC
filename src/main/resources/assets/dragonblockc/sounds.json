@@ -1,320 +1,392 @@
 {
-  "dragao.invocar": {
-    "category": "neutral",
-    "sounds": [
-      "dragonblockc:dragao/makeone"
-    ]
-  },
-  "dragao.conceder": {
-    "category": "neutral",
-    "sounds": [
-      "dragonblockc:dragao/grant"
-    ]
-  },
-  "dragao.partir": {
-    "category": "neutral",
-    "sounds": [
-      "dragonblockc:dragao/fly"
-    ]
-  },
-  "ki.rajada": {
-    "category": "player",
-    "sounds": [
-      "dragonblockc:ki/kiball_release"
-    ]
-  },
-  "ki.kamehameha_carga": {
-    "category": "player",
-    "sounds": [
-      "dragonblockc:ki/hame"
-    ]
-  },
-  "ki.kamehameha": {
-    "category": "player",
-    "sounds": [
-      "dragonblockc:ki/hafire"
-    ]
-  },
-  "ki.galick_carga": {
-    "category": "player",
-    "sounds": [
-      "dragonblockc:ki/cgallitgun"
-    ]
-  },
-  "ki.galick": {
-    "category": "player",
-    "sounds": [
-      "dragonblockc:ki/fgallitgun"
-    ]
-  },
-  "ki.makanko_carga": {
-    "category": "player",
-    "sounds": [
-      "dragonblockc:ki/cspecialbeamcannon"
-    ]
-  },
-  "ki.makanko": {
-    "category": "player",
-    "sounds": [
-      "dragonblockc:ki/fspecialbeamcannon"
-    ]
-  },
-  "ki.kienzan_carga": {
-    "category": "player",
-    "sounds": [
-      "dragonblockc:ki/ckidisc"
-    ]
-  },
-  "ki.kienzan": {
-    "category": "player",
-    "sounds": [
-      "dragonblockc:ki/disc_fire"
-    ]
-  },
-  "ki.dodonpa": {
-    "category": "player",
-    "sounds": [
-      "dragonblockc:ki/fingerleser"
-    ]
-  },
-  "ki.genki_carga": {
-    "category": "player",
-    "sounds": [
-      "dragonblockc:ki/cspiritbomb"
-    ]
-  },
-  "ki.genki": {
-    "category": "player",
-    "sounds": [
-      "dragonblockc:ki/fspiritbomb"
-    ]
-  },
-  "ki.chuva": {
-    "category": "player",
-    "sounds": [
-      "dragonblockc:ki/renzoku"
-    ]
-  },
-  "ki.explosao": {
-    "category": "player",
-    "sounds": [
-      "dragonblockc:ki/expl"
-    ]
-  },
-  "mov.dash": {
-    "sounds": [
-      "dragonblockc:mov/dash1",
-      "dragonblockc:mov/dash2",
-      "dragonblockc:mov/dash3"
-    ]
-  },
-  "mov.teleporte": {
-    "sounds": [
-      "dragonblockc:mov/teleporte"
-    ]
-  },
-  "mov.voo": {
-    "sounds": [
-      "dragonblockc:mov/voo"
-    ]
-  },
-  "mov.mira": {
-    "sounds": [
-      "dragonblockc:mov/mira"
-    ]
-  },
-  "mov.bloqueio": {
-    "sounds": [
-      "dragonblockc:mov/bloqueio1",
-      "dragonblockc:mov/bloqueio2"
-    ]
-  },
-  "luta.soco": {
-    "sounds": [
-      "dragonblockc:luta/soco1",
-      "dragonblockc:luta/soco2",
-      "dragonblockc:luta/soco3"
-    ]
-  },
-  "luta.finalizador": {
-    "sounds": [
-      "dragonblockc:luta/finalizador1",
-      "dragonblockc:luta/finalizador2"
-    ]
-  },
-  "forma.subir": {
-    "sounds": [
-      "dragonblockc:forma/subir"
-    ]
-  },
-  "forma.descer": {
-    "sounds": [
-      "dragonblockc:forma/descer"
-    ]
-  },
-  "forma.carga": {
-    "sounds": [
-      "dragonblockc:forma/carga"
-    ]
-  },
-  "forma.poder": {
-    "sounds": [
-      "dragonblockc:forma/poder"
-    ]
-  },
-  "forma.explosao": {
-    "sounds": [
-      "dragonblockc:forma/explosao"
-    ]
-  },
-  "forma.raio": {
-    "sounds": [
-      "dragonblockc:forma/raio"
-    ]
-  },
-  "forma.aura": {
-    "sounds": [
-      "dragonblockc:forma/aura"
-    ]
-  },
-  "raca.brado": {
-    "sounds": [
-      "dragonblockc:raca/brado"
-    ]
-  },
-  "raca.taiyoken": {
-    "sounds": [
-      "dragonblockc:raca/taiyoken"
-    ]
-  },
-  "raca.regenerar": {
-    "sounds": [
-      "dragonblockc:raca/regenerar"
-    ]
-  },
-  "raca.psiquico": {
-    "sounds": [
-      "dragonblockc:raca/psiquico"
-    ]
-  },
-  "raca.absorver": {
-    "sounds": [
-      "dragonblockc:raca/absorver"
-    ]
-  },
-  "ki.final_flash_carga": {
-    "sounds": [
-      "dragonblockc:ki/final_flash_carga"
-    ]
-  },
-  "ki.final_flash": {
-    "sounds": [
-      "dragonblockc:ki/final_flash"
-    ]
-  },
-  "ki.masenko_carga": {
-    "sounds": [
-      "dragonblockc:ki/masenko_carga"
-    ]
-  },
-  "ki.masenko": {
-    "sounds": [
-      "dragonblockc:ki/masenko"
-    ]
-  },
-  "ki.supernova_carga": {
-    "sounds": [
-      "dragonblockc:ki/supernova_carga"
-    ]
-  },
-  "ki.supernova": {
-    "sounds": [
-      "dragonblockc:ki/supernova"
-    ]
-  },
-  "ki.raio_morte": {
-    "sounds": [
-      "dragonblockc:ki/raio_morte"
-    ]
-  },
-  "ki.granada": {
-    "sounds": [
-      "dragonblockc:ki/granada"
-    ]
-  },
-  "musica.batalha": {
-    "sounds": [
-      {
-        "name": "dragonblockc:musica/batalha",
-        "stream": true
-      }
-    ]
-  },
-  "fusao.comeco": {
-    "sounds": [
-      "dragonblockc:fusao/comeco"
-    ]
-  },
-  "fusao.fim": {
-    "sounds": [
-      "dragonblockc:fusao/fim"
-    ]
-  },
-  "disco.1": {
-    "category": "record",
-    "sounds": [
-      {
-        "name": "dragonblockc:disco/dbc1",
-        "stream": true
-      }
-    ]
-  },
-  "disco.2": {
-    "category": "record",
-    "sounds": [
-      {
-        "name": "dragonblockc:disco/dbc2",
-        "stream": true
-      }
-    ]
-  },
-  "disco.3": {
-    "category": "record",
-    "sounds": [
-      {
-        "name": "dragonblockc:disco/dbc3",
-        "stream": true
-      }
-    ]
-  },
-  "disco.4": {
-    "category": "record",
-    "sounds": [
-      {
-        "name": "dragonblockc:disco/dbc4",
-        "stream": true
-      }
-    ]
-  },
-  "disco.5": {
-    "category": "record",
-    "sounds": [
-      {
-        "name": "dragonblockc:disco/dbc5",
-        "stream": true
-      }
-    ]
-  },
-  "oozaru.rugido": {
-    "category": "player",
-    "sounds": [
-      "dragonblockc:forma/oozaru"
-    ]
-  },
-  "scouter.ligar": {
-    "category": "player",
-    "sounds": [
-      "dragonblockc:mov/scouter"
-    ]
-  }
+ "dragao.invocar":{
+  "category":"neutral",
+  "sounds":[
+   "dragonblockc:dragao/makeone"
+  ]
+ },
+ "dragao.conceder":{
+  "category":"neutral",
+  "sounds":[
+   "dragonblockc:dragao/grant"
+  ]
+ },
+ "dragao.partir":{
+  "category":"neutral",
+  "sounds":[
+   "dragonblockc:dragao/fly"
+  ]
+ },
+ "ki.rajada":{
+  "category":"player",
+  "sounds":[
+   "dragonblockc:ki/kiball_release"
+  ]
+ },
+ "ki.kamehameha_carga":{
+  "category":"player",
+  "sounds":[
+   "dragonblockc:ki/hame"
+  ]
+ },
+ "ki.kamehameha":{
+  "category":"player",
+  "sounds":[
+   "dragonblockc:ki/hafire"
+  ]
+ },
+ "ki.galick_carga":{
+  "category":"player",
+  "sounds":[
+   "dragonblockc:ki/cgallitgun"
+  ]
+ },
+ "ki.galick":{
+  "category":"player",
+  "sounds":[
+   "dragonblockc:ki/fgallitgun"
+  ]
+ },
+ "ki.makanko_carga":{
+  "category":"player",
+  "sounds":[
+   "dragonblockc:ki/cspecialbeamcannon"
+  ]
+ },
+ "ki.makanko":{
+  "category":"player",
+  "sounds":[
+   "dragonblockc:ki/fspecialbeamcannon"
+  ]
+ },
+ "ki.kienzan_carga":{
+  "category":"player",
+  "sounds":[
+   "dragonblockc:ki/ckidisc"
+  ]
+ },
+ "ki.kienzan":{
+  "category":"player",
+  "sounds":[
+   "dragonblockc:ki/disc_fire"
+  ]
+ },
+ "ki.dodonpa":{
+  "category":"player",
+  "sounds":[
+   "dragonblockc:ki/fingerleser"
+  ]
+ },
+ "ki.genki_carga":{
+  "category":"player",
+  "sounds":[
+   "dragonblockc:ki/cspiritbomb"
+  ]
+ },
+ "ki.genki":{
+  "category":"player",
+  "sounds":[
+   "dragonblockc:ki/fspiritbomb"
+  ]
+ },
+ "ki.chuva":{
+  "category":"player",
+  "sounds":[
+   "dragonblockc:ki/renzoku"
+  ]
+ },
+ "ki.explosao":{
+  "category":"player",
+  "sounds":[
+   "dragonblockc:ki/expl"
+  ]
+ },
+ "mov.dash":{
+  "sounds":[
+   "dragonblockc:mov/dash1",
+   "dragonblockc:mov/dash2",
+   "dragonblockc:mov/dash3"
+  ]
+ },
+ "mov.teleporte":{
+  "sounds":[
+   "dragonblockc:mov/teleporte"
+  ]
+ },
+ "mov.voo":{
+  "sounds":[
+   "dragonblockc:mov/voo"
+  ]
+ },
+ "mov.mira":{
+  "sounds":[
+   "dragonblockc:mov/mira"
+  ]
+ },
+ "mov.bloqueio":{
+  "sounds":[
+   "dragonblockc:mov/bloqueio1",
+   "dragonblockc:mov/bloqueio2"
+  ]
+ },
+ "luta.soco":{
+  "sounds":[
+   "dragonblockc:luta/soco1",
+   "dragonblockc:luta/soco2",
+   "dragonblockc:luta/soco3"
+  ]
+ },
+ "luta.finalizador":{
+  "sounds":[
+   "dragonblockc:luta/finalizador1",
+   "dragonblockc:luta/finalizador2"
+  ]
+ },
+ "forma.subir":{
+  "sounds":[
+   "dragonblockc:forma/subir"
+  ]
+ },
+ "forma.descer":{
+  "sounds":[
+   "dragonblockc:forma/descer"
+  ]
+ },
+ "forma.carga":{
+  "sounds":[
+   "dragonblockc:forma/carga"
+  ]
+ },
+ "forma.poder":{
+  "sounds":[
+   "dragonblockc:forma/poder"
+  ]
+ },
+ "forma.explosao":{
+  "sounds":[
+   "dragonblockc:forma/explosao"
+  ]
+ },
+ "forma.raio":{
+  "sounds":[
+   "dragonblockc:forma/raio"
+  ]
+ },
+ "forma.aura":{
+  "sounds":[
+   "dragonblockc:forma/aura"
+  ]
+ },
+ "raca.brado":{
+  "sounds":[
+   "dragonblockc:raca/brado"
+  ]
+ },
+ "raca.taiyoken":{
+  "sounds":[
+   "dragonblockc:raca/taiyoken"
+  ]
+ },
+ "raca.regenerar":{
+  "sounds":[
+   "dragonblockc:raca/regenerar"
+  ]
+ },
+ "raca.psiquico":{
+  "sounds":[
+   "dragonblockc:raca/psiquico"
+  ]
+ },
+ "raca.absorver":{
+  "sounds":[
+   "dragonblockc:raca/absorver"
+  ]
+ },
+ "ki.final_flash_carga":{
+  "sounds":[
+   "dragonblockc:ki/final_flash_carga"
+  ]
+ },
+ "ki.final_flash":{
+  "sounds":[
+   "dragonblockc:ki/final_flash"
+  ]
+ },
+ "ki.masenko_carga":{
+  "sounds":[
+   "dragonblockc:ki/masenko_carga"
+  ]
+ },
+ "ki.masenko":{
+  "sounds":[
+   "dragonblockc:ki/masenko"
+  ]
+ },
+ "ki.supernova_carga":{
+  "sounds":[
+   "dragonblockc:ki/supernova_carga"
+  ]
+ },
+ "ki.supernova":{
+  "sounds":[
+   "dragonblockc:ki/supernova"
+  ]
+ },
+ "ki.raio_morte":{
+  "sounds":[
+   "dragonblockc:ki/raio_morte"
+  ]
+ },
+ "ki.granada":{
+  "sounds":[
+   "dragonblockc:ki/granada"
+  ]
+ },
+ "musica.batalha":{
+  "sounds":[
+   {
+    "name":"dragonblockc:musica/batalha",
+    "stream":true
+   }
+  ]
+ },
+ "fusao.comeco":{
+  "sounds":[
+   "dragonblockc:fusao/comeco"
+  ]
+ },
+ "fusao.fim":{
+  "sounds":[
+   "dragonblockc:fusao/fim"
+  ]
+ },
+ "disco.1":{
+  "category":"record",
+  "sounds":[
+   {
+    "name":"dragonblockc:disco/dbc1",
+    "stream":true
+   }
+  ]
+ },
+ "disco.2":{
+  "category":"record",
+  "sounds":[
+   {
+    "name":"dragonblockc:disco/dbc2",
+    "stream":true
+   }
+  ]
+ },
+ "disco.3":{
+  "category":"record",
+  "sounds":[
+   {
+    "name":"dragonblockc:disco/dbc3",
+    "stream":true
+   }
+  ]
+ },
+ "disco.4":{
+  "category":"record",
+  "sounds":[
+   {
+    "name":"dragonblockc:disco/dbc4",
+    "stream":true
+   }
+  ]
+ },
+ "disco.5":{
+  "category":"record",
+  "sounds":[
+   {
+    "name":"dragonblockc:disco/dbc5",
+    "stream":true
+   }
+  ]
+ },
+ "oozaru.rugido":{
+  "category":"player",
+  "sounds":[
+   "dragonblockc:forma/oozaru"
+  ]
+ },
+ "scouter.ligar":{
+  "category":"player",
+  "sounds":[
+   "dragonblockc:mov/scouter"
+  ]
+ },
+ "dino.paozussauro.voz":{
+  "subtitle":"dragonblockc.legenda.dino.paozussauro",
+  "sounds":[
+   "dragonblockc:dino/paozussauro_voz"
+  ]
+ },
+ "dino.paozussauro.dor":{
+  "subtitle":"dragonblockc.legenda.dino.paozussauro",
+  "sounds":[
+   "dragonblockc:dino/paozussauro_dor"
+  ]
+ },
+ "dino.paozussauro.morte":{
+  "subtitle":"dragonblockc.legenda.dino.paozussauro",
+  "sounds":[
+   "dragonblockc:dino/paozussauro_morte"
+  ]
+ },
+ "dino.parassauro.voz":{
+  "subtitle":"dragonblockc.legenda.dino.parassauro",
+  "sounds":[
+   "dragonblockc:dino/parassauro_voz"
+  ]
+ },
+ "dino.parassauro.dor":{
+  "subtitle":"dragonblockc.legenda.dino.parassauro",
+  "sounds":[
+   "dragonblockc:dino/parassauro_dor"
+  ]
+ },
+ "dino.parassauro.morte":{
+  "subtitle":"dragonblockc.legenda.dino.parassauro",
+  "sounds":[
+   "dragonblockc:dino/parassauro_morte"
+  ]
+ },
+ "dino.triceratope.voz":{
+  "subtitle":"dragonblockc.legenda.dino.triceratope",
+  "sounds":[
+   "dragonblockc:dino/triceratope_voz"
+  ]
+ },
+ "dino.triceratope.dor":{
+  "subtitle":"dragonblockc.legenda.dino.triceratope",
+  "sounds":[
+   "dragonblockc:dino/triceratope_dor"
+  ]
+ },
+ "dino.triceratope.morte":{
+  "subtitle":"dragonblockc.legenda.dino.triceratope",
+  "sounds":[
+   "dragonblockc:dino/triceratope_morte"
+  ]
+ },
+ "dino.dente_de_sabre.voz":{
+  "subtitle":"dragonblockc.legenda.dino.dente_de_sabre",
+  "sounds":[
+   "dragonblockc:dino/dente_de_sabre_voz"
+  ]
+ },
+ "dino.dente_de_sabre.dor":{
+  "subtitle":"dragonblockc.legenda.dino.dente_de_sabre",
+  "sounds":[
+   "dragonblockc:dino/dente_de_sabre_dor"
+  ]
+ },
+ "dino.dente_de_sabre.morte":{
+  "subtitle":"dragonblockc.legenda.dino.dente_de_sabre",
+  "sounds":[
+   "dragonblockc:dino/dente_de_sabre_morte"
+  ]
+ }
 }

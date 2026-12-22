@@ -8,7 +8,7 @@ import java.util.Set;
 
 /** Formas de transformacao por raca (valores aproximados). Requisito = soma dos pontos de atributo. */
 public enum Forma {
-    KAIOKEN("kaioken", 20, 1.35, 3.0, 0xFF3030, Raca.HUMANO, Raca.SAIYAJIN, Raca.MEIO_SAIYAJIN),
+    KAIOKEN("kaioken", 20, 1.35, 3.0, 0xFF3030, Raca.HUMANO, Raca.SAIYAJIN, Raca.MEIO_SAIYAJIN, Raca.KAIOSHIN),
     SSJ("ssj", 100, 1.7, 0.8, 0xFFE030, Raca.SAIYAJIN, Raca.MEIO_SAIYAJIN),
     SSJ2("ssj2", 300, 2.2, 1.2, 0xFFF060, Raca.SAIYAJIN, Raca.MEIO_SAIYAJIN),
     SSJ3("ssj3", 800, 3.0, 2.0, 0xFFD000, Raca.SAIYAJIN, Raca.MEIO_SAIYAJIN),
@@ -37,7 +37,17 @@ public enum Forma {
     // Etapa 8. As duas formas de Oozaru nao pertencem a lista de nenhuma raca: so a lua cheia chega nelas (ver Oozaru).
     SSJ4("ssj4", 1500, 3.9, 1.6, 0xE03050, Raca.SAIYAJIN, Raca.MEIO_SAIYAJIN),
     OOZARU("oozaru", 0, 3.0, 0.3, 0x8A5A30),
-    OOZARU_DOURADO("oozaru_dourado", 800, 4.5, 0.5, 0xFFD840);
+    OOZARU_DOURADO("oozaru_dourado", 800, 4.5, 0.5, 0xFFD840),
+    // Etapa 10.
+    SSJ_GOD("ssj_god", 1700, 4.15, 1.6, 0xFF4048, Raca.SAIYAJIN, Raca.MEIO_SAIYAJIN),
+    ANDROIDE_SOBRECARGA("androide_sobrecarga", 100, 1.6, 0.0, 0x40E0FF, Raca.ANDROIDE),
+    ANDROIDE_SUPER("androide_super", 450, 2.4, 0.0, 0x4080FF, Raca.ANDROIDE),
+    ANDROIDE_FUSAO("androide_fusao", 1200, 3.6, 0.3, 0xFF9040, Raca.ANDROIDE),
+    ANDROIDE_INFINITO("androide_infinito", 2500, 5.0, 0.5, 0xFFF060, Raca.ANDROIDE),
+    KAIO_DESPERTAR("kaio_despertar", 150, 1.7, 0.9, 0xC0A0FF, Raca.KAIOSHIN),
+    KAIO_RITUAL("kaio_ritual", 600, 2.6, 1.3, 0xFFFFFF, Raca.KAIOSHIN),
+    KAIO_LUZ("kaio_luz", 1300, 3.7, 1.8, 0xFFE8A0, Raca.KAIOSHIN),
+    KAIO_ROSE("kaio_rose", 2500, 5.0, 2.4, 0xFF60A8, Raca.KAIOSHIN);
 
     public final String id;
     public final long limiar;
@@ -69,7 +79,9 @@ public enum Forma {
     public int corCabelo() {
         switch (this) {
             case SSJ: case SSJ2: case SSJ3: case SSJ_BLUE: return cor;
-            case DIVINO_HUMANO: return 0xD02840;
+            case SSJ_GOD: case DIVINO_HUMANO: return 0xD02840;
+            case KAIO_ROSE: return 0xF070B0;
+            case ANDROIDE_FUSAO: return 0xF08030;
             case FERA: return 0xE8E8F8;
             case SSJ4: return 0x201418;
             default: return -1;
@@ -80,7 +92,10 @@ public enum Forma {
     public int corOlhos() {
         switch (this) {
             case SSJ: case SSJ2: case SSJ3: return 0x30D0B0;
-            case SSJ_BLUE: return 0x30A0FF;
+            case SSJ_BLUE: case ANDROIDE_SUPER: case ANDROIDE_INFINITO: return 0x30A0FF;
+            case SSJ_GOD: return 0xE03040;
+            case KAIO_ROSE: return 0x909090;
+            case KAIO_LUZ: return 0xFFE080;
             case DIVINO_HUMANO: case FERA: case NAMEK_LARANJA: case MAJIN_ABSOLUTO: return 0xE02020;
             case ARCO_NEGRA: return 0xD02060;
             case MAJIN_DIVINO: case SSJ4: return 0xFFE040;
@@ -94,6 +109,7 @@ public enum Forma {
         switch (this) {
             case ARCO_DOURADA: return 0xFFD040;
             case ARCO_NEGRA: return 0x34303C;
+            case ANDROIDE_FUSAO: return 0x7088C8;
             case NAMEK_LARANJA: return 0xE88830;
             case MAJIN_ABSOLUTO: return 0xB05080;
             case MAJIN_DIVINO: return 0xF060C8;
@@ -106,7 +122,7 @@ public enum Forma {
         switch (this) {
             case ARCO_2: return 1.2f;
             case ARCO_100: case MAJIN_MAIS: case KI_TOTAL: return 1.08f;
-            case NAMEK_LARANJA: return 1.2f;
+            case NAMEK_LARANJA: case ANDROIDE_FUSAO: return 1.2f;
             case MAJIN_PURO: return 0.88f;
             case OOZARU: case OOZARU_DOURADO: return 4.0f;
             default: return 1.0f;

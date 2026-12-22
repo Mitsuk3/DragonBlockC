@@ -32,7 +32,7 @@ public class Oozaru {
 
     private static boolean temCauda(PlayerEntity p) {
         int r = CoreDados.raca(p);
-        return (r == Raca.SAIYAJIN.ordinal() || r == Raca.MEIO_SAIYAJIN.ordinal()) && !CoreDados.dados(p).getBoolean("caudaEnrolada");
+        return (r == Raca.SAIYAJIN.ordinal() || r == Raca.MEIO_SAIYAJIN.ordinal()) && !CoreDados.dados(p).getBoolean("caudaEnrolada") && !CoreDados.dados(p).getBoolean("semCauda");
     }
 
     public static boolean luaCheia(World w) {

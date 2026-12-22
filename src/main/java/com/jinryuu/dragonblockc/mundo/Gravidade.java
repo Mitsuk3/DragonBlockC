@@ -6,7 +6,6 @@ import com.jinryuu.dragonblockc.core.CoreDados;
 import com.jinryuu.dragonblockc.core.CoreRegras;
 import com.jinryuu.dragonblockc.core.Racas;
 import com.jinryuu.dragonblockc.rede.Rede;
-import net.minecraft.block.BlockState;
 import net.minecraft.entity.player.PlayerEntity;
 import net.minecraft.entity.player.ServerPlayerEntity;
 import net.minecraft.item.ItemStack;
@@ -23,7 +22,6 @@ import net.minecraftforge.fml.common.Mod;
 /** Gravidade dos planetas, do aparelho de treino e das roupas pesadas: atrapalha quem e fraco e treina quem aguenta. */
 @Mod.EventBusSubscriber(modid = DragonBlockC.MODID)
 public class Gravidade {
-    private static final int ALCANCE = 8;
     private static final DamageSource ESMAGADO = new DamageSource("dragonblockc.gravidade").setDamageBypassesArmor();
 
     /** Gravidade natural do lugar, em G. */
@@ -32,19 +30,24 @@ public class Gravidade {
         return ModMundos.ehAlem(m) && p.getZ() < -3690 && p.getY() > 100 ? 10 : 1; // planeta do Senhor Kaioh
     }
 
-    private static double aparelho(World m, BlockPos p) {
-        double g = 0;
-        for (BlockPos b : BlockPos.getAllInBoxMutable(p.add(-ALCANCE, -4, -ALCANCE), p.add(ALCANCE, 4, ALCANCE))) {
-            BlockState s = m.getBlockState(b);
-            if (s.getBlock() instanceof GravidadeBlock) g = Math.max(g, GravidadeBlock.FORCAS[s.get(GravidadeBlock.NIVEL)]);
-        }
-        return g;
+    /** Quem esta perto de um aparelho ligado: {gravidade, ate quando vale}. */
+    private static final java.util.Map<java.util.UUID, long[]> APARELHOS = new java.util.HashMap<>();
+    static void pesar(PlayerEntity p, int g) {
+        long[] a = APARELHOS.get(p.getUniqueID());
+        long agora = p.world.getGameTime();
+        APARELHOS.put(p.getUniqueID(), new long[]{a != null && a[1] > agora ? Math.max(a[0], g) : g, agora + 25});
+    }
+    private static double aparelho(PlayerEntity p) {
+        long[] a = APARELHOS.get(p.getUniqueID());
+        if (a == null) return 0;
+        if (a[1] < p.world.getGameTime() || a[1] > p.world.getGameTime() + 25) { APARELHOS.remove(p.getUniqueID()); return 0; }
+        return a[0];
     }
 
     /** Quilos vestidos. */
     public static int peso(PlayerEntity p) {
-        int kg = 0;
-        for (ItemStack i : p.getArmorInventoryList()) if (i.getItem() instanceof PesoItem) kg += ((PesoItem) i.getItem()).quilos;
+        int kg = PesoItem.quilos(com.jinryuu.dragonblockc.core.Espacos.ler(p, com.jinryuu.dragonblockc.core.Espacos.PESO));
+        for (ItemStack i : p.getArmorInventoryList()) kg += PesoItem.quilos(i);
         return kg;
     }
 
@@ -56,7 +59,7 @@ public class Gravidade {
         if (e.phase != TickEvent.Phase.END || !(e.player instanceof ServerPlayerEntity) || e.player.ticksExisted % 20 != 0) return;
         ServerPlayerEntity p = (ServerPlayerEntity) e.player;
         if (!p.isAlive() || p.isCreative() || p.isSpectator() || !CoreDados.racaEscolhida(p) || CoreDados.morto(p) && ModMundos.ehAlem(p.world)) return;
-        double g = Math.max(natural(p.world, p.getPosition()), aparelho(p.world, p.getPosition())) + peso(p) / 100.0;
+        double g = Math.max(natural(p.world, p.getPosition()), aparelho(p)) + peso(p) / 100.0;
         int antes = CoreDados.dados(p).getInt("gravidade");
         if ((int) g != antes) {
             CoreDados.dados(p).putInt("gravidade", (int) g);

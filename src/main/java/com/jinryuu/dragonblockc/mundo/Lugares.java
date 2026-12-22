@@ -37,14 +37,17 @@ public class Lugares extends WorldSavedData {
     public enum Onde { FIXO, PLANICIE, AGUA, NAMEK }
 
     public enum Tipo {
-        ALEM("alem", Onde.FIXO, 0, false, npc("enma", 75, 91, 53), npc("kaionorth", 107, 116, -3719), npc("hell01", 76, 31, 68)),
+        ALEM("alem", Onde.FIXO, 0, false, npc("enma", 75, 91, 53), npc("kaionorth", 107, 116, -3719), npc("hell01", 76, 31, 68), npc("jin", 80, 91, 58)),
         TEMPO("tempo", Onde.FIXO, 0, false),
-        KAMI("kami", Onde.FIXO, 0, true, npc("kami", 86, 217, 50), npc("piccolo1", 97, 217, 80), npc("vegeta2", 73, 217, 58), npc("karin", 77, 127, 40), npc("whis", 83, 217, 58)),
+        KAMI("kami", Onde.FIXO, 0, true, npc("kami", 86, 217, 50), npc("piccolo1", 97, 217, 80), npc("vegeta2", 73, 217, 58), npc("karin", 77, 127, 40), npc("whis", 83, 217, 58), npc("trunks1", 57, 217, 80)),
         CASA_KAME("casa_kame", Onde.AGUA, 250, true, npc("master_roshi", -2, -1, 6)),
-        CASA_GOKU("casa_goku", Onde.PLANICIE, 300, true, npc("goku", 8, -1, 6)),
-        ARENA_CELL("arena_cell", Onde.PLANICIE, 700, true),
-        NAVE_FREEZA("nave_freeza", Onde.NAMEK, 150, true, npc("!soldier1", 12, -1, 0), npc("!soldier2", 12, -1, 4), npc("!soldier3", -12, -1, 0)),
+        CASA_GOKU("casa_goku", Onde.PLANICIE, 300, true, npc("goku", 8, -1, 6), npc("gohan1", 8, -1, 11)),
+        ARENA_CELL("arena_cell", Onde.PLANICIE, 700, true, npc("cell3", 0, 2, 0)),
+        NAVE_FREEZA("nave_freeza", Onde.NAMEK, 150, true, npc("!soldier1", 12, -1, 0), npc("!soldier2", 12, -1, 4), npc("!soldier3", -12, -1, 0), npc("freeza1", 12, -1, -5)),
         CASA_PATRIARCA("casa_patriarca", Onde.NAMEK, 200, true, npc("guru", -5, 1, -7), npc("namek01", -5, 1, -2)),
+        /** No original a nave do Babidi fica enterrada: so a cupula aparece no fundo da cratera. */
+        NAVE_BABIDI("nave_babidi", Onde.PLANICIE, 500, false, npc("babidi", 6, -20, 0), npc("!puipui", -9, -33, 4)),
+        VILA_NAMEK("vila_namek", Onde.NAMEK, 60, true, npc("namek01", 3, -1, 4), npc("namek02", -5, -1, 2), npc("namek03", 5, -1, -4), npc("namek04", -3, -1, -5)),
         /** Reino Nulo: palco do Torneio do Poder, sala do Zeno e arena da Exposicao Zeno. */
         NULO("nulo", Onde.FIXO, 0, false, npc("whis", 73, 129, 108), npc("tournament_announcer", 78, 129, 104), npc("zeno", 179, 158, 71),
                 npc("tournament_announcer", 384, 82, 72), npc("whis", 390, 82, 72));
@@ -70,6 +73,8 @@ public class Lugares extends WorldSavedData {
         /** Montado so quando preciso; null = nada a fazer. */
         Map<Long, List<Integer>> falta;
         boolean conferido;
+        /** Lugar escolhido, mas a altura so e medida quando o terreno carregar. */
+        boolean pendente;
     }
 
     private final List<Lugar> lugares = new ArrayList<>();
@@ -91,6 +96,7 @@ public class Lugares extends WorldSavedData {
 
     /** null se ainda nao foi achado neste mundo. */
     public BlockPos onde(Tipo t) { Lugar l = achar(t); return l == null ? null : l.origem; }
+    public boolean pendente(Tipo t) { Lugar l = achar(t); return l != null && l.pendente; }
 
     private Lugar criar(Tipo t, BlockPos o) {
         Lugar l = new Lugar();
@@ -110,7 +116,7 @@ public class Lugares extends WorldSavedData {
     }
 
     private void colocar(ServerWorld m, Lugar l, long chunk, List<Integer> blocos) {
-        Obra.ler(l.tipo.id).colocar(m, l.origem, blocos, l.tipo.alicerce, l.tipo.onde == Onde.PLANICIE || l.tipo.onde == Onde.NAMEK);
+        Obra.ler(l.tipo.id).colocar(m, l.origem, blocos, l.tipo.alicerce, l.tipo != Tipo.NAVE_BABIDI && (l.tipo.onde == Onde.PLANICIE || l.tipo.onde == Onde.NAMEK));
         l.feitos.add(chunk);
         markDirty();
     }
@@ -143,11 +149,12 @@ public class Lugares extends WorldSavedData {
             m.getChunk((p.getX() >> 4) + x, (p.getZ() >> 4) + z);
             long c = ChunkPos.asLong((p.getX() >> 4) + x, (p.getZ() >> 4) + z);
             for (Lugar l : s.lugares) {
+                if (l.pendente) continue;
                 List<Integer> b = falta(l).remove(c);
                 if (b != null) s.colocar(m, l, c, b);
             }
         }
-        for (Lugar l : s.lugares) s.povoar(m, l);
+        for (Lugar l : s.lugares) if (!l.pendente) s.povoar(m, l);
     }
 
     private void fixos(World m) {
@@ -165,6 +172,7 @@ public class Lugares extends WorldSavedData {
         s.fixos(m);
         int vez = 3; // chunks por passada
         for (Lugar l : s.lugares) {
+            if (l.pendente && !assentar(m, l)) continue;
             Map<Long, List<Integer>> f = falta(l);
             for (Iterator<Map.Entry<Long, List<Integer>>> i = f.entrySet().iterator(); vez > 0 && i.hasNext(); ) {
                 Map.Entry<Long, List<Integer>> c = i.next();
@@ -176,7 +184,7 @@ public class Lugares extends WorldSavedData {
             }
             if (t % 20 == 0) s.povoar(m, l);
         }
-        if (t % 100 == 0) s.procurar(m);
+        if (t % 40 == 0) s.planejar(m, 1);
         if (t % 40 == 0) s.anunciar(m);
     }
 
@@ -185,37 +193,85 @@ public class Lugares extends WorldSavedData {
         return true;
     }
 
-    /** Escolhe, ja longe da vista, um lugar para o que ainda falta neste mundo. */
-    private void procurar(ServerWorld m) {
-        List<ServerPlayerEntity> js = m.getPlayers();
-        PlayerEntity j = js.get(m.rand.nextInt(js.size()));
-        double ang = m.rand.nextDouble() * Math.PI * 2, d = 90 + m.rand.nextInt(50);
-        int x = (int) (j.getPosX() + Math.cos(ang) * d), z = (int) (j.getPosZ() + Math.sin(ang) * d);
-        for (PlayerEntity o : js) if (o.getDistanceSq(x, o.getPosY(), z) < 80 * 80) return;
-        boolean namek = ModNamek.ehNamek(m), terra = m.getDimension().getType() == net.minecraft.world.dimension.DimensionType.OVERWORLD;
-        if (!namek && !terra) return;
-        int menor = 255, maior = 0, agua = 0;
-        for (int[] q : new int[][]{{0, 0}, {-14, -14}, {14, -14}, {-14, 14}, {14, 14}}) {
-            if (!m.isBlockLoaded(new BlockPos(x + q[0], 64, z + q[1]))) return;
-            int h = m.getHeight(Heightmap.Type.MOTION_BLOCKING_NO_LEAVES, x + q[0], z + q[1]);
-            menor = Math.min(menor, h); maior = Math.max(maior, h);
-            if (m.getBlockState(new BlockPos(x + q[0], h - 1, z + q[1])).getMaterial() == Material.WATER) agua++;
-        }
-        Biome.Category c = m.getBiome(new BlockPos(x, 64, z)).getCategory();
+    private static boolean serve(ServerWorld m, Tipo t) {
+        if (t.onde == Onde.FIXO) return false;
+        return t.onde == Onde.NAMEK ? ModNamek.ehNamek(m) : m.getDimension().getType() == net.minecraft.world.dimension.DimensionType.OVERWORLD;
+    }
+
+    /** Escolhe o lugar de ate 'quantos' construcoes que faltam neste mundo, antes mesmo de alguem chegar la: assim /dbc loc sempre responde. */
+    public void planejar(ServerWorld m, int quantos) {
         for (Tipo t : Tipo.values()) {
-            if (t.onde == Onde.FIXO || achar(t) != null || Math.sqrt((double) x * x + (double) z * z) < t.longe) continue;
-            boolean serve = t.onde == Onde.AGUA ? terra && agua == 5 : agua == 0 && maior - menor <= 4
-                    && (t.onde == Onde.NAMEK ? namek : terra && (c == Biome.Category.PLAINS || c == Biome.Category.SAVANNA || c == Biome.Category.FOREST));
-            if (!serve) continue;
-            criar(t, new BlockPos(x, t.onde == Onde.AGUA ? 61 : menor - 1, z));
-            return;
+            if (quantos <= 0) return;
+            if (!serve(m, t) || achar(t) != null) continue;
+            BlockPos b = sortear(m, t);
+            Lugar l = criar(t, new BlockPos(b.getX(), t.onde == Onde.AGUA ? 61 : 64, b.getZ()));
+            l.pendente = true;
+            quantos--;
         }
+    }
+
+    private BlockPos sortear(ServerWorld m, Tipo t) {
+        net.minecraft.world.gen.ChunkGenerator<?> g = m.getChunkProvider().getChunkGenerator();
+        java.util.Random r = new java.util.Random(m.getSeed() * 31 + t.ordinal() * 7919L);
+        BlockPos reserva = null;
+        int melhor = 999;
+        double inicio = r.nextDouble() * Math.PI * 2;
+        for (int i = 0; i < 3000; i++) {
+            double d = t.longe + 40 + i * 1.6, ang = inicio + i * 2.39996; // espiral
+            int x = (int) (Math.cos(ang) * d), z = (int) (Math.sin(ang) * d);
+            if (perto(x, z, 170) || gerado(m, x, z)) continue;
+            Biome.Category c = g.getBiomeProvider().getNoiseBiome(x >> 2, 0, z >> 2).getCategory();
+            if (t.onde == Onde.AGUA) {
+                if (c != Biome.Category.OCEAN || g.getBiomeProvider().getNoiseBiome(x + 28 >> 2, 0, z + 28 >> 2).getCategory() != Biome.Category.OCEAN
+                        || g.getBiomeProvider().getNoiseBiome(x - 28 >> 2, 0, z - 28 >> 2).getCategory() != Biome.Category.OCEAN) continue;
+                return new BlockPos(x, 0, z);
+            }
+            if (t.onde == Onde.PLANICIE && c != Biome.Category.PLAINS && (i < 1500 || c != Biome.Category.SAVANNA && c != Biome.Category.FOREST && c != Biome.Category.DESERT)) continue;
+            int menor = 255, maior = 0;
+            for (int[] q : new int[][]{{0, 0}, {-16, -16}, {16, -16}, {-16, 16}, {16, 16}}) {
+                int h = g.func_222529_a(x + q[0], z + q[1], Heightmap.Type.WORLD_SURFACE_WG);
+                menor = Math.min(menor, h); maior = Math.max(maior, h);
+            }
+            if (menor < 63) continue; // agua ou lago
+            if (maior - menor <= 3) return new BlockPos(x, 0, z);
+            if (maior - menor < melhor) { melhor = maior - menor; reserva = new BlockPos(x, 0, z); }
+        }
+        return reserva != null ? reserva : new BlockPos(Math.cos(inicio) * (t.longe + 60), 0, Math.sin(inicio) * (t.longe + 60));
+    }
+
+    /** Nao aparece em cima do que o jogador ja explorou ou construiu. */
+    private static boolean gerado(ServerWorld m, int x, int z) { return m.isBlockLoaded(new BlockPos(x, 64, z)); }
+
+    private boolean perto(int x, int z, double d) {
+        for (Lugar l : lugares) {
+            double cx = l.tipo == Tipo.KAMI ? 77 : l.origem.getX(), cz = l.tipo == Tipo.KAMI ? 42 : l.origem.getZ();
+            if ((x - cx) * (x - cx) + (z - cz) * (z - cz) < d * d) return true;
+        }
+        return false;
+    }
+
+    /** O terreno carregou: mede a altura de verdade. */
+    private static boolean assentar(ServerWorld m, Lugar l) {
+        int x = l.origem.getX(), z = l.origem.getZ(), menor = 255;
+        if (!pronto(m, x >> 4, z >> 4)) return false;
+        if (l.tipo.onde == Onde.AGUA) menor = 62;
+        else {
+            int[] h = new int[5];
+            int i = 0;
+            for (int[] q : new int[][]{{0, 0}, {-12, -12}, {12, -12}, {-12, 12}, {12, 12}}) h[i++] = m.getHeight(Heightmap.Type.MOTION_BLOCKING_NO_LEAVES, x + q[0], z + q[1]);
+            java.util.Arrays.sort(h);
+            menor = Math.max(63, h[1]);
+        }
+        l.origem = new BlockPos(x, menor - 1, z);
+        l.pendente = false;
+        obter(m).markDirty();
+        return true;
     }
 
     /** Titulo na primeira vez que cada jogador chega perto. */
     private void anunciar(ServerWorld m) {
         for (Lugar l : lugares) {
-            if (l.tipo == Tipo.ALEM || l.tipo == Tipo.TEMPO || l.tipo == Tipo.NULO) continue;
+            if (l.tipo == Tipo.ALEM || l.tipo == Tipo.TEMPO || l.tipo == Tipo.NULO || l.pendente) continue;
             BlockPos c = l.tipo == Tipo.KAMI ? new BlockPos(77, 200, 42) : l.origem;
             for (ServerPlayerEntity p : m.getPlayers()) {
                 if (p.getDistanceSq(c.getX(), c.getY(), c.getZ()) > 45 * 45 || CoreDados.dados(p).getBoolean("viu_" + l.tipo.id)) continue;
@@ -237,6 +293,7 @@ public class Lugares extends WorldSavedData {
                 g.tipo = t;
                 g.origem = BlockPos.fromLong(c.getLong("origem"));
                 g.npcs = c.getInt("npcs");
+                g.pendente = c.getBoolean("pendente");
                 for (long f : c.getLongArray("feitos")) g.feitos.add(f);
                 lugares.add(g);
             }
@@ -251,6 +308,7 @@ public class Lugares extends WorldSavedData {
             c.putString("id", g.tipo.id);
             c.putLong("origem", g.origem.toLong());
             c.putInt("npcs", g.npcs);
+            c.putBoolean("pendente", g.pendente);
             long[] f = new long[g.feitos.size()];
             int i = 0;
             for (long v : g.feitos) f[i++] = v;

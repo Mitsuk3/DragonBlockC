@@ -98,7 +98,7 @@ public class Torneio {
         double vida = Math.max(60 + nivel * 60, golpe * (9 + nivel * 2) / Math.sqrt(nomes.length));
         double dano = Math.max(4 + nivel * 2, p.getMaxHealth() / (18.0 - nivel * 0.7) / Math.sqrt(nomes.length) / CoreRegras.fatorDefesa(p));
         for (int i = 0; i < nomes.length; i++) {
-            ChefeEntity c = ChefeEntity.criar(m, p, nomes[i], vida, dano, false);
+            ChefeEntity c = ChefeEntity.criar(m, p, nomes[i], vida * com.jinryuu.dragonblockc.core.Ficha.vidaInimigo(p), dano * com.jinryuu.dragonblockc.core.Ficha.danoInimigo(p), false);
             if (c == null) continue;
             c.doTorneio();
             double a = Math.atan2(l.centro().z - p.getPosZ(), l.centro().x - p.getPosX()) + (i - (nomes.length - 1) / 2.0) * 0.5;
@@ -133,6 +133,7 @@ public class Torneio {
         if (!campeao) { PacoteTexto.titulo(p, "dragonblockc.torneio.eliminado", "dragonblockc.torneio.eliminado.texto"); return; }
         PacoteTexto.titulo(p, "dragonblockc.torneio.campeao", l.expo ? "dragonblockc.torneio.expo" : "dragonblockc.torneio.poder");
         ModSons.tocar(p, ModSons.DRAGAO_CONCEDER.get(), 1.0f);
+        com.jinryuu.dragonblockc.ki.TecnicasKi.premiar(p, l.expo ? "clarao_justica" : "impacto");
         if (l.expo) ItemHandlerHelper.giveItemToPlayer(p, new ItemStack(ModItems.SENZU.get(), 3));
         else {
             CoreDados.iniciarRecarga(p, "torneio", 24000);

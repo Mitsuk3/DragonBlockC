@@ -29,6 +29,9 @@ public class PacotePersonagem {
             if ((nova || j.hasPermissionLevel(2)) && v.raca != CoreDados.raca(j)) {
                 CoreDados.setRaca(j, v.raca);
                 CoreDados.setForma(j, -1);
+                net.minecraft.nbt.CompoundNBT r = CoreDados.dados(j).getCompound("reencarna"); // o que sobrou da vida anterior
+                for (int i = 0; i < CoreDados.ATRIBUTOS.length; i++) if (nova) CoreDados.setAttr(j, i, CoreDados.attr(j, i) + r.getLong("a" + i));
+                CoreDados.dados(j).remove("reencarna");
                 CoreRegras.aplicarVida(j);
                 CoreDados.setKi(j, CoreRegras.kiMax(j));
             }

@@ -71,6 +71,11 @@ public class ChefeEntity extends LutadorEntity {
     }
 
     public UUID dono() { return dono; }
+    /** Trilha da saga a que pertence (ver SagaServidor.TRILHAS). */
+    private int trilha;
+    public void daTrilha(int t) { trilha = t; }
+    public int trilha() { return trilha; }
+    boolean da(PlayerEntity p, int t) { return !torneio && trilha == t && p.getUniqueID().equals(dono); }
     public boolean lacaio() { return lacaio; }
     /** Quanto dividir o dano recebido (vidas acima do limite do jogo). */
     public float divisor() { return (float) divisor; }
@@ -204,14 +209,14 @@ public class ChefeEntity extends LutadorEntity {
     @Override
     public void writeAdditional(CompoundNBT n) {
         super.writeAdditional(n);
-        n.putDouble("divisor", divisor); n.putDouble("forca", forca); n.putBoolean("lacaio", lacaio); n.putBoolean("torneio", torneio);
+        n.putDouble("divisor", divisor); n.putDouble("forca", forca); n.putBoolean("lacaio", lacaio); n.putBoolean("torneio", torneio); n.putInt("trilha", trilha);
         if (dono != null) n.putString("dono", dono.toString());
     }
 
     @Override
     public void readAdditional(CompoundNBT n) {
         super.readAdditional(n);
-        divisor = Math.max(1, n.getDouble("divisor")); forca = n.getDouble("forca"); lacaio = n.getBoolean("lacaio"); torneio = n.getBoolean("torneio");
+        divisor = Math.max(1, n.getDouble("divisor")); forca = n.getDouble("forca"); lacaio = n.getBoolean("lacaio"); torneio = n.getBoolean("torneio"); trilha = n.getInt("trilha");
         barra.setVisible(!lacaio);
         if (n.contains("dono")) dono = UUID.fromString(n.getString("dono"));
     }

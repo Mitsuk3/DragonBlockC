@@ -7,7 +7,10 @@ public enum Raca {
     MEIO_SAIYAJIN("meio-saiyajin", new double[]{1.1, 1.0, 1.0, 1.2, 1.0, 1.2}),
     NAMEKUSEIJIN("namekuseijin", new double[]{0.9, 0.9, 1.3, 1.2, 1.2, 1.0}),
     ARCOSIANO("arcosiano", new double[]{1.1, 1.3, 1.0, 1.0, 1.0, 1.2}),
-    MAJIN("majin", new double[]{1.0, 0.8, 1.4, 0.9, 0.8, 1.3});
+    MAJIN("majin", new double[]{1.0, 0.8, 1.4, 0.9, 0.8, 1.3}),
+    // Etapa 10: racas novas, que o original nao tem.
+    ANDROIDE("androide", new double[]{1.2, 1.1, 1.2, 1.2, 0.9, 0.9}),
+    KAIOSHIN("kaioshin", new double[]{0.8, 1.0, 0.9, 1.3, 1.4, 1.3});
 
     public final String chave;
     public final double[] mult;

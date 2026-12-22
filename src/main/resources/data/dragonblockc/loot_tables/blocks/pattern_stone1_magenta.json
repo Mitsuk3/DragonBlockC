@@ -1,0 +1,19 @@
+{
+ "type":"minecraft:block",
+ "pools":[
+  {
+   "rolls":1,
+   "entries":[
+    {
+     "type":"minecraft:item",
+     "name":"dragonblockc:pattern_stone1_magenta"
+    }
+   ],
+   "conditions":[
+    {
+     "condition":"minecraft:survives_explosion"
+    }
+   ]
+  }
+ ]
+}

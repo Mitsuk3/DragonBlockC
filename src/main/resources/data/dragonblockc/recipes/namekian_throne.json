@@ -1,0 +1,19 @@
+{
+ "type":"minecraft:crafting_shaped",
+ "pattern":[
+  "B B",
+  "BWB",
+  "BBB"
+ ],
+ "key":{
+  "B":{
+   "item":"dragonblockc:namek_stone"
+  },
+  "W":{
+   "tag":"minecraft:wool"
+  }
+ },
+ "result":{
+  "item":"dragonblockc:namekian_throne"
+ }
+}

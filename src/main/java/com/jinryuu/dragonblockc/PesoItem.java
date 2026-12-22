@@ -19,7 +19,13 @@ public class PesoItem extends VesteItem {
 
     public PesoItem(IArmorMaterial m, EquipmentSlotType s, String veste, int quilos, Properties p) { super(m, s, veste, p); this.quilos = quilos; }
 
+    /** Os pesos dados pelos mestres tem o peso que o jogador pediu. 0 se nao for um peso. */
+    public static int quilos(ItemStack i) {
+        if (!(i.getItem() instanceof PesoItem)) return 0;
+        return i.hasTag() && i.getTag().contains("dbcPeso") ? i.getTag().getInt("dbcPeso") : ((PesoItem) i.getItem()).quilos;
+    }
+
     @OnlyIn(Dist.CLIENT)
     @Override
-    public void addInformation(ItemStack i, @Nullable World m, List<ITextComponent> dicas, ITooltipFlag modo) { dicas.add(new TranslationTextComponent("dragonblockc.peso", quilos)); }
+    public void addInformation(ItemStack i, @Nullable World m, List<ITextComponent> dicas, ITooltipFlag modo) { dicas.add(new TranslationTextComponent("dragonblockc.peso", quilos(i))); }
 }

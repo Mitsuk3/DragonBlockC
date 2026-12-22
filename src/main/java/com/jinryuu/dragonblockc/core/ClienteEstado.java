@@ -17,10 +17,14 @@ public class ClienteEstado {
     /** Tecnicas criadas pelo proprio jogador e numeros da tela de status (null ate chegarem). */
     public static java.util.List<com.jinryuu.dragonblockc.ki.Golpe> tecnicas = new java.util.ArrayList<>();
     public static com.jinryuu.dragonblockc.rede.PacoteStatus status;
+    /** Ficha enviada pelo servidor (ver Ficha.paraCliente). */
+    public static net.minecraft.nbt.CompoundNBT ficha = new net.minecraft.nbt.CompoundNBT();
+    public static int hab(Habilidade h) { byte[] b = ficha.getByteArray("hab"); return h.ordinal() < b.length ? b[h.ordinal()] : h.inicial; }
+    public static boolean op(int bit) { return (ficha.getInt("op") >> bit & 1) != 0; }
     public static final Map<UUID, Visual> VISUAIS = new HashMap<>();
 
     /** Ao sair do mundo. */
-    public static void limpar() { recebido = false; raca = -1; forma = -1; tecnica = 0; carregando = false; VISUAIS.clear(); tecnicas = new java.util.ArrayList<>(); status = null; }
+    public static void limpar() { recebido = false; raca = -1; forma = -1; tecnica = 0; carregando = false; VISUAIS.clear(); tecnicas = new java.util.ArrayList<>(); status = null; ficha = new net.minecraft.nbt.CompoundNBT(); }
 
     public static void atualizar(long ki, long kiMax, long tp, int lib, int raca, int forma, boolean carregando, int tecnica, int recarga, float velocidade, float maestria) {
         recargaRacial = recarga; ClienteEstado.velocidade = velocidade; ClienteEstado.maestria = maestria;

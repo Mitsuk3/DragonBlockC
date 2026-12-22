@@ -30,8 +30,12 @@ public class Visual {
     /** Poder de luta mostrado pelo scouter. */
     public long poder;
     public int fusao;
+    /** Cauda cortada pelo Kami; marca do Babidi na testa. */
+    public boolean semCauda, majin;
+    /** O que esta nos espacos extras (null = nada). */
+    public net.minecraft.item.ItemStack[] espacos;
     /** Estados passageiros, usados pelas poses. */
-    public boolean voando, bloqueando;
+    public boolean voando, bloqueando, turbo;
     /** Pose da tecnica sendo preparada (Golpe.Lancamento; -1 = nenhuma). */
     public int preparo = -1;
 
@@ -40,7 +44,7 @@ public class Visual {
         v.raca = raca; v.forma = forma; v.cabelo = cabelo; v.rosto = rosto; v.corPele = corPele; v.corCabelo = corCabelo;
         v.corOlhos = corOlhos; v.corAura = corAura; v.corpo = corpo; v.caudaEnrolada = caudaEnrolada; v.carregando = carregando;
         v.feminino = feminino; v.mechas = mechas; v.morto = morto; v.fusao = fusao; v.idade = idade; v.poder = poder;
-        v.voando = voando; v.bloqueando = bloqueando; v.preparo = preparo;
+        v.semCauda = semCauda; v.majin = majin; v.espacos = espacos; v.voando = voando; v.bloqueando = bloqueando; v.turbo = turbo; v.preparo = preparo;
         return v;
     }
 
@@ -50,11 +54,12 @@ public class Visual {
             case NAMEKUSEIJIN: return 0x55B040;
             case ARCOSIANO: return 0xEFE6F8;
             case MAJIN: return 0xF2A0C0;
+            case KAIOSHIN: return 0xC8A8E0;
             default: return 0xF5C6A0;
         }
     }
 
-    public static boolean temCabelo(int raca) { return raca >= 0 && raca <= Raca.MEIO_SAIYAJIN.ordinal(); }
+    public static boolean temCabelo(int raca) { return raca >= 0 && raca <= Raca.MEIO_SAIYAJIN.ordinal() || raca >= Raca.ANDROIDE.ordinal(); }
     public static boolean temFeminino(int raca) { return temCabelo(raca) || raca == Raca.MAJIN.ordinal(); }
     public static boolean temCaudaSaiyajin(int raca) { return raca == Raca.SAIYAJIN.ordinal() || raca == Raca.MEIO_SAIYAJIN.ordinal(); }
 
@@ -74,10 +79,19 @@ public class Visual {
         v.carregando = CoreRegras.CARREGANDO.contains(p.getUniqueID());
         v.morto = CoreDados.morto(p);
         v.poder = CoreRegras.poder(p);
+        v.semCauda = CoreDados.dados(p).getBoolean("semCauda");
+        v.majin = CoreDados.dados(p).getBoolean("majin");
+        for (int i = 0; i < Espacos.TAMANHO; i++) {
+            net.minecraft.item.ItemStack s = Espacos.ler(p, i);
+            if (s.isEmpty()) continue;
+            if (v.espacos == null) { v.espacos = new net.minecraft.item.ItemStack[Espacos.TAMANHO]; java.util.Arrays.fill(v.espacos, net.minecraft.item.ItemStack.EMPTY); }
+            v.espacos[i] = s;
+        }
         Fusao.vestir(p, v);
         v.voando = com.jinryuu.dragonblockc.movimento.Movimento.VOANDO.contains(p.getUniqueID());
         v.bloqueando = com.jinryuu.dragonblockc.movimento.Movimento.bloqueando(p);
         v.preparo = com.jinryuu.dragonblockc.ki.TecnicasKi.preparando(p);
+        v.turbo = Ficha.op(p, Ficha.TURBO);
         return v;
     }
 
@@ -85,7 +99,9 @@ public class Visual {
         b.writeInt(raca); b.writeInt(forma); b.writeInt(cabelo); b.writeInt(rosto); b.writeInt(corPele); b.writeInt(corCabelo);
         b.writeInt(corOlhos); b.writeInt(corAura); b.writeBoolean(corpo); b.writeBoolean(caudaEnrolada); b.writeBoolean(carregando);
         b.writeInt(feminino); b.writeString(mechas, Mechas.TAMANHO); b.writeBoolean(morto); b.writeInt(fusao); b.writeInt(idade); b.writeLong(poder);
-        b.writeBoolean(voando); b.writeBoolean(bloqueando); b.writeInt(preparo);
+        b.writeBoolean(voando); b.writeBoolean(bloqueando); b.writeBoolean(turbo); b.writeInt(preparo);
+        b.writeBoolean(semCauda); b.writeBoolean(majin); b.writeBoolean(espacos != null);
+        if (espacos != null) for (net.minecraft.item.ItemStack s : espacos) b.writeItemStack(s);
     }
 
     public static Visual ler(PacketBuffer b) {
@@ -93,12 +109,16 @@ public class Visual {
         v.raca = b.readInt(); v.forma = b.readInt(); v.cabelo = b.readInt(); v.rosto = b.readInt(); v.corPele = b.readInt(); v.corCabelo = b.readInt();
         v.corOlhos = b.readInt(); v.corAura = b.readInt(); v.corpo = b.readBoolean(); v.caudaEnrolada = b.readBoolean(); v.carregando = b.readBoolean();
         v.feminino = b.readInt(); v.mechas = b.readString(Mechas.TAMANHO); v.morto = b.readBoolean(); v.fusao = b.readInt(); v.idade = b.readInt(); v.poder = b.readLong();
-        v.voando = b.readBoolean(); v.bloqueando = b.readBoolean(); v.preparo = b.readInt();
+        v.voando = b.readBoolean(); v.bloqueando = b.readBoolean(); v.turbo = b.readBoolean(); v.preparo = b.readInt();
+        v.semCauda = b.readBoolean(); v.majin = b.readBoolean();
+        if (b.readBoolean()) { v.espacos = new net.minecraft.item.ItemStack[Espacos.TAMANHO]; for (int i = 0; i < v.espacos.length; i++) v.espacos[i] = b.readItemStack(); }
         return v;
     }
 
     /** Resumo para saber se algo mudou desde o ultimo envio. */
     public int resumo() {
-        return Objects.hash(raca, forma, cabelo, rosto, corPele, corCabelo, corOlhos, corAura, corpo, caudaEnrolada, carregando, voando, bloqueando, preparo, feminino, mechas, morto, fusao, idade, poder);
+        int e = 1;
+        if (espacos != null) for (net.minecraft.item.ItemStack s : espacos) e = e * 31 + (s.isEmpty() ? 0 : Objects.hash(net.minecraft.item.Item.getIdFromItem(s.getItem()), s.getTag()));
+        return Objects.hash(semCauda, majin, e, raca, forma, cabelo, rosto, corPele, corCabelo, corOlhos, corAura, corpo, caudaEnrolada, carregando, voando, bloqueando, turbo, preparo, feminino, mechas, morto, fusao, idade, poder);
     }
 }

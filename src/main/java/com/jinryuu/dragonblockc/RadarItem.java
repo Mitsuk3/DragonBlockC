@@ -6,7 +6,7 @@ import net.minecraft.item.ItemStack;
 import net.minecraft.util.ActionResult;
 import net.minecraft.util.Hand;
 import net.minecraft.util.math.BlockPos;
-import net.minecraft.util.text.StringTextComponent;
+import net.minecraft.util.text.TranslationTextComponent;
 import net.minecraft.world.World;
 import net.minecraft.world.server.ServerWorld;
 
@@ -15,7 +15,7 @@ import java.util.Map;
 /** Radar do Dragao: clique direito mostra a esfera mais proxima (distancia e direcao). */
 public class RadarItem extends Item {
     private static final double RAIO = 1000.0;
-    private static final String[] DIRECOES = {"Norte", "Nordeste", "Leste", "Sudeste", "Sul", "Sudoeste", "Oeste", "Noroeste"};
+    private static final String[] DIRECOES = {"norte", "nordeste", "leste", "sudeste", "sul", "sudoeste", "oeste", "noroeste"};
 
     public RadarItem(Properties props) { super(props); }
 
@@ -38,13 +38,12 @@ public class RadarItem extends Item {
             if (dist < melhor) { melhor = dist; alvo = p; estrelas = BolasDragaoDados.estrelas(e.getValue()); }
         }
         if (alvo == null) {
-            jogador.sendStatusMessage(new StringTextComponent("Radar: nenhuma Esfera do Dragão em " + (int) RAIO + " m."), true);
+            jogador.sendStatusMessage(new TranslationTextComponent("dragonblockc.radar.nada", (int) RAIO), true);
         } else {
             double dx = alvo.getX() - eu.getX(), dz = alvo.getZ() - eu.getZ();
             double ang = (Math.toDegrees(Math.atan2(dx, -dz)) + 360.0) % 360.0;
             String dir = DIRECOES[(int) Math.round(ang / 45.0) % 8];
-            jogador.sendStatusMessage(new StringTextComponent("Radar: esfera de " + estrelas + "★ a " + (int) melhor
-                    + " m (" + dir + ", " + (alvo.getY() - eu.getY()) + " m de altura). Detectadas: " + dentro), true);
+            jogador.sendStatusMessage(new TranslationTextComponent("dragonblockc.radar.achou", estrelas, (int) melhor, new TranslationTextComponent("dragonblockc.radar." + dir), alvo.getY() - eu.getY(), dentro), true);
         }
         jogador.getCooldownTracker().setCooldown(this, 20);
         return ActionResult.resultSuccess(item);

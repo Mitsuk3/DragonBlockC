@@ -1,28 +1,57 @@
-# Dragon Block C - Port 1.15.2 (Etapa 9: criador de tecnicas, planeta Vegeta, Reino Nulo, Oozaru novo e status sem limite)
+# Dragon Block C - Port 1.15.2 (0.10.0, etapa 10: teclas, menus e saga do original)
 Mod unico. Original: JinRyuu (Dragon Block C, JRMCore, JBRA). Port para Minecraft 1.15.2 em portugues.
 
-> **Ainda nao compilado com o Forge nem testado em jogo.** O codigo inteiro passa no `javac` contra substitutos das classes do Minecraft escritos a mao; a primeira compilacao de verdade e a do GitHub Actions.
+> **Conferido no Minecraft 1.15.2 de verdade (22/12/2026, computador do GitHub):** compila; o servidor dedicado abre sem erro; todas as telas, barras, scouter, radar, janelas dos mestres, espacos extras, gravidade, receitas, desejos, nave e cenas abriram e foram olhadas em captura; voo com cliente e servidor na mesma posicao; construcoes e mestres no lugar.
+> **Nao conferido:** a saga so rodou sozinha ate por volta da missao 117 das 153 da trilha principal, sem falha registrada; as demais trilhas e o fim da principal nao foram jogados. Tambem falta testar com dois jogadores (grupo, fusao), no celular e com som.
 
-## Teclas (mudaram na etapa 7)
+## Teclas (iguais as do DBC original)
 | Tecla | Acao |
 |---|---|
-| F | Voar / parar (10 pontos de atributo) |
-| Correr (Ctrl) voando | Voo rapido |
-| R | Dash; de novo em seguida = dash duplo; logo apos apanhar = aparece atras do atacante |
-| Botao direito, maos vazias | Bloquear; no momento exato, anula o golpe |
+| C | Carregar energia |
+| X | Menu de acoes: segure e solte em cima da acao, ou de um toque e escolha. O meio troca de pagina |
+| G / H | Transformar / voltar uma forma (sem forma, H baixa a liberacao) |
+| R | Turbo |
+| F | Voar |
 | Z | Travar a mira |
-| C | Carregar ki |
-| X / V | Disparar / trocar tecnica |
-| G / B | Subir / descer transformacao |
-| H | Habilidade da raca |
-| N | Pedir / aceitar fusao, olhando para o parceiro |
-| J | Diario da saga |
-| Setas cima/baixo | Liberacao de poder |
-| P | Personagem |
-| K | Atributos: gastar TP e ver os numeros |
-| U | Criar, editar e escolher tecnicas |
+| V | Ficha do personagem e as outras paginas do menu |
+| L / K | Sagas / ajuda |
+| Ctrl + E (inventario) | Espacos extras de roupa |
+| F4 | Funcao do scouter |
+| Ctrl + botao direito | Disparar a tecnica |
+| Ctrl + roda do mouse | Trocar de tecnica |
+| Ctrl + A, S, D (W voando ou com alvo) | Dash; duas vezes = dash duplo |
+| Alt + botao direito | Teletransporte |
+| Botao direito, maos vazias | Bloquear |
 
-Quem ja jogou uma etapa anterior mantem as teclas antigas em `options.txt`: use "Redefinir" nos Controles.
+Atalhos que o original nao tem, para teclado e para os botoes do celular: J dispara, N proxima tecnica, B habilidade da raca, M dash, U fusao, I teletransporte, setas mudam a liberacao.
+As teclas antigas do `options.txt` nao valem mais: todas comecam no padrao novo.
+
+## Novo na etapa 10
+- **Saga original completa:** as 153 missoes da saga principal (Imperador Pilaf ate o Torneio do Poder), o filme do Broly e a Invasao dos Saibamen, com os mesmos inimigos, objetivos, falas, transformacoes e premios, em portugues e ingles. No fim de cada luta voce escolhe por que lutou, e isso muda o alinhamento. A vida e o dano dos inimigos partem dos numeros originais, mas ficam presos ao que o jogador aguenta. Quem estava na saga antiga continua do ponto equivalente.
+- **Missoes novas:** Convocacao de Zeno (6, no Reino Nulo, com roupas e tecnicas) e o Caminho da Raca (4 para cada raca).
+- **`/dbc loc`** (qualquer jogador): coordenadas de todas as construcoes de todos os mundos, mesmo as que ninguem visitou, e dos biomas que a saga pede. Entraram a **nave do Babidi**, com o interior enterrado, e uma **vila namekuseijin**.
+- **Telas e barras do JRMCore/DBC:** ficha, habilidades, tecnicas, grupo, servidor, treino, sagas, ajuda (18 guias e pagina de receitas), ajustes, avisos e novidades; menu de acoes; quatro barras de energia, quatro de vida e vigor; scouter com visor e quatro funcoes; Radar do Dragao na tela; janelas de desejos, nave e dialogos.
+- **Janelas dos mestres**, com o desenho e as posicoes do original: aprender habilidades e tecnicas, pedir peso de treino (1 a 5.000 pontos, 100 kg cada), licao do dia. Cada mestre so ensina ao alinhamento que aceita. Kami corta ou devolve a cauda e recomeca o personagem; Karin da sementes e a nuvem; Kaioh volta a dificuldade ao normal e tira o selo Majin; Babidi poe o selo (+20% de poder, alinhamento mau); Enma revive, manda ao inferno ou reencarna (ficam 25% dos atributos).
+- **Mestres novos no mundo:** Trunks (Plataforma), Gohan (casa do Goku), Cell (arena), Freeza (perto da nave), Jin (sala do Enma).
+- **Espacos extras** (Ctrl + E, ou menu X > Menus): peso, corpo, cabeca e 8 enfeites. Aparecem no corpo, para todos, e nao caem ao morrer.
+- **Aparelho de gravidade** com a tela original: combustivel de fornalha, 1 a 1000 G, alcance de 10 blocos. Substitui o de clicar.
+- **Desejos** (amarela do Shenron, verde do Porunga), **painel da Nave**, seis desenhos de **mira travada** e a pagina de **receitas**, todos com a arte original.
+- **Sistemas do original:** 15 habilidades com nivel, vigor, classe, alinhamento, dificuldade, nivel e grupo.
+- **Racas novas:** Androide (energia que se refaz) e Kaioshin (cura e teletransporte), com quatro formas cada. Entrou tambem o Super Saiyajin Deus.
+- **Tecnicas-premio (7)** ganhas na saga, no Reino Nulo e nos torneios. As tecnicas do jogo agora tem recarga.
+- **Treino:** nivel, limite diario, tempo, Concentracao e Boxe Aereo, e um modo de teste com boneco em que nada fere nem gasta.
+- **Cenas:** oito estilos, um para cada familia de forma. Podem repetir em toda transformacao (Ajustes).
+- **Voo** mais rapido e macio, camera que inclina; impacto, clarao e faiscas nos golpes; rastro nos poderes.
+- **Blocos:** trono namekuseijin (da para sentar), 80 pedras com padrao (a tinta muda a cor) e o liquido medicinal como fluido. Os dinossauros ganharam vozes proprias (feitas para este port).
+- Pressao do ki e destruicao de blocos podem ser desligadas por jogador.
+
+Config (`dragonblockc-common.toml`, secao `equilibrio`): `ganhoTp`, `danoKi`, `custoKi`, `recargaKi`, `vidaChefes`, `danoChefes`, `vooMaximo`. A aparencia das barras fica em `dragonblockc-client.toml`.
+
+### Limitacoes da etapa 10
+- O bioma rochoso do original nao existe na 1.15.2: valem montanhas, badlands e praia de pedra.
+- O primeiro nivel das habilidades agora se aprende com um mestre, como no original. Pulo, dash, voo, Sentir Ki, Kaioken e fusao ja vem no nivel 1.
+- As tecnicas do jogo liberam sozinhas pelos pontos; com um mestre da para compra-las antes, com TP, e tambem as de outras racas.
+- Mundo antigo: a nave do Babidi e a vila entram em terreno que ainda nao estava carregado; se cairem perto de algo seu, desligue `construcoes` antes de entrar.
 
 ## Novo na etapa 9
 - **Criador de tecnicas** (U): ate 12 por jogador, com previa. 9 tipos (onda, bola, disco, laser, espiral, bola gigante, rajada, escudo, explosao do corpo), 12 jeitos de lancar (maos na cintura, duas maos, uma mao, dedo, acima da cabeca, testa, boca, olhos, peito, chute, bracos abertos, girando), 9 trajetos (reta, teleguiada, segue a mira, curva, ondulada, parafuso, bumerangue, cai do ceu, mina), 8 efeitos, 6 texturas, cor por fora e do nucleo, dano, velocidade, tamanho, explosao, preparo, alcance, 1 a 12 disparos, sons, grito no chat, atravessar alvos, quebrar blocos, andar enquanto carrega e surgir atras do alvo. Criar custa TP e tecnicas fortes pedem mais pontos de atributo.
@@ -43,8 +72,6 @@ Config (`dragonblockc-common.toml`): `pressaoDoKi`, `pressaoPontos` (1000), `pre
 ### Limitacoes da etapa 9
 - O motor do jogo aceita no maximo cerca de 8,5 blocos por tick no voo: a velocidade cresce sem teto ate ai.
 - Mundo antigo: arvores e musgo so nascem em terreno novo.
-- Nao portados: trono namekuseijin (bloco), padroes de pedra coloriveis e o liquido medicinal como fluido de balde no chao.
-- No original os dinossauros nao tinham sons proprios; aqui tambem nao tem.
 - Receitas dos pesos, do natal, das aureolas e da pedra de cerejeira sao minhas: o original nao trazia.
 
 ## Novo na etapa 8
@@ -121,8 +148,7 @@ Config (`dragonblockc-common.toml`, secao `mundo`): `outroMundo`, `esperaEnma`, 
 - Chaves de idioma antigas do DBC em `legacy.*`.
 
 ## Ainda NAO portado
-- Missoes secundarias.
-- O que esta em "Limitacoes da etapa 9".
+- O que esta nas "Limitacoes" de cada etapa.
 
 ## Compilar
 GitHub: suba a pasta > Actions > "Compilar mod" > Run workflow > baixe o .jar em Artifacts.

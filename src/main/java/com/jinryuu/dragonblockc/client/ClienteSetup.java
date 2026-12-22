@@ -30,6 +30,7 @@ import net.minecraftforge.fml.event.lifecycle.FMLLoadCompleteEvent;
 
 public class ClienteSetup {
     public static void registrar(IEventBus bus) {
+        Ajustes.registrar();
         bus.addListener(ClienteSetup::cliente);
         bus.addListener(ClienteSetup::cores);
         bus.addListener(ClienteSetup::fim);
@@ -44,9 +45,18 @@ public class ClienteSetup {
         for (DinoEntity.Especie d : DinoEntity.Especie.values()) RenderingRegistry.registerEntityRenderingHandler(DinoEntity.TIPOS.get(d).get(), m -> new DinoRenderer(m, d));
         RenderingRegistry.registerEntityRenderingHandler(ModEntidades.LUTADOR.get(), LutadorRenderer::new);
         RenderingRegistry.registerEntityRenderingHandler(ModEntidades.CHEFE.get(), LutadorRenderer::new);
+        RenderingRegistry.registerEntityRenderingHandler(ModEntidades.BONECO.get(), LutadorRenderer::new);
+        RenderingRegistry.registerEntityRenderingHandler(ModEntidades.ASSENTO.get(), m -> new net.minecraft.client.renderer.entity.EntityRenderer<com.jinryuu.dragonblockc.AssentoEntity>(m) {
+            @Override public net.minecraft.util.ResourceLocation getEntityTexture(com.jinryuu.dragonblockc.AssentoEntity a) { return null; }
+        });
+        net.minecraftforge.fml.client.registry.ClientRegistry.bindTileEntityRenderer(com.jinryuu.dragonblockc.TronoTile.TIPO.get(), TronoRenderer::new);
+        RenderTypeLookup.setRenderLayer(com.jinryuu.dragonblockc.Medicinal.PARADO.get(), RenderType.getTranslucent());
+        RenderTypeLookup.setRenderLayer(com.jinryuu.dragonblockc.Medicinal.CORRENTE.get(), RenderType.getTranslucent());
         RenderingRegistry.registerEntityRenderingHandler(ModEntidades.DRAGAO.get(), DragaoRenderer::new);
         RenderingRegistry.registerEntityRenderingHandler(ModEntidades.NUVEM.get(), NuvemRenderer::new);
         RenderingRegistry.registerEntityRenderingHandler(ModEntidades.KI.get(), KiRenderer::new);
+        net.minecraft.client.gui.ScreenManager.registerFactory(com.jinryuu.dragonblockc.Recipientes.EXTRAS.get(), TelaEspacos::new);
+        net.minecraft.client.gui.ScreenManager.registerFactory(com.jinryuu.dragonblockc.Recipientes.GRAVIDADE.get(), TelaGravidade::new);
         Teclas.registrar();
     }
 

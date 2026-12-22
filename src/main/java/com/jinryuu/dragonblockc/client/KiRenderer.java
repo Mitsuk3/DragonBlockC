@@ -46,8 +46,33 @@ public class KiRenderer extends EntityRenderer<KiEntity> {
             Vec3d d = KiEntity.saida(dono, g, KiEntity.escala(dono), solto, parcial, 0).subtract(agora);
             pilha.translate(d.x, d.y, d.z);
         }
+        if (solto && !g.raioContinuo() && !g.noCorpo()) rastro(pilha, buffer, g, e.ticksExisted, new Vec3d(e.getPosX() - e.lastTickPosX, e.getPosY() - e.lastTickPosY, e.getPosZ() - e.lastTickPosZ));
         desenhar(pilha, buffer, g, e.ticksExisted, e.tamanho(parcial), solto, solto ? caminho(e, agora) : null, dono == null ? 1 : KiEntity.escala(dono));
         pilha.pop();
+    }
+
+    /** Cauda de cubos que encolhe e some atras do poder. */
+    private static void rastro(MatrixStack pilha, IRenderTypeBuffer buffer, Golpe g, int idade, Vec3d d) {
+        double v = d.length();
+        if (v < 0.05) return;
+        float r = (float) g.raio;
+        int n = (int) Math.min(9, Math.min(idade + 1, 4 + v * 2));
+        double passo = Math.max(r * 0.55, v * 0.45);
+        Vec3d q = d.scale(-passo / v);
+        IVertexBuilder b = buffer.getBuffer(RenderType.getEntityTranslucent(textura(g, idade)));
+        Voxel.comecar(pilha);
+        for (int i = n; i >= 1; i--) {
+            float f = 1 - i / (n + 1f);
+            pilha.push();
+            pilha.translate(q.x * i, q.y * i, q.z * i);
+            pilha.rotate(Vector3f.YP.rotationDegrees(idade * 14 + i * 40));
+            if (g.tipo == Golpe.Tipo.DISCO) Voxel.disco(pilha, b, r * f, 0.03, g.cor, 0.35f * f, 0); else Voxel.bola(pilha, b, r * f * 0.95, g.cor, 0.45f * f, 0);
+            pilha.pop();
+        }
+        for (int i = 0; i < 7; i++) { // pixels soltos
+            double t = (idade * 0.3 + i * 0.37) % 1 * (n + 2), a = i * 2.4 + idade * 0.4;
+            Voxel.cubo(pilha, b, (float) (q.x * t + Math.cos(a) * r * 0.8), (float) (q.y * t + Math.sin(a) * r * 0.8), (float) (q.z * t + Math.sin(a * 1.7) * r * 0.8), 0.07f, g.corNucleo(), 0.8f);
+        }
     }
 
     /** Pontos do raio, da mao ate a ponta, em relacao a ponta. */

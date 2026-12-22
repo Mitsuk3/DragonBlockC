@@ -29,7 +29,17 @@ public enum Tecnica {
     RAIO_DOCE("raio_doce",    50, 0.12, 2.4, 2.0, 0.30, 40,   8, false, 0.0, Tipo.LASER, Lancamento.TESTA, Estilo.CRISTAL, 0xFF80D0, null, ModSons.RACA_PSIQUICO, Raca.MAJIN),
     BOLA_VINGANCA("bola_vinganca", 600, 0.50, 12.0, 0.9, 1.80, 90, 60, false, 8.0, Tipo.GIGANTE, Lancamento.ACIMA, Estilo.RAIO, 0xFF50B0, ModSons.KI_SUPERNOVA_CARGA, ModSons.KI_SUPERNOVA, Raca.MAJIN),
     /** Nao fere: vira uma lua que transforma saiyajins em Oozaru. */
-    LUA_FALSA("lua_falsa",  120, 0.40, 0.0, 0.5, 0.80, 60,  40, true, 0.0, Tipo.BOLA, Lancamento.UMA_MAO, Estilo.LISO, 0xF8F8FF, ModSons.KI_GENKI_CARGA, ModSons.RACA_TAIYOKEN, Raca.SAIYAJIN);
+    LUA_FALSA("lua_falsa",  120, 0.40, 0.0, 0.5, 0.80, 60,  40, true, 0.0, Tipo.BOLA, Lancamento.UMA_MAO, Estilo.LISO, 0xF8F8FF, ModSons.KI_GENKI_CARGA, ModSons.RACA_TAIYOKEN, Raca.SAIYAJIN),
+    // Etapa 10: tecnicas-premio, ganhas na saga, nas missoes do Reino Nulo e nos torneios; e as das racas novas.
+    SOKIDAN("sokidan",        40, 0.16, 3.4, 1.0, 0.45, 90,  15, false, 1.5, Tipo.BOLA, Lancamento.UMA_MAO, Estilo.GALAXIA, 0xFFD860, null, ModSons.KI_RAJADA),
+    BIG_BANG("big_bang",     120, 0.28, 5.6, 1.7, 0.90, 50,  35, false, 6.0, Tipo.BOLA, Lancamento.UMA_MAO, Estilo.CRISTAL, 0x90D8FF, ModSons.KI_GALICK_CARGA, ModSons.KI_FINAL_FLASH),
+    HAKAI("hakai",           900, 0.45, 11.0, 1.4, 0.80, 50, 45, true,  0.0, Tipo.BOLA, Lancamento.UMA_MAO, Estilo.GALAXIA, 0xB040FF, ModSons.KI_SUPERNOVA_CARGA, ModSons.RACA_PSIQUICO),
+    RUGIDO_GIGANTE("rugido_gigante", 1000, 0.48, 12.0, 2.0, 1.50, 60, 50, false, 8.0, Tipo.ONDA, Lancamento.BOCA, Estilo.CHAMA, 0x80FF50, ModSons.KI_FINAL_FLASH_CARGA, ModSons.KI_SUPERNOVA),
+    DISCO_DUPLO("disco_duplo", 500, 0.30, 3.6, 1.5, 0.95, 60, 25, true,  0.0, Tipo.DISCO, Lancamento.DUAS_MAOS, Estilo.RAIO, 0xFF60E0, ModSons.KI_KIENZAN_CARGA, ModSons.KI_KIENZAN),
+    CLARAO_JUSTICA("clarao_justica", 700, 0.34, 1.7, 2.2, 0.45, 50, 20, false, 2.0, Tipo.RAJADA, Lancamento.BRACOS_ABERTOS, Estilo.LISO, 0xFF5040, null, ModSons.KI_GRANADA),
+    IMPACTO("impacto",      1500, 0.55, 16.0, 2.6, 1.20, 50, 55, false, 9.0, Tipo.BOLA, Lancamento.UMA_MAO, Estilo.CHAMA, 0xFF3020, ModSons.KI_SUPERNOVA_CARGA, ModSons.KI_FINAL_FLASH),
+    FOTON("foton",            60, 0.10, 3.4, 2.4, 0.55, 45,  20, false, 2.5, Tipo.ONDA, Lancamento.DUAS_MAOS, Estilo.RAIO, 0x60F0FF, ModSons.KI_GALICK_CARGA, ModSons.KI_GALICK, Raca.ANDROIDE),
+    LAMINA_DIVINA("lamina_divina", 200, 0.24, 5.4, 2.4, 0.70, 45, 20, true, 0.0, Tipo.DISCO, Lancamento.ACIMA, Estilo.CRISTAL, 0xE080FF, ModSons.KI_KIENZAN_CARGA, ModSons.KI_KIENZAN, Raca.KAIOSHIN);
 
     /** Quantos disparos a Chuva de Ki solta (um a cada 2 ticks). */
     public static final int TIROS_CHUVA = 8;
@@ -65,14 +75,16 @@ public enum Tecnica {
 
     public boolean serve(int racaDoJogador) { return raca == null || raca.ordinal() == racaDoJogador || this == LUA_FALSA && racaDoJogador == Raca.MEIO_SAIYAJIN.ordinal(); }
     /** Solta varios tiros em sequencia. */
-    public boolean rajada() { return this == CHUVA || this == GRANADA; }
+    public boolean rajada() { return this == CHUVA || this == GRANADA || this == CLARAO_JUSTICA; }
+    /** So quem ganhou pode usar. */
+    public boolean premio() { return ordinal() >= SOKIDAN.ordinal() && ordinal() <= IMPACTO.ordinal(); }
 
     /** Tamanho da cratera antes de contar o dano (0 = nao quebra blocos). */
     public double cratera() {
         switch (this) {
             case RAJADA: case CHUVA: return 0.7;
             case GENKI: case SUPERNOVA: return 7.0;
-            case BOLA_VINGANCA: return 5.0;
+            case BOLA_VINGANCA: case IMPACTO: return 5.0;
             default: return explosao * 0.8;
         }
     }

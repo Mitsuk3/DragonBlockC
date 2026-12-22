@@ -1,34 +1,6 @@
 {
   "variants": {
-    "nivel=0": {
-      "model": "dragonblockc:block/gravity_device"
-    },
-    "nivel=1": {
-      "model": "dragonblockc:block/gravity_device_on"
-    },
-    "nivel=2": {
-      "model": "dragonblockc:block/gravity_device_on"
-    },
-    "nivel=3": {
-      "model": "dragonblockc:block/gravity_device_on"
-    },
-    "nivel=4": {
-      "model": "dragonblockc:block/gravity_device_on"
-    },
-    "nivel=5": {
-      "model": "dragonblockc:block/gravity_device_on"
-    },
-    "nivel=6": {
-      "model": "dragonblockc:block/gravity_device_on"
-    },
-    "nivel=7": {
-      "model": "dragonblockc:block/gravity_device_on"
-    },
-    "nivel=8": {
-      "model": "dragonblockc:block/gravity_device_on"
-    },
-    "nivel=9": {
-      "model": "dragonblockc:block/gravity_device_on"
-    }
+    "ligado=false": { "model": "dragonblockc:block/gravity_device" },
+    "ligado=true": { "model": "dragonblockc:block/gravity_device_on" }
   }
 }

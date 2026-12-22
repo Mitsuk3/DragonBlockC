@@ -36,7 +36,10 @@ public class Racas {
     private static Raca raca(PlayerEntity p) { return CoreDados.racaEscolhida(p) ? Raca.porIndice(CoreDados.raca(p)) : null; }
 
     /** Humanos aprendem mais rapido. */
-    public static long bonusTp(PlayerEntity p, long tp) { return raca(p) == Raca.HUMANO ? tp + Math.max(1, tp * 3 / 10) : tp; }
+    public static long bonusTp(PlayerEntity p, long tp) {
+        if (raca(p) == Raca.HUMANO) tp += Math.max(1, tp * 3 / 10);
+        return Math.max(1, (long) (tp * Ficha.ganhoTp(p) * com.jinryuu.dragonblockc.treino.Treino.bonus(p)));
+    }
     /** Humanos controlam melhor o ki. */
     public static double fatorCustoKi(PlayerEntity p) { return raca(p) == Raca.HUMANO ? 0.85 : 1.0; }
 
@@ -55,6 +58,10 @@ public class Racas {
         if (e.getEntityLiving() instanceof ServerPlayerEntity) {
             ServerPlayerEntity p = (ServerPlayerEntity) e.getEntityLiving();
             CoreDados.iniciarRecarga(p, FERIDO, 100);
+            if (raca(p) == Raca.ANDROIDE && KiEntity.TIPO_DANO.equals(e.getSource().getDamageType())) { // absorve parte do ki inimigo
+                CoreDados.setKi(p, Math.min(CoreRegras.kiMax(p), CoreDados.ki(p) + (long) (e.getAmount() * 2)));
+                e.setAmount(e.getAmount() * 0.75f);
+            }
             if (raca(p) == Raca.MAJIN && !KiEntity.TIPO_DANO.equals(e.getSource().getDamageType())) e.setAmount(e.getAmount() * 0.75f);
         }
     }
@@ -95,7 +102,12 @@ public class Racas {
         boolean calmo = !CoreDados.emRecarga(p, FERIDO);
         if (r == Raca.NAMEKUSEIJIN && calmo) p.heal(p.getMaxHealth() * 0.01f);
         if (r == Raca.MAJIN && p.getHealth() < p.getMaxHealth() * 0.4f) p.heal(p.getMaxHealth() * 0.01f);
-        if (r == Raca.ARCOSIANO) p.setAir(p.getMaxAir());
+        if (r == Raca.ARCOSIANO || r == Raca.ANDROIDE) p.setAir(p.getMaxAir());
+        if (r == Raca.ANDROIDE) { // reator de energia infinita: o ki se refaz sozinho, mesmo transformado
+            CoreDados.setKi(p, Math.min(CoreRegras.kiMax(p), CoreDados.ki(p) + Math.max(1, CoreRegras.kiMax(p) / 80)));
+            if (p.ticksExisted % 80 == 0 && p.getFoodStats().getFoodLevel() < 20) p.getFoodStats().addStats(1, 0.2f);
+        }
+        if (r == Raca.KAIOSHIN) for (PlayerEntity o : p.world.getPlayers()) if ((o == p || Grupo.juntos(p, o)) && o.getDistance(p) < 12 && !CoreDados.emRecarga(o, FERIDO)) o.heal(o.getMaxHealth() * 0.012f);
         if (r == Raca.SAIYAJIN) zenkai(p, calmo);
     }
 
@@ -130,6 +142,8 @@ public class Racas {
             case HUMANO: recarga = taiyoken(p); break;
             case NAMEKUSEIJIN: recarga = regenerar(p); break;
             case ARCOSIANO: recarga = psiquico(p); break;
+            case ANDROIDE: recarga = barreira(p); break;
+            case KAIOSHIN: recarga = curaDivina(p); break;
             default: recarga = absorver(p);
         }
         if (recarga <= 0) return;
@@ -161,6 +175,28 @@ public class Racas {
             if (a instanceof MobEntity && !chefe) ((MobEntity) a).setAttackTarget(null);
         }
         return 20 * 40;
+    }
+
+    /** Campo de energia do androide: absorve dano por alguns segundos e empurra quem esta colado. */
+    private static int barreira(ServerPlayerEntity p) {
+        ModSons.tocar(p, ModSons.RACA_PSIQUICO.get(), 1.4f);
+        p.addPotionEffect(new EffectInstance(Effects.ABSORPTION, 200, Math.min(100, (int) (p.getMaxHealth() * 0.35f / 4)), false, true));
+        p.addPotionEffect(new EffectInstance(Effects.RESISTANCE, 120, 1, false, true));
+        particulas(p, ParticleTypes.END_ROD, 60);
+        for (LivingEntity a : emVolta(p, 5)) empurrar(p, a, 1.2);
+        return 20 * 45;
+    }
+
+    /** O Kaioshin cura a si e a todos os jogadores em volta, e tira os efeitos ruins. */
+    private static int curaDivina(ServerPlayerEntity p) {
+        ModSons.tocar(p, ModSons.RACA_REGENERAR.get(), 1.4f);
+        for (PlayerEntity o : p.world.getPlayers()) {
+            if (o.getDistance(p) > 14 || !o.isAlive()) continue;
+            o.heal(o.getMaxHealth() * 0.45f);
+            for (net.minecraft.potion.Effect f : new net.minecraft.potion.Effect[]{Effects.POISON, Effects.WITHER, Effects.BLINDNESS, Effects.SLOWNESS, Effects.WEAKNESS}) o.removePotionEffect(f);
+            particulas(o, ParticleTypes.HAPPY_VILLAGER, 40);
+        }
+        return 20 * 60;
     }
 
     private static int regenerar(ServerPlayerEntity p) {
