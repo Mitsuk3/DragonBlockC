@@ -64,7 +64,7 @@ public class Oozaru {
         ServerPlayerEntity p = (ServerPlayerEntity) e.player;
         Forma f = CoreRegras.forma(p);
         if (f != null && f.oozaru()) { gigante(p, f); return; }
-        if (p.ticksExisted % 20 != 0 || !temCauda(p) || f != null && f != Forma.SSJ || Cenas.emCena(p) || p.isSpectator() || CoreDados.morto(p) || Fusao.ativa(p)) return;
+        if (p.ticksExisted % 20 != 0 || !temCauda(p) || f != null && f != Forma.SSJ && f != Forma.SSJ_TOTAL || Cenas.emCena(p) || p.isSpectator() || CoreDados.morto(p) || Fusao.ativa(p)) return;
         boolean falsa = CoreDados.emRecarga(p, LUA_FALSA);
         boolean verdadeira = p.world.getDimension().isSurfaceWorld() && luaCheia(p.world) && ceuAberto(p) && olhaALua(p);
         int n = falsa || verdadeira ? CoreDados.dados(p).getInt(OLHANDO) + 1 : 0;
@@ -72,7 +72,7 @@ public class Oozaru {
         if (n == 1) p.sendStatusMessage(new TranslationTextComponent("dragonblockc.oozaru.pulsa"), true);
         if (n < 4) return;
         CoreDados.dados(p).putInt(OLHANDO, 0);
-        boolean dourado = CoreDados.totalPontos(p) >= Forma.OOZARU_DOURADO.limiar && CoreDados.jaUsou(p, Forma.SSJ);
+        boolean dourado = Habilidade.RACIAL.nivel(p) >= 1;
         Forma nova = dourado ? Forma.OOZARU_DOURADO : Forma.OOZARU;
         if (CoreDados.jaUsou(p, nova)) CoreRegras.transformar(p, nova); else Cenas.iniciar(p, nova);
         ModSons.tocar(p, ModSons.FORMA_EXPLOSAO.get(), 2.0f);

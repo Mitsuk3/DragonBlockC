@@ -10,7 +10,7 @@ public enum Mestre {
     ROSHI("master_roshi", 33, 100, "weight_shell", h(PULO, DASH, VOO), RAJADA, KAMEHAMEHA),
     KARIN("karin", 33, 100, "", h(PULO, VOO)),
     KAMI("kami", 0, 100, "weight_shirt", h(PULO, VOO, Habilidade.POTENCIAL, RESISTENCIA, MEDITACAO, SENTIR_KI)),
-    KAIOH("kaionorth", 34, 100, "weight_bands", h(Habilidade.KAIOKEN, VOO, IMPULSO), RAJADA, GENKI),
+    KAIOH("kaionorth", 34, 100, "weight_bands", h(Habilidade.KAIOKEN, VOO, IMPULSO, MISTICA), RAJADA, GENKI),
     PICCOLO("piccolo1", 33, 100, "weight_cape", h(VOO, Habilidade.POTENCIAL, MEDITACAO, SENTIR_KI, PROTECAO, PUNHO), RAJADA, KIENZAN, MAKANKO, MASENKO),
     VEGETA("vegeta2", 33, 100, "", h(DASH, Habilidade.POTENCIAL, RESISTENCIA), RAJADA, BIG_BANG, FINAL_FLASH, GALICK, LUA_FALSA),
     TRUNKS("trunks1", 33, 100, "", h(VOO, PENETRACAO, PUNHO, INFUSAO), RAJADA, KAMEHAMEHA, CHUVA),
@@ -19,9 +19,9 @@ public enum Mestre {
     GOKU("goku", 33, 100, "", h(Habilidade.POTENCIAL, SENTIR_KI, FUSAO, PENETRACAO, PUNHO, TELEPORTE), RAJADA, KAMEHAMEHA, GENKI, KIENZAN),
     GOHAN("gohan1", 33, 100, "", h(VOO, SENTIR_KI, PROTECAO, INFUSAO), RAJADA, KAMEHAMEHA, MAKANKO, MASENKO),
     BABIDI("babidi", 0, 65, "", h(PULO, DASH, VOO, Habilidade.POTENCIAL, RESISTENCIA), RAJADA),
-    JIN("jin", 34, 100, "", h(IMPULSO, PENETRACAO)),
+    JIN("jin", 34, 100, "", h(IMPULSO, PENETRACAO, DIVINA)),
     GURU("guru", 34, 100, "", h(Habilidade.POTENCIAL)),
-    WHIS("whis", 34, 100, "weight_suit", h(MEDITACAO, TELEPORTE), HAKAI),
+    WHIS("whis", 34, 100, "weight_suit", h(MEDITACAO, TELEPORTE, DIVINA), HAKAI),
     ENMA("enma", 0, 100, "", h());
 
     public final String npc, peso;

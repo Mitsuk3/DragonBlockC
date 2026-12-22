@@ -13,7 +13,7 @@ public class Rede {
     /** Ultima ficha enviada a cada jogador. */
     private static final java.util.Map<java.util.UUID, CompoundNBT> ULTIMAS = new java.util.HashMap<>();
     public static void esquecer(java.util.UUID u) { ULTIMAS.remove(u); }
-    private static final String PROTOCOLO = "8";
+    private static final String PROTOCOLO = "9";
     public static final SimpleChannel CANAL = NetworkRegistry.newSimpleChannel(
             new ResourceLocation(DragonBlockC.MODID, "principal"), () -> PROTOCOLO, PROTOCOLO::equals, PROTOCOLO::equals);
 

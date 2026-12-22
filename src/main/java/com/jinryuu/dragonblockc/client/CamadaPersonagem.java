@@ -199,7 +199,7 @@ public class CamadaPersonagem extends LayerRenderer<AbstractClientPlayerEntity, 
                 mechas.cabelo(v.mechas, estilo, pilha, buffer.getBuffer(RenderType.getEntityCutoutNoCull(BRANCO)), luz, camada, corCabelo);
                 return;
             }
-            String estado = forma == Forma.SSJ || forma == Forma.SSJ_BLUE || forma == Forma.DIVINO_HUMANO ? "B" : forma == Forma.SSJ2 || forma == Forma.FERA ? "C" : forma == Forma.SSJ3 || forma == Forma.SSJ4 ? "D" : "A";
+            String estado = forma == Forma.SSJ || forma == Forma.SSJ_G2 || forma == Forma.SSJ_TOTAL || forma == Forma.SSJ_BLUE || forma == Forma.DIVINO_HUMANO ? "B" : forma == Forma.SSJ2 || forma == Forma.SSJ_G3 || forma == Forma.FERA ? "C" : forma == Forma.SSJ3 || forma == Forma.SSJ4 ? "D" : "A";
             IVertexBuilder b = buffer.getBuffer(RenderType.getEntityCutoutNoCull(ssj ? CABELO_SUPER : CABELO));
             pecas.desenhar(estado + v.cabelo, pilha, b, luz, camada, corCabelo);
             return;

@@ -1,7 +1,8 @@
-# Dragon Block C - Port 1.15.2 (0.10.0, etapa 10: teclas, menus e saga do original)
+# Dragon Block C - Port 1.15.2 (0.10.1: habilidades iguais as do original)
 Mod unico. Original: JinRyuu (Dragon Block C, JRMCore, JBRA). Port para Minecraft 1.15.2 em portugues.
 
-> @TESTE@
+> **Conferido no Minecraft 1.15.2 de verdade (22/12/2026, computador do GitHub):** compila; o servidor dedicado abre sem erro; todas as telas, barras, scouter, radar, janelas dos mestres, espacos extras, gravidade, receitas, desejos, nave e cenas abriram e foram olhadas em captura; voo com cliente e servidor na mesma posicao; construcoes e mestres no lugar.
+> **Nao conferido:** a saga so rodou sozinha ate por volta da missao 117 das 153 da trilha principal, sem falha registrada; as demais trilhas e o fim da principal nao foram jogados. Tambem falta testar com dois jogadores (grupo, fusao), no celular e com som.
 
 ## Teclas (iguais as do DBC original)
 | Tecla | Acao |
@@ -35,7 +36,7 @@ As teclas antigas do `options.txt` nao valem mais: todas comecam no padrao novo.
 - **Espacos extras** (Ctrl + E, ou menu X > Menus): peso, corpo, cabeca e 8 enfeites. Aparecem no corpo, para todos, e nao caem ao morrer.
 - **Aparelho de gravidade** com a tela original: combustivel de fornalha, 1 a 1000 G, alcance de 10 blocos. Substitui o de clicar.
 - **Desejos** (amarela do Shenron, verde do Porunga), **painel da Nave**, seis desenhos de **mira travada** e a pagina de **receitas**, todos com a arte original.
-- **Sistemas do original:** 15 habilidades com nivel, vigor, classe, alinhamento, dificuldade, nivel e grupo.
+- **Sistemas do original:** 18 habilidades com nivel, vigor, classe, alinhamento, dificuldade, nivel e grupo.
 - **Racas novas:** Androide (energia que se refaz) e Kaioshin (cura e teletransporte), com quatro formas cada. Entrou tambem o Super Saiyajin Deus.
 - **Tecnicas-premio (7)** ganhas na saga, no Reino Nulo e nos torneios. As tecnicas do jogo agora tem recarga.
 - **Treino:** nivel, limite diario, tempo, Concentracao e Boxe Aereo, e um modo de teste com boneco em que nada fere nem gasta.
@@ -48,7 +49,9 @@ Config (`dragonblockc-common.toml`, secao `equilibrio`): `ganhoTp`, `danoKi`, `c
 
 ### Limitacoes da etapa 10
 - O bioma rochoso do original nao existe na 1.15.2: valem montanhas, badlands e praia de pedra.
-- O primeiro nivel das habilidades agora se aprende com um mestre, como no original. Pulo, dash, voo, Sentir Ki, Kaioken e fusao ja vem no nivel 1.
+- **0.10.1:** a pagina Habilidades mostra so o que o jogador sabe, com a habilidade racial na primeira linha. Precos em TP e Mente do JGConfigSkillsDBC; a Mente fica ocupada pelas habilidades. Personagem novo comeca so com a racial: ate pulo, dash, voo, Kaioken e fusao se aprendem com um mestre.
+- **0.10.1:** as formas sao liberadas pelo nivel da racial (SSJ no 1, Graus 2 e 3, Poder Total no 4, SSJ2 no 5, SSJ3 no 6, SSJ4 e divinas no 7), e nao mais pela soma de pontos. Personagens de versoes antigas mantem as formas e habilidades que ja alcancavam.
+- Do original, ainda faltam o Instinto Superior e o Deus da Destruicao como habilidades.
 - As tecnicas do jogo liberam sozinhas pelos pontos; com um mestre da para compra-las antes, com TP, e tambem as de outras racas.
 - Mundo antigo: a nave do Babidi e a vila entram em terreno que ainda nao estava carregado; se cairem perto de algo seu, desligue `construcoes` antes de entrar.
 

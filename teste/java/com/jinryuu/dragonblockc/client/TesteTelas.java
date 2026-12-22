@@ -30,4 +30,8 @@ public class TesteTelas {
     public static void voar() { Voo.tecla(mc.player); }
     public static boolean voando() { return Voo.voando(mc.player); }
     public static void falas() { Efeitos.texto(true, "dragonblockc.npc.vegeta", "dbc.itemSaiySagaVeg.line2"); }
+
+    private static void perto(int x, int n) { int k = 0; for (net.minecraft.client.gui.IGuiEventListener w : new java.util.ArrayList<>(mc.currentScreen.children())) if (w instanceof Botao && ((Botao) w).x == (mc.currentScreen.width - 256) / 2 + x && ((Botao) w).getHeight() == 10 && k++ == n) { ((Botao) w).onPress(); return; } }
+    public static void sinalMais(int n) { perto(-10, n); }
+    public static void lixeira(int n) { perto(243, n); }
 }

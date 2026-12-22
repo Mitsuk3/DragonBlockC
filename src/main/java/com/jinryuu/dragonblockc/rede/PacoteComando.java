@@ -37,7 +37,7 @@ public class PacoteComando {
             if (j == null || !j.isAlive() || Cenas.emCena(j) || !CoreDados.racaEscolhida(j)) return;
             switch (p.tipo) {
                 case HABILIDADE:
-                    if (p.a >= 0 && p.a < Habilidade.values().length && Habilidade.values()[p.a].nivel(j) == 0) { j.sendStatusMessage(new TranslationTextComponent("dragonblockc.hab.mestre"), true); break; } // o primeiro nivel e com um mestre
+                    if (p.a >= 0 && p.a < Habilidade.values().length && Habilidade.values()[p.a] != Habilidade.RACIAL && Habilidade.values()[p.a].nivel(j) == 0) { j.sendStatusMessage(new TranslationTextComponent("dragonblockc.hab.mestre"), true); break; } // o primeiro nivel e com um mestre
                     j.sendStatusMessage(new TranslationTextComponent(Habilidade.melhorar(j, p.a)), true); break;
                 case ESQUECER: Habilidade.esquecer(j, p.a); break;
                 case OPCAO: opcao(j, p.a, p.b != 0); break;

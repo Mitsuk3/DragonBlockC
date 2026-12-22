@@ -142,7 +142,7 @@ public class TelaMestre extends Screen {
         for (int i = 0; i < mestre.habilidades.length; i++) {
             Habilidade h = mestre.habilidades[i];
             boolean ja = ClienteEstado.hab(h) > 0;
-            addButton(Botao.dbc(x + 5, linha(i), 100, 20, t("dragonblockc.hab." + h.id), b -> pedir(Pedido.HABILIDADE, h.ordinal()))).active = !ja && h.custo(0) <= ClienteEstado.tp;
+            addButton(Botao.dbc(x + 5, linha(i), 100, 20, t("dragonblockc.hab." + h.id), b -> pedir(Pedido.HABILIDADE, h.ordinal()))).active = !ja && h.custo(ClienteEstado.raca, 0) <= ClienteEstado.tp && h.mente(0) <= ClienteEstado.menteLivre();
         }
     }
 
@@ -231,10 +231,10 @@ public class TelaMestre extends Screen {
                 break;
             case HABILIDADES: {
                 font.drawString("TP: " + Efeitos.curto(ClienteEstado.tp), x + 5, y + 5, 0);
-                font.drawString(t("dragonblockc.status.atributo.4") + ": " + Efeitos.curto(TelaDbc.ficha().getLong("mente")), x + 5, y + 15, 0);
+                font.drawString(t("dragonblockc.hab.mente_livre") + ": " + ClienteEstado.menteLivre(), x + 5, y + 15, 0);
                 for (int i = 0; i < mestre.habilidades.length; i++) {
                     Habilidade h = mestre.habilidades[i];
-                    font.drawString(ClienteEstado.hab(h) > 0 ? t(M + "ja") : t(M + "custo") + ": " + h.custo(0) + " TP", x + 125, linha(i) + 7, ClienteEstado.hab(h) > 0 ? 0x007000 : 0);
+                    font.drawString(ClienteEstado.hab(h) > 0 ? t(M + "ja") : t(M + "custo") + ": " + h.custo(ClienteEstado.raca, 0) + " TP, " + h.mente(0) + " M", x + 125, linha(i) + 7, ClienteEstado.hab(h) > 0 ? 0x007000 : 0);
                 }
                 aviso();
                 break;

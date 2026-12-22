@@ -42,7 +42,7 @@ class Roteiro {
         for (int r : new int[]{3, 6, 7}) { int q = r; tela("01_criacao_raca" + q, () -> TesteTelas.personagem(q)); }
         passo(5, "confirma raca", () -> { mc.displayGuiScreen(null); Visual v = new Visual(); v.raca = 1; v.cabelo = 3; Rede.CANAL.sendToServer(new PacotePersonagem(v)); cmd("gamerule doDaylightCycle false"); cmd("time set 6000"); cmd("weather clear 100000"); cmd("gamerule doMobSpawning false"); });
         passo(40, "pontos", () -> { noServidor(() -> { for (int k = 0; k < 6; k++) CoreDados.setAttr(eu(), k, 400); CoreDados.setTp(eu(), 100000); CoreRegras.aplicarVida(eu()); eu().setHealth(200); CoreDados.setKi(eu(), CoreRegras.kiMax(eu()) * 7 / 10); Rede.sincronizar(eu()); }); mc.gameSettings.thirdPersonView = 0; });
-        novo();
+        habilidades();
         if (RAPIDO) return; passo(5, "tira", () -> noServidor(() -> { com.jinryuu.dragonblockc.core.Espacos e = new com.jinryuu.dragonblockc.core.Espacos(eu()); e.clear(); }));
         passo(100, "loc", () -> mc.player.sendChatMessage("/dbc loc"));
         passo(30, "foto loc", () -> { mc.displayGuiScreen(new net.minecraft.client.gui.screen.ChatScreen("")); });
@@ -124,4 +124,44 @@ class Roteiro {
         tela("36_nave0", TesteTelas::nave); aperta("Ligar", "nave1"); passo(20, "x", () -> foto("36_nave2")); aperta("OK", "nave3"); aperta("Selecionar", "nave4");
         estado("fim");
     }
+
+    static void nv(Habilidade h, int n) { h.nivel(eu(), n); }
+    static void confere(String o, boolean b) { diz((b ? "CERTO " : "ERRADO ") + o); }
+    static void hab(String n) { tela(n, () -> TesteTelas.pagina(2)); }
+    static void habilidades() {
+        passo(5, "zero", () -> noServidor(() -> { ServerPlayerEntity p = eu(); p.setGameType(GameType.SURVIVAL); int s = 0; for (Habilidade h : Habilidade.values()) s += h.nivel(p);
+            confere("novo comeca sem nada", s == 0);
+            CoreRegras.subirForma(p); confere("sem racial nao transforma", CoreDados.forma(p) < 0);
+            com.jinryuu.dragonblockc.movimento.Movimento.voar(p, true); Rede.sincronizar(p); }));
+        hab("40_vazia");
+        passo(3, "mais", () -> { TesteTelas.sinalMais(0); });
+        passo(15, "racial", () -> noServidor(() -> { confere("racial 1 por 4000", Habilidade.RACIAL.nivel(eu()) == 1 && CoreDados.tp(eu()) == 96000); PacoteEnvia(Habilidade.PULO); }));
+        passo(10, "sem mestre", () -> noServidor(() -> confere("pulo sem mestre negado", Habilidade.PULO.nivel(eu()) == 0)));
+        traz("master_roshi", 80); aperta("Aprender habilidades", "roshi_hab"); aperta("Voo", "roshi_voo");
+        passo(5, "voo", () -> noServidor(() -> confere("voo aprendido por 60", Habilidade.VOO.nivel(eu()) == 1 && CoreDados.tp(eu()) == 95940)));
+        hab("41_uma");
+        passo(5, "varias", () -> noServidor(() -> { nv(Habilidade.PULO, 3); nv(Habilidade.DASH, 10); nv(Habilidade.KAIOKEN, 2); nv(Habilidade.POTENCIAL, 1); nv(Habilidade.RACIAL, 3); Rede.sincronizar(eu()); }));
+        hab("42_varias"); 
+        passo(3, "lixo", () -> TesteTelas.lixeira(1)); passo(8, "lixo", () -> foto("43_confirma")); aperta("Sim", "44_apagou");
+        passo(5, "apagou", () -> noServidor(() -> { confere("lixeira apaga o dash", Habilidade.DASH.nivel(eu()) == 0 && Habilidade.PULO.nivel(eu()) == 3); for (Habilidade h : Habilidade.values()) if (h != Habilidade.RACIAL) nv(h, h == Habilidade.TELEPORTE ? 10 : 2); nv(Habilidade.RACIAL, 7); Rede.sincronizar(eu()); }));
+        hab("45_todas"); passo(3, "rola", () -> { for (int k = 0; k < 9; k++) mc.currentScreen.mouseScrolled(0, 0, -1); }); passo(8, "x", () -> foto("45_todas2"));
+        tela("46_acoes", TesteTelas::acoes);
+        for (int k = 1; k < 4; k++) { int q = k; passo(3, "pagina", () -> TesteTelas.clicar(mc.currentScreen.width / 2.0, mc.currentScreen.height / 2.0)); passo(6, "acoes" + k, () -> foto("46_acoes" + q)); }
+        passo(5, "escada", () -> { mc.displayGuiScreen(null); noServidor(() -> { ServerPlayerEntity p = eu();
+            for (Forma f : Forma.values()) if (!f.oozaru()) CoreDados.marcarUsada(p, f);
+            for (int r = 0; r <= 7; r++) { nv(Habilidade.RACIAL, r); nv(Habilidade.DIVINA, r == 7 ? 2 : 0); CoreDados.setForma(p, -1); String s = "";
+                for (int k = 0; k < 12; k++) { int a = CoreDados.forma(p); CoreDados.setKi(p, CoreRegras.kiMax(p)); CoreRegras.subirForma(p); if (CoreDados.forma(p) == a) break; s += " " + CoreRegras.forma(p).id; }
+                s += " |"; while (CoreDados.forma(p) >= 0) { CoreRegras.descerForma(p); s += " " + (CoreRegras.forma(p) == null ? "base" : CoreRegras.forma(p).id); }
+                diz("ESCADA " + r + s); }
+            net.minecraft.nbt.CompoundNBT g = CoreDados.dados(p).getCompound("hab"); for (String k : new java.util.ArrayList<>(g.keySet())) g.remove(k); CoreDados.dados(p).remove("vistas");
+            g.putInt("pulo", 2);
+            confere("personagem antigo", Habilidade.PULO.nivel(p) == 3 && Habilidade.VOO.nivel(p) == 1 && Habilidade.RACIAL.nivel(p) == 7 && Habilidade.DIVINA.nivel(p) == 2 && Habilidade.MEDITACAO.nivel(p) == 0);
+            for (Raca c : Raca.values()) { String s = c + ":"; for (Forma f : Forma.da(c)) s += " " + f.id + "=" + f.racial() + "/" + f.divina() + "/" + f.mistica() + (f.racial() > Habilidade.RACIAL.maximo(c.ordinal()) || f.divina() > Habilidade.DIVINA.maximo(c.ordinal()) ? " ERRADO" : ""); diz("RACA " + s); }
+            for (Forma f : new Forma[]{Forma.SSJ_G2}) CoreRegras.transformar(p, f); }); mc.gameSettings.thirdPersonView = 2; });
+        passo(40, "g2", () -> foto("47_g2")); passo(3, "g3", () -> noServidor(() -> CoreRegras.transformar(eu(), Forma.SSJ_G3))); passo(40, "g3", () -> foto("47_g3"));
+        passo(3, "total", () -> noServidor(() -> CoreRegras.transformar(eu(), Forma.SSJ_TOTAL))); passo(40, "total", () -> { foto("47_total"); mc.gameSettings.thirdPersonView = 0; });
+        for (String s : new String[]{"kaionorth", "jin", "whis"}) { traz(s, 80); aperta("Aprender habilidades", s + "_hab"); }
+        tela("48_ajuda5", () -> TesteTelas.ajuda(5)); tela("48_ajuda7", () -> TesteTelas.ajuda(7)); tela("49_novidades", () -> TesteTelas.pagina(0));
+    }
+    static void PacoteEnvia(Habilidade h) { mc.execute(() -> com.jinryuu.dragonblockc.rede.PacoteComando.enviar(com.jinryuu.dragonblockc.rede.PacoteComando.Tipo.HABILIDADE, h.ordinal(), 0)); }
 }

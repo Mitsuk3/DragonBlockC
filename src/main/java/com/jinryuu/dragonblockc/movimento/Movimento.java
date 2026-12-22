@@ -47,7 +47,6 @@ import java.util.concurrent.ConcurrentHashMap;
 @Mod.EventBusSubscriber(modid = DragonBlockC.MODID)
 public class Movimento {
     /** Pontos de atributo exigidos para voar. */
-    public static final long PONTOS_VOO = 10;
     private static final int RECARGA_DASH = 30, RECARGA_DUPLO = 70, JANELA_DUPLO = 15, JANELA_ESQUIVA = 8, JANELA_PERSEGUIR = 30, JANELA_COMBO = 18;
     private static final UUID VELOCIDADE = UUID.fromString("5f3b3c52-1f1c-4b52-a4d4-2b1b8a7e3c11");
     public static final Set<UUID> VOANDO = ConcurrentHashMap.newKeySet(), RAPIDO = ConcurrentHashMap.newKeySet();
@@ -69,8 +68,8 @@ public class Movimento {
         if (liga == VOANDO.contains(p.getUniqueID())) return;
         if (liga) {
             if (!CoreDados.racaEscolhida(p) || p.isPassenger() || Cenas.emCena(p)) return;
-            if (CoreDados.totalPontos(p) < PONTOS_VOO && !p.isCreative()) {
-                p.sendStatusMessage(new TranslationTextComponent("dragonblockc.voo.pontos", PONTOS_VOO), true);
+            if (Habilidade.VOO.nivel(p) == 0 && !p.isCreative()) {
+                p.sendStatusMessage(new TranslationTextComponent("dragonblockc.voo.aprenda"), true);
                 Rede.enviarVisual(p);
                 return;
             }
@@ -114,6 +113,7 @@ public class Movimento {
 
     public static void dash(ServerPlayerEntity p, float lado, float frente, boolean duplo) {
         if (!CoreDados.racaEscolhida(p) || Cenas.emCena(p) || p.isPassenger() || Float.isNaN(lado) || Float.isNaN(frente)) return;
+        if (Habilidade.DASH.nivel(p) == 0) { p.sendStatusMessage(new TranslationTextComponent("dragonblockc.dash.aprenda"), true); return; }
         Luta l = luta(p);
         long t = agora(p);
         if (perseguir(p, l, t) || esquivar(p, l, t)) return;

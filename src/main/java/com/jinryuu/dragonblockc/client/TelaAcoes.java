@@ -49,15 +49,17 @@ class TelaAcoes extends Screen {
         l.add(new Acao(t("transformar"), 18, false, true, acao(PacoteAcao.FORMA_SUBIR)));
         l.add(new Acao(I18n.format("dragonblockc.racial." + ClienteEstado.raca), 15, false, ClienteEstado.recargaRacial <= 0, acao(PacoteAcao.RACIAL)));
         l.add(new Acao(t("descer"), 19, false, f != null, acao(PacoteAcao.FORMA_DESCER)));
-        l.add(opcao("protecao", 0, Ficha.PROTECAO, Habilidade.PROTECAO));
-        l.add(opcao("punho", 1, Ficha.PUNHO, ClienteEstado.hab(Habilidade.PUNHO) > 0 ? Habilidade.PUNHO : Habilidade.INFUSAO));
+        // Como no original, so aparece o que ja se aprendeu.
+        if (ClienteEstado.hab(Habilidade.PROTECAO) > 0) l.add(opcao("protecao", 0, Ficha.PROTECAO, Habilidade.PROTECAO));
+        if (ClienteEstado.hab(Habilidade.PUNHO) + ClienteEstado.hab(Habilidade.INFUSAO) > 0) l.add(opcao("punho", 1, Ficha.PUNHO, ClienteEstado.hab(Habilidade.PUNHO) > 0 ? Habilidade.PUNHO : Habilidade.INFUSAO));
         l.add(new Acao(t("turbo"), 4, ClienteEstado.op(Ficha.TURBO), true, acao(PacoteAcao.TURBO)));
-        l.add(new Acao(t("teleporte"), 22, false, ClienteEstado.hab(Habilidade.TELEPORTE) > 0, () -> PacoteComando.enviar(Tipo.TELEPORTE, Teclas.companheiro(), 0)));
+        if (ClienteEstado.hab(Habilidade.TELEPORTE) > 0) l.add(new Acao(t("teleporte"), 22, false, true, () -> PacoteComando.enviar(Tipo.TELEPORTE, Teclas.companheiro(), 0)));
         l.add(new Acao(t("disparar"), 17, false, true, acao(PacoteAcao.DISPARAR)));
         por("combate", l);
 
         l = new ArrayList<>();
         for (Forma x : Forma.da(Raca.porIndice(ClienteEstado.raca))) {
+            if (x.falta(ClienteEstado::hab) != null || x == Forma.SSJ4 && !TelaDbc.ficha().getCompound("formas").contains(Forma.OOZARU_DOURADO.id)) continue;
             boolean ja = TelaDbc.ficha().getCompound("formas").contains(x.id);
             l.add(new Acao(I18n.format("dragonblockc.forma." + x.id) + (ja ? " " + TelaDbc.ficha().getCompound("formas").getInt(x.id) + "%" : ""), x == Forma.KAIOKEN ? 3 : 18, f == x, true, () -> PacoteComando.enviar(Tipo.FORMA, x.ordinal(), 0)));
         }
@@ -69,13 +71,13 @@ class TelaAcoes extends Screen {
 
         l = new ArrayList<>();
         l.add(new Acao(t("lib_mais"), 2, false, true, acao(PacoteAcao.LIB_MAIS)));
-        l.add(new Acao(t("fusao"), 23, false, true, acao(PacoteAcao.FUSAO)));
+        if (ClienteEstado.hab(Habilidade.FUSAO) > 0 || net.minecraft.client.Minecraft.getInstance().player.getHeldItemMainhand().getItem() == com.jinryuu.dragonblockc.ModItems.POTARA.get() || ClienteEstado.raca == Raca.NAMEKUSEIJIN.ordinal()) l.add(new Acao(t("fusao"), 23, false, true, acao(PacoteAcao.FUSAO)));
         l.add(new Acao(t("lib_menos"), 10, false, true, acao(PacoteAcao.LIB_MENOS)));
         l.add(opcao("destruicao", 7, Ficha.SEM_DESTRUICAO, null));
         l.add(new Acao(t("teste"), 12, ClienteEstado.op(Ficha.TESTE), true, () -> PacoteComando.enviar(Tipo.TESTE, ClienteEstado.op(Ficha.TESTE) ? 0 : 1, 0)));
         l.add(new Acao(t("mira"), 13, Mira.alvo() != null, true, () -> Mira.alternar(net.minecraft.client.Minecraft.getInstance().player)));
-        l.add(new Acao(t("dash"), 4, false, true, () -> Teclas.dash(0, 1)));
-        l.add(new Acao(t("voar"), 21, false, true, () -> Voo.tecla(net.minecraft.client.Minecraft.getInstance().player)));
+        if (ClienteEstado.hab(Habilidade.DASH) > 0) l.add(new Acao(t("dash"), 4, false, true, () -> Teclas.dash(0, 1)));
+        if (ClienteEstado.hab(Habilidade.VOO) > 0) l.add(new Acao(t("voar"), 21, false, true, () -> Voo.tecla(net.minecraft.client.Minecraft.getInstance().player)));
         por("outros", l);
 
         l = new ArrayList<>();
