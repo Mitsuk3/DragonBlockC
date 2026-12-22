@@ -67,18 +67,42 @@ public class Cinema {
         float t = ticks + (float) e.getRenderPartialTicks();
         float s;
         double giro, dist, alto, olhaAlto;
-        if (t < 45) {                                   // 1: de longe, baixa, chegando perto
-            s = suave(t / 45f);
-            giro = -50 + 40 * s; dist = 5.5 - 2.5 * s; alto = 0.5; olhaAlto = 1.1;
-        } else if (t < 80) {                            // 2: rosto
-            s = suave((t - 45) / 35f);
-            giro = 25 - 20 * s; dist = 2.0 - 0.5 * s; alto = 1.35; olhaAlto = 1.55;
-        } else if (t < Cenas.EXPLODE) {                 // 3: gira em volta, subindo
-            s = (t - 80) / (Cenas.EXPLODE - 80f);
-            giro = -40 + 300 * s * s; dist = 3.0 + 2.0 * s; alto = 0.4 + 2.2 * s; olhaAlto = 1.1;
-        } else {                                        // 4: a forma nova, vista de baixo
+        com.jinryuu.dragonblockc.cena.Estilo estilo = com.jinryuu.dragonblockc.cena.Estilo.de(forma);
+        float ate = MathHelper.clamp(t / Cenas.EXPLODE, 0, 1);
+        double sobe = 0; // olhar para cima ou para baixo do corpo
+        if (t >= Cenas.EXPLODE) {                       // a forma nova, vista de baixo
             s = suave((t - Cenas.EXPLODE) / (Cenas.FIM - Cenas.EXPLODE));
-            giro = 30 - 45 * s; dist = 3.2 + 1.6 * s; alto = 0.35 + 0.5 * s; olhaAlto = 1.25;
+            giro = (estilo == com.jinryuu.dragonblockc.cena.Estilo.SOMBRIO ? -30 + 60 * s : 30 - 45 * s); dist = 3.2 + 1.6 * s; alto = 0.35 + 0.5 * s; olhaAlto = 1.25;
+            if (estilo == com.jinryuu.dragonblockc.cena.Estilo.TERREMOTO) { dist = 2.2 + 5 * s; alto = 0.3 + 1.6 * s; }
+            if (estilo == com.jinryuu.dragonblockc.cena.Estilo.DIVINO) { giro = 180 * s + 10; dist = 4; alto = 2.2 - 1.6 * s; }
+        } else switch (estilo) {
+            case TERREMOTO: // de longe e do alto, caindo ate o rosto
+                if (t < 60) { s = suave(t / 60f); giro = 60 - 50 * s; dist = 14 - 6 * s; alto = 6 - 3 * s; olhaAlto = 1; }
+                else { s = suave((t - 60) / 50f); giro = 10 - 30 * s; dist = 8 - 6.2 * s; alto = 3 - 1.9 * s; olhaAlto = 1 + 0.5 * s; }
+                break;
+            case DIVINO: // sobe devagar girando, sem cortes
+                s = suave(ate); giro = -70 + 200 * s; dist = 3.6 - 0.6 * s; alto = 0.2 + 2.6 * s; olhaAlto = 1.1;
+                break;
+            case LUA: // costas do jogador olhando o ceu; depois o corpo, de baixo
+                if (t < 50) { s = suave(t / 50f); giro = 180; dist = 2.6 + 0.6 * s; alto = 0.7; olhaAlto = 1.4; sobe = 3.2 * (1 - s * 0.3); }
+                else { s = suave((t - 50) / 60f); giro = -25 + 40 * s; dist = 2.0 + 3.5 * s; alto = 0.3; olhaAlto = 1.4 + s; }
+                break;
+            case SOMBRIO: // quase parada nos olhos, com cortes secos
+                if (t < 40) { giro = 0; dist = 1.3; alto = 1.58; olhaAlto = 1.62; }
+                else if (t < 70) { s = (t - 40) / 30f; giro = 150 - 20 * s; dist = 4.5; alto = 0.4; olhaAlto = 1.2; }
+                else { s = suave((t - 70) / 40f); giro = 8; dist = 3.4 - 2.2 * s; alto = 1.2 + 0.4 * s; olhaAlto = 1.3 + 0.32 * s; }
+                break;
+            case MAQUINA: // varredura dos pes a cabeca
+                if (t < 70) { s = t / 70f; giro = 35 - 35 * s; dist = 1.9; alto = 0.1 + 1.5 * s; olhaAlto = 0.1 + 1.5 * s; }
+                else { s = suave((t - 70) / 40f); giro = 180 * s; dist = 2.2 + 1.6 * s; alto = 1.6 - 0.6 * s; olhaAlto = 1.2; }
+                break;
+            case NATUREZA: // rente ao chao, contornando
+                s = suave(ate); giro = 90 - 110 * s; dist = 4.5 - 1.8 * s; alto = 0.15 + 0.8 * s; olhaAlto = 0.6 + 0.7 * s;
+                break;
+            default:
+                if (t < 45) { s = suave(t / 45f); giro = -50 + 40 * s; dist = 5.5 - 2.5 * s; alto = 0.5; olhaAlto = 1.1; } // de longe, chegando perto
+                else if (t < 80) { s = suave((t - 45) / 35f); giro = 25 - 20 * s; dist = 2.0 - 0.5 * s; alto = 1.35; olhaAlto = 1.55; } // rosto
+                else { s = (t - 80) / (Cenas.EXPLODE - 80f); giro = -40 + 300 * s * s; dist = 3.0 + 2.0 * s; alto = 0.4 + 2.2 * s; olhaAlto = 1.1; } // gira em volta, subindo
         }
         if (t >= Cenas.EXPLODE && forma.escala() > 1.5f) { dist *= forma.escala() * 0.9; olhaAlto *= forma.escala() * 0.9; }
         double ang = Math.toRadians(giroBase + giro);
@@ -87,7 +111,7 @@ public class Cinema {
         Vec3d cam = pe.add(-Math.sin(ang) * dist, alto, Math.cos(ang) * dist);
         BlockRayTraceResult r = p.world.rayTraceBlocks(new RayTraceContext(centro, cam, RayTraceContext.BlockMode.COLLIDER, RayTraceContext.FluidMode.NONE, p));
         if (r.getType() != RayTraceResult.Type.MISS) cam = centro.add(r.getHitVec().subtract(centro).scale(0.88));
-        Vec3d d = centro.subtract(cam);
+        Vec3d d = centro.add(0, sobe, 0).subtract(cam);
         float yaw = (float) Math.toDegrees(Math.atan2(d.z, d.x)) - 90, pitch = (float) -Math.toDegrees(Math.atan2(d.y, Math.sqrt(d.x * d.x + d.z * d.z)));
         if (!colocar(e.getInfo(), cam, yaw, pitch)) return; // sem acesso a camera, fica a terceira pessoa normal
         e.setYaw(yaw);
@@ -149,7 +173,16 @@ public class Cinema {
         AbstractGui.fill(0, alt - faixa, larg, alt, 0xFF000000);
         if (t > 60 && t < Cenas.EXPLODE) { // a tela vai tomando a cor da forma
             int a = (int) (60 * (t - 60) / (Cenas.EXPLODE - 60));
-            AbstractGui.fill(0, faixa, larg, alt - faixa, a << 24 | forma.cor & 0xFFFFFF);
+            boolean escuro = com.jinryuu.dragonblockc.cena.Estilo.de(forma) == com.jinryuu.dragonblockc.cena.Estilo.SOMBRIO;
+            AbstractGui.fill(0, faixa, larg, alt - faixa, (escuro ? Math.min(150, a * 2) : a) << 24 | (escuro ? 0x080010 : forma.cor & 0xFFFFFF));
+        }
+        if (t < Cenas.EXPLODE && com.jinryuu.dragonblockc.cena.Estilo.de(forma) == com.jinryuu.dragonblockc.cena.Estilo.MAQUINA) { // linhas do visor
+            for (int y = faixa + (int) t % 6; y < alt - faixa; y += 6) AbstractGui.fill(0, y, larg, y + 1, 0x18000000 | forma.cor);
+            f.drawStringWithShadow("SYS " + (int) (t * 100 / Cenas.EXPLODE) + "%", 8, faixa + 8, forma.cor);
+        }
+        if (t < 50 && com.jinryuu.dragonblockc.cena.Estilo.de(forma) == com.jinryuu.dragonblockc.cena.Estilo.LUA) { // olhos fechando e abrindo
+            int p = (int) (alt * 0.38f * Math.max(0, MathHelper.sin(t / 50f * (float) Math.PI * 2 - 1.2f)) * 0.6f);
+            AbstractGui.fill(0, faixa, larg, faixa + p, 0xE0200000); AbstractGui.fill(0, alt - faixa - p, larg, alt - faixa, 0xE0200000);
         }
         float clarao = 1 - Math.abs(t - Cenas.EXPLODE) / (t < Cenas.EXPLODE ? 5f : 22f);
         if (clarao > 0) AbstractGui.fill(0, 0, larg, alt, (int) (clarao * 255) << 24 | 0xFFFFFF);
@@ -162,7 +195,7 @@ public class Cinema {
         }
         if (t > Cenas.EXPLODE + 14) {
             float q = Math.min(1, (t - Cenas.EXPLODE - 14) / 10f) * Math.min(1, Math.max(0, (Cenas.FIM - t) / 8f));
-            Efeitos.centro(f, I18n.format("dragonblockc.forma." + forma.id), larg / 2, (int) (alt * 0.7f), forma.cor, q, 2.2f);
+            Efeitos.centro(f, I18n.format("dragonblockc.forma." + forma.id), larg / 2, (int) (alt * 0.58f), forma.cor, q, 2.2f);
         }
         if (faixa > 10) f.drawStringWithShadow(I18n.format("dragonblockc.cena.pular"), 6, alt - faixa / 2 - 4, 0x777777);
     }

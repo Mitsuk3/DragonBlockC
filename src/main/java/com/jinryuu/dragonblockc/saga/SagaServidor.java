@@ -5,22 +5,34 @@ import com.jinryuu.dragonblockc.LutadorEntity;
 import com.jinryuu.dragonblockc.ModEntidades;
 import com.jinryuu.dragonblockc.ModItems;
 import com.jinryuu.dragonblockc.ModSons;
+import com.jinryuu.dragonblockc.cena.Cenas;
 import com.jinryuu.dragonblockc.core.CoreDados;
 import com.jinryuu.dragonblockc.core.CoreRegras;
+import com.jinryuu.dragonblockc.core.Ficha;
 import com.jinryuu.dragonblockc.core.Forma;
+import com.jinryuu.dragonblockc.core.Grupo;
 import com.jinryuu.dragonblockc.core.Raca;
+import com.jinryuu.dragonblockc.core.Racas;
+import com.jinryuu.dragonblockc.mundo.ModMundos;
 import com.jinryuu.dragonblockc.mundo.ModNamek;
-import com.jinryuu.dragonblockc.rede.PacoteSaga;
 import com.jinryuu.dragonblockc.rede.PacoteTexto;
 import com.jinryuu.dragonblockc.rede.Rede;
+import com.jinryuu.dragonblockc.saga.Missao.Objetivo;
+import com.jinryuu.dragonblockc.saga.Missao.Tipo;
 import net.minecraft.entity.Entity;
 import net.minecraft.entity.player.PlayerEntity;
 import net.minecraft.entity.player.ServerPlayerEntity;
+import net.minecraft.item.Item;
 import net.minecraft.item.ItemStack;
 import net.minecraft.nbt.CompoundNBT;
-import net.minecraft.particles.ParticleTypes;
+import net.minecraft.potion.EffectInstance;
+import net.minecraft.potion.Effects;
+import net.minecraft.util.ResourceLocation;
 import net.minecraft.util.math.BlockPos;
 import net.minecraft.util.text.TranslationTextComponent;
+import net.minecraft.world.World;
+import net.minecraft.world.biome.Biome;
+import net.minecraft.world.dimension.DimensionType;
 import net.minecraft.world.gen.Heightmap;
 import net.minecraft.world.server.ServerWorld;
 import net.minecraftforge.event.TickEvent;
@@ -29,223 +41,382 @@ import net.minecraftforge.event.entity.player.PlayerEvent;
 import net.minecraftforge.eventbus.api.EventPriority;
 import net.minecraftforge.eventbus.api.SubscribeEvent;
 import net.minecraftforge.fml.common.Mod;
-import net.minecraftforge.fml.network.PacketDistributor;
 import net.minecraftforge.items.ItemHandlerHelper;
+import net.minecraftforge.registries.ForgeRegistries;
 
 import java.util.List;
 
 /**
- * Progresso da saga, por jogador. O diario (tecla J) comeca o capitulo; o resto acontece no mundo.
- * NBT: principal, raca (indices dos capitulos), trilha (0/1), ativo, progresso, onda, tpInicial.
+ * Sistema de sagas do original, por jogador. Cada trilha guarda a missao em que esta e o passo dela.
+ * NBT saga.(trilha): m = missao, ativo, passo, conta, fase (transformacao do inimigo), pronto. saga.atual = trilha mostrada na tela.
  */
 @Mod.EventBusSubscriber(modid = DragonBlockC.MODID)
 public class SagaServidor {
-    public static final int PRINCIPAL = 0, DA_RACA = 1;
+    /** Na ordem em que a tela mostra. A ultima depende da raca. */
+    public static final String[] TRILHAS = {"principal", "broly", "saibaman", "nulo", "raca"};
+    public static final int RACA = 4;
+    private static final int ONDA = 6;
 
-    private static List<Capitulo> lista(PlayerEntity p, int trilha) { return trilha == DA_RACA ? Capitulo.daRaca(CoreDados.raca(p)) : Capitulo.PRINCIPAL; }
-    private static String chave(int trilha) { return trilha == DA_RACA ? "raca" : "principal"; }
+    private static List<Missao> lista(PlayerEntity p, int t) { return Missao.da(TRILHAS[t] + (t == RACA ? Math.max(0, CoreDados.raca(p)) : "")); }
 
-    /** Capitulo em andamento, ou null. */
-    private static Capitulo atual(PlayerEntity p) {
+    private static CompoundNBT estado(PlayerEntity p, int t) {
         CompoundNBT s = CoreDados.saga(p);
-        if (!s.getBoolean("ativo")) return null;
-        int t = s.getInt("trilha"), i = s.getInt(chave(t));
-        List<Capitulo> l = lista(p, t);
-        return i < l.size() ? l.get(i) : null;
+        if (!s.contains("v10")) migrar(p, s);
+        if (!s.contains(TRILHAS[t], 10)) s.put(TRILHAS[t], new CompoundNBT());
+        return s.getCompound(TRILHAS[t]);
     }
 
+    /** Ate a versao 0.9 a saga tinha 38 capitulos, todos a partir da chegada dos saiyajins. */
+    private static void migrar(PlayerEntity p, CompoundNBT s) {
+        int antes = s.contains("principal", 99) ? s.getInt("principal") : 0, raca = s.contains("raca", 99) ? s.getInt("raca") : 0;
+        for (String k : new java.util.ArrayList<>(s.keySet())) s.remove(k);
+        s.putInt("v10", 1);
+        if (antes > 0) estado(p, 0).putInt("m", Math.min(91, 48 + antes));
+        if (raca > 0) estado(p, RACA).putInt("m", raca);
+    }
+
+    private static Missao missao(PlayerEntity p, int t) { List<Missao> l = lista(p, t); int m = estado(p, t).getInt("m"); return m < l.size() ? l.get(m) : null; }
+    private static boolean saiyajin(PlayerEntity p) { Raca r = Raca.porIndice(CoreDados.raca(p)); return CoreDados.racaEscolhida(p) && (r == Raca.SAIYAJIN || r == Raca.MEIO_SAIYAJIN); }
     /** Quem termina o Caminho da Raca recarrega a habilidade racial na metade do tempo. */
-    public static boolean domDaRaca(PlayerEntity p) { return CoreDados.racaEscolhida(p) && CoreDados.saga(p).getInt("raca") >= lista(p, DA_RACA).size(); }
+    public static boolean domDaRaca(PlayerEntity p) { return CoreDados.racaEscolhida(p) && missao(p, RACA) == null; }
+    public static int feitas(PlayerEntity p, int t) { return estado(p, t).getInt("m"); }
+    public static void pularPara(ServerPlayerEntity p, int t, int m) { limparInimigos(p, t); estado(p, t); CoreDados.saga(p).put(TRILHAS[t], new CompoundNBT()); estado(p, t).putInt("m", Math.max(0, Math.min(lista(p, t).size(), m))); }
 
-    public static void sincronizar(ServerPlayerEntity p) {
-        CompoundNBT s = CoreDados.saga(p);
-        Capitulo c = atual(p);
-        int progresso = s.getInt("progresso");
-        if (c != null && c.tipo == Capitulo.Tipo.TREINO) progresso = (int) Math.min(c.meta, s.getLong("tpGanho"));
-        PacoteSaga pacote = new PacoteSaga(s.getInt("trilha"), s.getInt("principal"), s.getInt("raca"), progresso, c == null ? 0 : c.meta, c != null);
-        Rede.CANAL.send(PacketDistributor.PLAYER.with(() -> p), pacote);
-    }
+    /** Titulo da missao em andamento, para o grupo. */
+    public static String titulo(PlayerEntity p) { Missao m = missao(p, CoreDados.saga(p).getInt("atual")); return m == null ? "" : m.titulo; }
 
-    // ------------------------------------------------------------------ comeco e fim
-
-    /** Pedido do diario. trilha -1 = recomecar a saga principal depois de terminada. */
-    public static void comecar(ServerPlayerEntity p, int trilha) {
-        if (!CoreDados.racaEscolhida(p) || trilha < -1 || trilha > 1) return;
-        CompoundNBT s = CoreDados.saga(p);
-        if (trilha == -1) {
-            if (s.getInt("principal") < Capitulo.PRINCIPAL.size()) return;
-            s.putInt("principal", 0);
-            s.putInt("voltas", s.getInt("voltas") + 1);
-            trilha = PRINCIPAL;
+    public static CompoundNBT paraCliente(ServerPlayerEntity p) {
+        CompoundNBT n = new CompoundNBT();
+        n.putInt("atual", CoreDados.saga(p).getInt("atual"));
+        for (int t = 0; t < TRILHAS.length; t++) {
+            CompoundNBT e = estado(p, t), c = new CompoundNBT();
+            for (String k : new String[]{"m", "passo", "conta"}) c.putInt(k, e.getInt(k));
+            c.putBoolean("ativo", e.getBoolean("ativo")); c.putBoolean("pronto", e.getBoolean("pronto"));
+            n.put(TRILHAS[t], c);
         }
-        if (s.getInt(chave(trilha)) >= lista(p, trilha).size()) return;
-        limparInimigos(p);
-        s.putInt("trilha", trilha);
-        s.putBoolean("ativo", true);
-        s.putInt("progresso", 0);
-        s.putInt("onda", 0);
-        s.putLong("tpGanho", 0);
-        s.putLong("tpVisto", CoreDados.tp(p));
-        s.putLong("proxima", p.world.getGameTime() + 100); // 5 segundos para se preparar
-        Capitulo c = atual(p);
-        PacoteTexto.titulo(p, "dragonblockc.saga." + c.id + ".titulo", "dragonblockc.saga." + c.id + ".objetivo");
+        return n;
+    }
+
+    // ------------------------------------------------------------------ botoes da tela
+
+    /** Start, Next, Skip e Restart, conforme o primeiro objetivo da missao. b = 1 abandona a luta em andamento. */
+    public static void apertar(ServerPlayerEntity p, int t, int b) {
+        if (t < 0 || t >= TRILHAS.length || !CoreDados.racaEscolhida(p)) return;
+        CompoundNBT s = estado(p, t);
+        CoreDados.saga(p).putInt("atual", t);
+        Missao m = missao(p, t);
+        if (m == null) { // fim da trilha: so a principal e as paralelas recomecam
+            if (t != RACA) { CoreDados.saga(p).putInt("voltas", CoreDados.saga(p).getInt("voltas") + 1); pularPara(p, t, 0); }
+            return;
+        }
+        Tipo bt = m.objetivos(saiyajin(p)).get(0).tipo;
+        if (b == 1) { limparInimigos(p, t); s.putBoolean("ativo", false); s.putInt("passo", 0); s.putInt("conta", 0); s.putInt("fase", 0); return; }
+        if (bt == Tipo.RESTART) { CoreDados.saga(p).putInt("voltas", CoreDados.saga(p).getInt("voltas") + 1); pularPara(p, t, 0); return; }
+        if (bt == Tipo.SKIP) { avancar(p, t, m, 0); return; }
+        if (s.getBoolean("pronto")) { if (!m.escolha) avancar(p, t, m, 0); return; }
+        if (s.getBoolean("ativo")) return;
+        s.putBoolean("ativo", true); s.putInt("passo", 0); s.putInt("conta", 0); s.putInt("fase", 0);
+        s.putLong("tpVisto", CoreDados.tp(p)); s.putInt("tpGanho", 0);
+        s.putLong("proxima", p.world.getGameTime() + 60);
+        PacoteTexto.titulo(p, m.saga, m.titulo);
         ModSons.tocar(p, ModSons.FORMA_PODER.get(), 0.6f);
-        if (c.tipo == Capitulo.Tipo.FORMA) transformou(p, CoreRegras.forma(p));
-        sincronizar(p);
+        andar(p, t);
     }
 
-    private static void concluir(ServerPlayerEntity p, Capitulo c) {
-        CompoundNBT s = CoreDados.saga(p);
-        int t = s.getInt("trilha");
-        s.putBoolean("ativo", false);
-        s.putInt(chave(t), s.getInt(chave(t)) + 1);
-        long premio = com.jinryuu.dragonblockc.core.Racas.bonusTp(p, c.premio);
-        CoreDados.setTp(p, CoreDados.tp(p) + premio);
-        if (c.premio >= 300) ItemHandlerHelper.giveItemToPlayer(p, new ItemStack(ModItems.SENZU.get(), c.premio >= 2000 ? 3 : 1));
-        PacoteTexto.titulo(p, "dragonblockc.saga.completo", "dragonblockc.saga." + c.id + ".titulo");
-        p.sendMessage(new TranslationTextComponent("dragonblockc.saga.premio", premio));
-        if (s.getInt(chave(t)) >= lista(p, t).size()) p.sendMessage(new TranslationTextComponent(t == DA_RACA ? "dragonblockc.saga.fim_raca" : "dragonblockc.saga.fim"));
-        ModSons.tocar(p, ModSons.DRAGAO_CONCEDER.get(), 0.7f);
+    /** Escolha do premio: 0 protegi a todos (+10), 1 por mim (0), 2 pelo mal (-10). */
+    public static void premio(ServerPlayerEntity p, int t, int escolha) {
+        if (t < 0 || t >= TRILHAS.length) return;
+        Missao m = missao(p, t);
+        if (m != null && estado(p, t).getBoolean("pronto")) avancar(p, t, m, escolha == 0 ? 10 : escolha == 2 ? -10 : 0);
+    }
+
+    private static void avancar(ServerPlayerEntity p, int t, Missao m, int alinhamento) {
+        int proxima = estado(p, t).getInt("m") + 1;
+        pularPara(p, t, proxima);
+        if (m.escolha) Ficha.somarAlinhamento(p, alinhamento);
+        long tp = m.tp + m.tpNivel * Ficha.nivel(p);
+        if (tp > 0) {
+            // O premio do original mais uma parte do que o jogador ja tem, para continuar valendo a pena no fim da saga.
+            tp = Racas.bonusTp(p, tp + CoreDados.totalPontos(p) / 4);
+            CoreDados.setTp(p, CoreDados.tp(p) + tp);
+            p.sendMessage(new TranslationTextComponent("dragonblockc.saga.premio", tp));
+        }
+        for (int i = 0; i < m.itens.size(); i++) dar(p, m.itens.get(i), m.itensN.get(i));
+        if (!m.tecnica.isEmpty()) com.jinryuu.dragonblockc.ki.TecnicasKi.premiar(p, m.tecnica);
+        ModSons.tocar(p, ModSons.DRAGAO_CONCEDER.get(), 0.6f);
+        if (missao(p, t) == null) p.sendMessage(new TranslationTextComponent(t == RACA ? "dragonblockc.saga.fim_raca" : "dragonblockc.saga.fim"));
         Rede.sincronizar(p);
-        sincronizar(p);
     }
 
-    // ------------------------------------------------------------------ acompanhamento
+    private static void dar(ServerPlayerEntity p, String id, int n) {
+        if (id.equals("!gi")) { for (String s : new String[]{"chest", "legs", "boots"}) dar(p, "roupa_gi1_" + s, 1); return; }
+        if (id.startsWith("!")) { // esferas: uma que ainda falte ao jogador, das menores para as maiores
+            for (int i = 0; i < n; i++) {
+                String base = id.equals("!namek") ? "namek_dragon_ball_" : "dragon_ball_";
+                int k = 1;
+                while (k < 7 && tem(p, base + k)) k++;
+                dar(p, base + k, 1);
+            }
+            return;
+        }
+        Item i = ForgeRegistries.ITEMS.getValue(new ResourceLocation(DragonBlockC.MODID, id));
+        if (i != null && i != net.minecraft.item.Items.AIR) ItemHandlerHelper.giveItemToPlayer(p, new ItemStack(i, n));
+    }
+
+    private static boolean tem(PlayerEntity p, String id) { return contar(p, id) > 0; }
+    private static int contar(PlayerEntity p, String id) {
+        Item i = ForgeRegistries.ITEMS.getValue(new ResourceLocation(DragonBlockC.MODID, id));
+        int n = 0;
+        for (int k = 0; k < p.inventory.getSizeInventory(); k++) if (p.inventory.getStackInSlot(k).getItem() == i) n += p.inventory.getStackInSlot(k).getCount();
+        return n;
+    }
+
+    // ------------------------------------------------------------------ andamento
 
     @SubscribeEvent
     public static void tick(TickEvent.PlayerTickEvent e) {
         if (e.phase != TickEvent.Phase.END || !(e.player instanceof ServerPlayerEntity) || e.player.ticksExisted % 20 != 0) return;
         ServerPlayerEntity p = (ServerPlayerEntity) e.player;
-        if (!p.isAlive() || p.isSpectator() || com.jinryuu.dragonblockc.cena.Cenas.emCena(p)) return;
-        Capitulo c = atual(p);
-        if (c == null) return;
-        CompoundNBT s = CoreDados.saga(p);
-        boolean lugar = noLugar(p, c.lugar);
-        switch (c.tipo) {
-            case VIAGEM:
-                if (lugar) concluir(p, c);
-                break;
-            case BIOMA:
-                if (lugar && p.world.getBiome(p.getPosition()).getCategory().name().equals(c.bioma)) concluir(p, c);
-                break;
-            case TREINO: {
+        if (!p.isAlive() || p.isSpectator() || !CoreDados.racaEscolhida(p) || Cenas.emCena(p)) return;
+        for (int t = 0; t < TRILHAS.length; t++) andar(p, t);
+    }
+
+    /** Objetivo que falta agora, ou null (missao parada, pronta ou trilha acabada). */
+    public static Objetivo falta(ServerPlayerEntity p, int t) {
+        Missao m = missao(p, t);
+        CompoundNBT s = estado(p, t);
+        if (m == null || !valendo(s, m, saiyajin(p))) return null;
+        List<Objetivo> l = m.objetivos(saiyajin(p));
+        return s.getInt("passo") < l.size() ? l.get(s.getInt("passo")) : null;
+    }
+    public static boolean pronta(ServerPlayerEntity p, int t) { return estado(p, t).getBoolean("pronto"); }
+    public static int total(PlayerEntity p, int t) { return lista(p, t).size(); }
+    public static Missao missaoAtual(PlayerEntity p, int t) { return missao(p, t); }
+    /** Confere ja, sem esperar o proximo segundo nem o tempo de preparo (comando e testes). */
+    public static void conferir(ServerPlayerEntity p, int t) { estado(p, t).putLong("proxima", 0); andar(p, t); }
+
+    /** Missoes que comecam com "next" (conversas, formas) valem sem apertar nada; as outras, so depois do Start. */
+    private static boolean valendo(CompoundNBT s, Missao m, boolean saiyajin) { return !s.getBoolean("pronto") && (s.getBoolean("ativo") || m.objetivos(saiyajin).get(0).tipo == Tipo.NEXT); }
+
+    private static void andar(ServerPlayerEntity p, int t) {
+        Missao m = missao(p, t);
+        if (m == null) return;
+        CompoundNBT s = estado(p, t);
+        List<Objetivo> l = m.objetivos(saiyajin(p));
+        if (!valendo(s, m, saiyajin(p))) return;
+        for (int guarda = 0; guarda < 20; guarda++) {
+            int passo = s.getInt("passo");
+            if (passo >= l.size()) {
+                s.putBoolean("pronto", true);
+                s.putBoolean("ativo", false);
+                if (l.size() > 1) {
+                    PacoteTexto.titulo(p, "dragonblockc.saga.completo", m.titulo);
+                    p.sendMessage(new TranslationTextComponent("dragonblockc.saga.pegue_premio"));
+                    ModSons.tocar(p, ModSons.DRAGAO_CONCEDER.get(), 0.7f);
+                }
+                Rede.sincronizar(p);
+                return;
+            }
+            Objetivo o = l.get(passo);
+            if (!cumprido(p, s, o)) {
+                if (o.tipo == Tipo.LUTA && condicoes(p, l, passo) && p.world.getGameTime() >= s.getLong("proxima") && !p.isCreative()) chamar(p, t, s, o);
+                if (o.tipo == Tipo.FALA) garantirPersonagem(p, s, o);
+                return;
+            }
+            s.putInt("passo", passo + 1);
+            s.putInt("conta", 0); s.putInt("fase", 0);
+            s.putLong("proxima", p.world.getGameTime() + 60);
+        }
+    }
+
+    private static boolean condicoes(PlayerEntity p, List<Objetivo> l, int ate) {
+        for (int i = 0; i < ate; i++) {
+            Objetivo o = l.get(i);
+            if (o.continua && !(o.tipo == Tipo.LUGAR ? noLugar(p.world, o.quem) : noBioma(p.world, p.getPosition(), o.quem))) return false;
+        }
+        return true;
+    }
+
+    private static boolean cumprido(PlayerEntity p, CompoundNBT s, Objetivo o) {
+        switch (o.tipo) {
+            case LUGAR: return noLugar(p.world, o.quem);
+            case BIOMA: return noBioma(p.world, p.getPosition(), o.quem);
+            case FORMA: { Forma f = CoreRegras.forma(p); return f != null && (f.id.equals(o.quem) || f.id.startsWith("ssj") && f.limiar >= porId(o.quem).limiar); }
+            case NIVEL: return Forma.nivel(Raca.porIndice(CoreDados.raca(p)), CoreRegras.forma(p)) >= o.quantos;
+            case TP: {
                 long tp = CoreDados.tp(p), visto = s.getLong("tpVisto"); // gastar TP nao desfaz o treino
                 s.putLong("tpVisto", tp);
-                if (tp != visto) {
-                    if (tp > visto) s.putLong("tpGanho", s.getLong("tpGanho") + tp - visto);
-                    if (s.getLong("tpGanho") >= c.meta) concluir(p, c); else sincronizar(p);
-                }
-                break;
+                if (tp > visto) s.putInt("conta", (int) Math.min(o.quantos, s.getInt("conta") + tp - visto));
+                return s.getInt("conta") >= o.quantos;
             }
-            case LUTA: case CONVERSA:
-                if (lugar && p.world.getGameTime() >= s.getLong("proxima") && (!p.isCreative() || c.tipo == Capitulo.Tipo.CONVERSA)) chamar(p, c, s);
-                break;
-            default: break;
+            case ITEM: s.putInt("conta", Math.min(o.quantos, contar(p, o.quem))); return s.getInt("conta") >= o.quantos;
+            case LUTA: return s.getInt("conta") >= o.quantos;
+            case FALA: return s.getInt("conta") > 0;
+            default: return true;
         }
     }
 
-    private static boolean noLugar(PlayerEntity p, Capitulo.Lugar l) {
-        boolean namek = ModNamek.ehNamek(p.world);
-        return l == Capitulo.Lugar.QUALQUER || (l == Capitulo.Lugar.NAMEK ? namek : !namek && p.world.getDimension().isSurfaceWorld());
+    private static Forma porId(String id) { for (Forma f : Forma.values()) if (f.id.equals(id)) return f; return Forma.SSJ; }
+
+    public static boolean noLugar(World m, String l) {
+        switch (l) {
+            case "namek": return ModNamek.ehNamek(m);
+            case "tempo": return ModMundos.ehTempo(m);
+            case "nulo": return ModMundos.ehNulo(m);
+            case "alem": return ModMundos.ehAlem(m);
+            default: return m.getDimension().getType() == DimensionType.OVERWORLD;
+        }
     }
 
-    /** Traz os inimigos da onda que ainda nao estao no mundo (tambem depois de morrer, fugir ou sair do jogo). */
-    private static void chamar(ServerPlayerEntity p, Capitulo c, CompoundNBT s) {
+    /** O bioma rochoso do original virou montanhas, badlands e praias de pedra. */
+    public static boolean servem(Biome b, String qual) {
+        Biome.Category c = b.getCategory();
+        if (qual.equals("planicie")) return c == Biome.Category.PLAINS;
+        return c == Biome.Category.EXTREME_HILLS || c == Biome.Category.MESA || b == net.minecraft.world.biome.Biomes.STONE_SHORE;
+    }
+    private static boolean noBioma(World m, BlockPos p, String qual) { return servem(m.getBiome(p), qual); }
+
+    // ------------------------------------------------------------------ inimigos
+
+    /** Traz os que faltam (tambem depois de morrer, fugir ou sair do jogo). */
+    private static void chamar(ServerPlayerEntity p, int t, CompoundNBT s, Objetivo o) {
         s.putLong("proxima", p.world.getGameTime() + 100);
         ServerWorld m = p.getServerWorld();
-        int onda = Math.min(s.getInt("onda"), c.ondas.size() - 1), antes = 0;
-        for (int i = 0; i < onda; i++) antes += c.ondas.get(i).length;
-        String[] nomes = c.ondas.get(onda);
-
-        if (c.tipo == Capitulo.Tipo.CONVERSA) {
-            if (!m.getEntitiesWithinAABB(LutadorEntity.class, p.getBoundingBox().grow(48), x -> x.getSkin().equals(nomes[0])).isEmpty()) return;
-            LutadorEntity n = ModEntidades.LUTADOR.get().create(m);
-            if (n == null) return;
-            n.vestir(nomes[0]);
-            n.comoMorador();
-            colocar(m, p, n, 6);
-            PacoteTexto.fala(p, "dragonblockc.saga.voce", "dragonblockc.saga.alguem");
-            return;
-        }
-
         int vivos = 0;
-        for (Entity x : m.getEntitiesWithinAABB(ChefeEntity.class, p.getBoundingBox().grow(128))) {
-            if (p.getUniqueID().equals(((ChefeEntity) x).dono()) && x.isAlive()) vivos++;
-        }
-        int faltam = nomes.length - (s.getInt("progresso") - antes) - vivos;
+        for (Entity x : m.getEntitiesWithinAABB(ChefeEntity.class, p.getBoundingBox().grow(128))) if (((ChefeEntity) x).da(p, t) && x.isAlive()) vivos++;
+        int faltam = Math.min(ONDA, o.quantos - s.getInt("conta")) - vivos;
         if (faltam <= 0) return;
-        double extra = 1 + 0.5 * s.getInt("voltas");
-        // Pelo menos uns 12 golpes do jogador em cada chefe, e 14 pancadas para derrubar o jogador.
-        double golpe = (1 + CoreRegras.bonusDano(p));
-        boolean lacaios = nomes.length > 2;
-        double vida = Math.max(c.vida * extra, golpe * (lacaios ? 4 : 14));
-        double dano = Math.max(c.dano * extra, p.getMaxHealth() / (lacaios ? 30.0 : 14.0) / CoreRegras.fatorDefesa(p));
-        for (int i = nomes.length - faltam; i < nomes.length; i++) {
-            ChefeEntity ch = ChefeEntity.criar(m, p, nomes[i], vida, dano, lacaios);
-            if (ch == null) continue;
-            colocar(m, p, ch, 10 + m.rand.nextInt(6));
-            ch.setAttackTarget(p);
+        boolean lacaio = o.quantos > 1;
+        int fase = Math.min(s.getInt("fase"), o.formas.size());
+        for (int i = 0; i < faltam; i++) {
+            ChefeEntity c = criar(p, t, o, fase, lacaio);
+            if (c == null) continue;
+            colocar(m, p, c, lacaio ? 9 : 7);
+            c.setAttackTarget(p);
         }
-        if (!lacaios) PacoteTexto.fala(p, "dragonblockc.npc." + nomes[0], "dragonblockc.fala." + nomes[0] + ".inicio");
+        if (s.getInt("conta") == 0 && fase == 0 && !o.fala.isEmpty()) PacoteTexto.fala(p, "dragonblockc.npc." + o.quem, o.fala);
     }
 
-    private static void colocar(ServerWorld m, ServerPlayerEntity p, LutadorEntity n, double distancia) {
-        double x = p.getPosX(), z = p.getPosZ(), y = p.getPosY();
-        for (int i = 0; i < 12; i++) {
-            double a = m.rand.nextDouble() * Math.PI * 2;
-            int bx = (int) Math.floor(p.getPosX() + Math.cos(a) * distancia), bz = (int) Math.floor(p.getPosZ() + Math.sin(a) * distancia);
-            int by = m.getHeight(Heightmap.Type.MOTION_BLOCKING_NO_LEAVES, bx, bz);
-            boolean caverna = p.getPosY() < by - 12;
-            if (caverna) break; // jogador debaixo da terra: aparece ao lado dele
-            if (m.getBlockState(new BlockPos(bx, by - 1, bz)).getMaterial().isLiquid() && i < 11) continue;
-            x = bx + 0.5; z = bz + 0.5; y = by;
+    private static ChefeEntity criar(ServerPlayerEntity p, int t, Objetivo o, int fase, boolean lacaio) {
+        // Vida e dano do original, presos ao que o jogador aguenta e consegue causar: nem um golpe so, nem impossivel.
+        double golpe = Math.max(1 + CoreRegras.bonusDano(p), (4 + CoreRegras.efetivo(p, CoreRegras.ESP) * 0.4) * CoreDados.lib(p) / 100.0), extra = 1 + 0.5 * CoreDados.saga(p).getInt("voltas");
+        double vida = preso(o.vida / 20, golpe * (lacaio ? 3 : 14), golpe * (lacaio ? 8 : 45)), defesa = CoreRegras.fatorDefesa(p);
+        double dano = preso(o.dano / 40, p.getMaxHealth() / (lacaio ? 34 : 16) / defesa, p.getMaxHealth() / (lacaio ? 16 : 6.5) / defesa);
+        if (!o.formas.isEmpty()) vida /= Math.sqrt(1 + o.formas.size());
+        for (int i = 0; i < fase; i++) { dano *= o.forca.get(i); vida *= 1.08; }
+        int grupo = Grupo.perto(p, 64).size();
+        vida *= extra * Ficha.vidaInimigo(p) * (1 + 0.7 * grupo);
+        ChefeEntity c = ChefeEntity.criar(p.getServerWorld(), p, fase == 0 ? o.quem : o.formas.get(fase - 1), vida, dano * extra * Ficha.danoInimigo(p), lacaio);
+        if (c == null) return null;
+        c.daTrilha(t);
+        if (o.quem.equals("homem_invisivel")) c.addPotionEffect(new EffectInstance(Effects.INVISIBILITY, 1000000, 0, false, false));
+        return c;
+    }
+
+    private static double preso(double v, double min, double max) { return Math.max(min, Math.min(max, v)); }
+
+    private static void colocar(ServerWorld m, PlayerEntity p, Entity c, double longe) {
+        for (int i = 0; i < 24; i++) {
+            double a = m.rand.nextDouble() * Math.PI * 2, d = longe + m.rand.nextDouble() * 4 - i * 0.2;
+            double x = p.getPosX() + Math.cos(a) * d, z = p.getPosZ() + Math.sin(a) * d;
+            double y = p.getPosY();
+            BlockPos b = new BlockPos(x, y, z);
+            int topo = m.getHeight(Heightmap.Type.MOTION_BLOCKING_NO_LEAVES, b.getX(), b.getZ());
+            if (Math.abs(topo - y) < 12) y = topo;
+            else { // dentro de uma construcao ou caverna: mesmo andar do jogador
+                int k = 0;
+                while (k < 6 && m.getBlockState(b).getMaterial().blocksMovement()) { b = b.up(); k++; }
+                while (k > -6 && !m.getBlockState(b.down()).getMaterial().blocksMovement()) { b = b.down(); k--; }
+                y = b.getY();
+            }
+            if (i < 20 && (m.getBlockState(new BlockPos(x, y, z)).getMaterial().blocksMovement() || m.getBlockState(new BlockPos(x, y - 1, z)).getMaterial().isLiquid())) continue;
+            c.setLocationAndAngles(x, y, z, (float) Math.toDegrees(Math.atan2(p.getPosZ() - z, p.getPosX() - x)) - 90, 0);
             break;
         }
-        n.setLocationAndAngles(x, y, z, (float) Math.toDegrees(Math.atan2(p.getPosZ() - z, p.getPosX() - x)) - 90, 0);
-        m.addEntity(n);
-        m.spawnParticle(ParticleTypes.EXPLOSION, x, y + 1, z, 3, 0.4, 0.4, 0.4, 0);
-        ModSons.tocar(n, ModSons.MOV_TELEPORTE.get(), 1.2f);
+        if (c.getPosX() == 0 && c.getPosZ() == 0) c.setLocationAndAngles(p.getPosX() + 2, p.getPosY(), p.getPosZ() + 2, 0, 0);
+        m.addEntity(c);
+        ModSons.tocar(c, ModSons.MOV_TELEPORTE.get(), 1.0f);
+        m.spawnParticle(net.minecraft.particles.ParticleTypes.CLOUD, c.getPosX(), c.getPosY() + 1, c.getPosZ(), 14, 0.3, 0.8, 0.3, 0.02);
     }
 
-    /** Chamado por ChefeEntity ao morrer; conta mesmo que outro jogador de o ultimo golpe. */
-    static void derrotou(ChefeEntity ch) {
-        PlayerEntity j = ch.world.getPlayerByUuid(ch.dono());
-        if (!(j instanceof ServerPlayerEntity)) return;
-        ServerPlayerEntity p = (ServerPlayerEntity) j;
-        Capitulo c = atual(p);
-        if (c == null || c.tipo != Capitulo.Tipo.LUTA) return;
-        CompoundNBT s = CoreDados.saga(p);
-        int feito = s.getInt("progresso") + 1, ate = 0, onda = 0;
-        s.putInt("progresso", feito);
-        while (onda < c.ondas.size() && (ate += c.ondas.get(onda).length) <= feito) onda++;
-        if (!ch.lacaio()) PacoteTexto.fala(p, "dragonblockc.npc." + ch.getSkin(), "dragonblockc.fala." + ch.getSkin() + ".fim");
-        if (feito >= c.meta) { concluir(p, c); return; }
-        if (onda > s.getInt("onda")) {
-            s.putInt("onda", onda);
-            s.putLong("proxima", p.world.getGameTime() + 80);
+    /** Chamado quando um inimigo da saga morre. */
+    static void derrotou(ChefeEntity c) {
+        if (!(c.world instanceof ServerWorld)) return;
+        PlayerEntity d = c.world.getPlayerByUuid(c.dono());
+        if (!(d instanceof ServerPlayerEntity)) return;
+        contar((ServerPlayerEntity) d, c, true);
+        for (ServerPlayerEntity o : Grupo.perto((ServerPlayerEntity) d, 64)) contar(o, c, false);
+    }
+
+    private static void contar(ServerPlayerEntity p, ChefeEntity c, boolean dono) {
+        int t = c.trilha();
+        Missao m = missao(p, t);
+        CompoundNBT s = estado(p, t);
+        if (m == null || !s.getBoolean("ativo")) return;
+        List<Objetivo> l = m.objetivos(saiyajin(p));
+        int passo = s.getInt("passo");
+        if (passo >= l.size() || l.get(passo).tipo != Tipo.LUTA) return;
+        Objetivo o = l.get(passo);
+        int fase = s.getInt("fase");
+        if (!c.getSkin().equals(fase == 0 ? o.quem : o.formas.get(Math.min(fase, o.formas.size()) - 1))) return;
+        if (fase < o.formas.size()) { // transforma-se em vez de cair
+            s.putInt("fase", fase + 1);
+            s.putLong("proxima", p.world.getGameTime() + 100);
+            if (!dono) return;
+            ChefeEntity n = criar(p, t, o, fase + 1, false);
+            if (n == null) return;
+            n.setLocationAndAngles(c.getPosX(), c.getPosY(), c.getPosZ(), c.rotationYaw, 0);
+            c.world.addEntity(n);
+            n.setAttackTarget(p);
+            n.hurtResistantTime = 40;
+            ModSons.tocar(n, ModSons.FORMA_EXPLOSAO.get(), 1.4f);
+            ((ServerWorld) c.world).spawnParticle(net.minecraft.particles.ParticleTypes.EXPLOSION, n.getPosX(), n.getPosY() + 1, n.getPosZ(), 8, 1, 1, 1, 0);
+            com.jinryuu.dragonblockc.rede.PacoteEfeito.tremor(n, n.getPosX(), n.getPosY(), n.getPosZ(), 40, 2.2f, 14);
+            Rede.sincronizar(p);
+            return;
         }
-        sincronizar(p);
+        s.putInt("conta", s.getInt("conta") + 1);
+        if (s.getInt("conta") >= o.quantos && !o.fim.isEmpty()) PacoteTexto.fala(p, "dragonblockc.npc." + o.quem, o.fim);
+        s.putLong("proxima", p.world.getGameTime() + 50);
+        Rede.sincronizar(p);
     }
 
-    /** Capitulos de transformacao contam niveis, nao Super Saiyajin: servem para todas as racas. */
-    public static void transformou(ServerPlayerEntity p, Forma f) {
-        Capitulo c = atual(p);
-        if (c != null && c.tipo == Capitulo.Tipo.FORMA && Forma.nivel(Raca.porIndice(CoreDados.raca(p)), f) >= c.meta) concluir(p, c);
+    // ------------------------------------------------------------------ conversas
+
+    /** Sem as construcoes no mundo (config), o personagem vem ate o jogador. */
+    private static void garantirPersonagem(ServerPlayerEntity p, CompoundNBT s, Objetivo o) {
+        if (com.jinryuu.dragonblockc.Config.CONSTRUCOES.get() || p.world.getGameTime() < s.getLong("proxima")) return;
+        s.putLong("proxima", p.world.getGameTime() + 400);
+        if (!p.world.getEntitiesWithinAABB(LutadorEntity.class, p.getBoundingBox().grow(48), x -> x.getSkin().equals(o.quem)).isEmpty()) return;
+        LutadorEntity n = ModEntidades.LUTADOR.get().create(p.world);
+        if (n == null) return;
+        n.vestir(o.quem);
+        n.comoMorador();
+        colocar(p.getServerWorld(), p, n, 6);
     }
 
     /** true se a conversa fazia parte da saga. */
     static boolean conversou(ServerPlayerEntity p, String skin) {
-        Capitulo c = atual(p);
-        if (c == null || c.tipo != Capitulo.Tipo.CONVERSA || !c.ondas.get(0)[0].equals(skin)) return false;
-        PacoteTexto.fala(p, "dragonblockc.npc." + skin, "dragonblockc.saga." + c.id + ".conversa");
-        concluir(p, c);
-        return true;
+        for (int t = 0; t < TRILHAS.length; t++) {
+            Missao m = missao(p, t);
+            CompoundNBT s = estado(p, t);
+            if (m == null || !valendo(s, m, saiyajin(p))) continue;
+            List<Objetivo> l = m.objetivos(saiyajin(p));
+            int passo = s.getInt("passo");
+            if (passo == 0 && l.get(0).botao()) s.putInt("passo", ++passo);
+            if (passo >= l.size() || l.get(passo).tipo != Tipo.FALA || !l.get(passo).quem.equals(skin)) continue;
+            Objetivo o = l.get(passo);
+            if (!o.fala.isEmpty()) PacoteTexto.fala(p, "dragonblockc.npc." + skin, o.fala);
+            if (!o.fim.isEmpty()) PacoteTexto.fala(p, o.fim.endsWith(".b") ? "dragonblockc.saga.voce_fala" : "dragonblockc.npc." + skin, o.fim);
+            s.putInt("conta", 1);
+            andar(p, t);
+            return true;
+        }
+        return false;
     }
 
-    private static void limparInimigos(ServerPlayerEntity p) {
-        for (ChefeEntity x : p.world.getEntitiesWithinAABB(ChefeEntity.class, p.getBoundingBox().grow(128))) {
-            if (p.getUniqueID().equals(x.dono())) x.remove();
-        }
+    private static void limparInimigos(ServerPlayerEntity p, int t) {
+        for (ChefeEntity x : p.world.getEntitiesWithinAABB(ChefeEntity.class, p.getBoundingBox().grow(128))) if (x.da(p, t)) x.remove();
     }
 
     // ------------------------------------------------------------------ eventos
@@ -256,20 +427,16 @@ public class SagaServidor {
     }
 
     @SubscribeEvent
-    public static void entrou(PlayerEvent.PlayerLoggedInEvent e) { if (e.getPlayer() instanceof ServerPlayerEntity) sincronizar((ServerPlayerEntity) e.getPlayer()); }
-
-    @SubscribeEvent
     public static void renasceu(PlayerEvent.PlayerRespawnEvent e) {
         if (!(e.getPlayer() instanceof ServerPlayerEntity)) return;
-        CoreDados.saga(e.getPlayer()).putLong("proxima", e.getPlayer().world.getGameTime() + 400); // 20 s de folga
-        sincronizar((ServerPlayerEntity) e.getPlayer());
+        for (int t = 0; t < TRILHAS.length; t++) estado(e.getPlayer(), t).putLong("proxima", e.getPlayer().world.getGameTime() + 400); // 20 s de folga
     }
 
     @SubscribeEvent
     public static void mudouDeMundo(PlayerEvent.PlayerChangedDimensionEvent e) {
         if (!(e.getPlayer() instanceof ServerPlayerEntity)) return;
         ServerPlayerEntity p = (ServerPlayerEntity) e.getPlayer();
-        net.minecraft.world.dimension.DimensionType vegeta = com.jinryuu.dragonblockc.mundo.ModMundos.tipoVegeta();
+        DimensionType vegeta = ModMundos.tipoVegeta();
         if (e.getTo() == ModNamek.tipo()) PacoteTexto.titulo(p, "dragonblockc.lugar.namek", "dragonblockc.lugar.namek.texto");
         else if (e.getTo() == vegeta) PacoteTexto.titulo(p, "dragonblockc.lugar.vegeta", "dragonblockc.lugar.vegeta.texto");
         else if (e.getFrom() == ModNamek.tipo() || e.getFrom() == vegeta) PacoteTexto.titulo(p, "dragonblockc.lugar.terra", "dragonblockc.lugar.terra.texto");

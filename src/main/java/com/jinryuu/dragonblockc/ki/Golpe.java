@@ -58,6 +58,11 @@ public class Golpe {
         g.custo = t.custo; g.vida = t.vida; g.preparo = t.preparo; g.perfura = t.perfura;
         g.tiros = t.rajada() ? Tecnica.TIROS_CHUVA : 1;
         g.nEspalha = t.rajada() ? 3 : 0;
+        if (t == Tecnica.SOKIDAN) g.trajetoria = Trajetoria.CONTROLADA;
+        if (t == Tecnica.HAKAI) g.trajetoria = Trajetoria.TELEGUIADA;
+        if (t == Tecnica.DISCO_DUPLO) { g.tiros = 2; g.trajetoria = Trajetoria.TELEGUIADA; }
+        // Etapa 10: tambem as tecnicas do jogo tem recarga, e a rajada simples continua rapida.
+        g.recarga = t == Tecnica.RAJADA ? 5 : (int) (6 + t.custo * 170);
         return g;
     }
 

@@ -20,6 +20,12 @@ public class ModEntidades {
                     .size(0.7f, 1.95f).immuneToFire().setTrackingRange(8).setUpdateInterval(2).setShouldReceiveVelocityUpdates(true)
                     .build(DragonBlockC.MODID + ":chefe"));
 
+    public static final RegistryObject<EntityType<com.jinryuu.dragonblockc.treino.BonecoEntity>> BONECO = ENTIDADES.register("boneco",
+            () -> EntityType.Builder.<com.jinryuu.dragonblockc.treino.BonecoEntity>create(com.jinryuu.dragonblockc.treino.BonecoEntity::new, EntityClassification.MISC)
+                    .size(0.8f, 2.2f).immuneToFire().setTrackingRange(8).build(DragonBlockC.MODID + ":boneco"));
+    public static final RegistryObject<EntityType<AssentoEntity>> ASSENTO = ENTIDADES.register("assento",
+            () -> EntityType.Builder.<AssentoEntity>create(AssentoEntity::new, EntityClassification.MISC)
+                    .size(0.1f, 0.1f).immuneToFire().setTrackingRange(6).setUpdateInterval(20).setShouldReceiveVelocityUpdates(false).build(DragonBlockC.MODID + ":assento"));
     public static final RegistryObject<EntityType<DragaoEntity>> DRAGAO = ENTIDADES.register("dragao",
             () -> EntityType.Builder.<DragaoEntity>create(DragaoEntity::new, EntityClassification.MISC)
                     .size(4.0f, 20.0f).immuneToFire().setTrackingRange(16).setUpdateInterval(3)

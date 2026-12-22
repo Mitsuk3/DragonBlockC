@@ -39,7 +39,7 @@ public class Pressao {
     }
 
     private static boolean vale(ServerPlayerEntity p) {
-        return Config.PRESSAO.get() && CoreDados.totalPontos(p) > Config.PRESSAO_PONTOS.get() && !p.isSpectator() && Destruicao.permitida((ServerWorld) p.world, p);
+        return Config.PRESSAO.get() && !com.jinryuu.dragonblockc.core.Ficha.op(p, com.jinryuu.dragonblockc.core.Ficha.SEM_PRESSAO) && !com.jinryuu.dragonblockc.core.Ficha.op(p, com.jinryuu.dragonblockc.core.Ficha.TESTE) && CoreDados.totalPontos(p) > Config.PRESSAO_PONTOS.get() && !p.isSpectator() && Destruicao.permitida((ServerWorld) p.world, p);
     }
 
     private static Foco foco(ServerPlayerEntity p) {

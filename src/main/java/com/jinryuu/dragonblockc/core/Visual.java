@@ -31,7 +31,7 @@ public class Visual {
     public long poder;
     public int fusao;
     /** Estados passageiros, usados pelas poses. */
-    public boolean voando, bloqueando;
+    public boolean voando, bloqueando, turbo;
     /** Pose da tecnica sendo preparada (Golpe.Lancamento; -1 = nenhuma). */
     public int preparo = -1;
 
@@ -40,7 +40,7 @@ public class Visual {
         v.raca = raca; v.forma = forma; v.cabelo = cabelo; v.rosto = rosto; v.corPele = corPele; v.corCabelo = corCabelo;
         v.corOlhos = corOlhos; v.corAura = corAura; v.corpo = corpo; v.caudaEnrolada = caudaEnrolada; v.carregando = carregando;
         v.feminino = feminino; v.mechas = mechas; v.morto = morto; v.fusao = fusao; v.idade = idade; v.poder = poder;
-        v.voando = voando; v.bloqueando = bloqueando; v.preparo = preparo;
+        v.voando = voando; v.bloqueando = bloqueando; v.turbo = turbo; v.preparo = preparo;
         return v;
     }
 
@@ -50,11 +50,12 @@ public class Visual {
             case NAMEKUSEIJIN: return 0x55B040;
             case ARCOSIANO: return 0xEFE6F8;
             case MAJIN: return 0xF2A0C0;
+            case KAIOSHIN: return 0xC8A8E0;
             default: return 0xF5C6A0;
         }
     }
 
-    public static boolean temCabelo(int raca) { return raca >= 0 && raca <= Raca.MEIO_SAIYAJIN.ordinal(); }
+    public static boolean temCabelo(int raca) { return raca >= 0 && raca <= Raca.MEIO_SAIYAJIN.ordinal() || raca >= Raca.ANDROIDE.ordinal(); }
     public static boolean temFeminino(int raca) { return temCabelo(raca) || raca == Raca.MAJIN.ordinal(); }
     public static boolean temCaudaSaiyajin(int raca) { return raca == Raca.SAIYAJIN.ordinal() || raca == Raca.MEIO_SAIYAJIN.ordinal(); }
 
@@ -78,6 +79,7 @@ public class Visual {
         v.voando = com.jinryuu.dragonblockc.movimento.Movimento.VOANDO.contains(p.getUniqueID());
         v.bloqueando = com.jinryuu.dragonblockc.movimento.Movimento.bloqueando(p);
         v.preparo = com.jinryuu.dragonblockc.ki.TecnicasKi.preparando(p);
+        v.turbo = Ficha.op(p, Ficha.TURBO);
         return v;
     }
 
@@ -85,7 +87,7 @@ public class Visual {
         b.writeInt(raca); b.writeInt(forma); b.writeInt(cabelo); b.writeInt(rosto); b.writeInt(corPele); b.writeInt(corCabelo);
         b.writeInt(corOlhos); b.writeInt(corAura); b.writeBoolean(corpo); b.writeBoolean(caudaEnrolada); b.writeBoolean(carregando);
         b.writeInt(feminino); b.writeString(mechas, Mechas.TAMANHO); b.writeBoolean(morto); b.writeInt(fusao); b.writeInt(idade); b.writeLong(poder);
-        b.writeBoolean(voando); b.writeBoolean(bloqueando); b.writeInt(preparo);
+        b.writeBoolean(voando); b.writeBoolean(bloqueando); b.writeBoolean(turbo); b.writeInt(preparo);
     }
 
     public static Visual ler(PacketBuffer b) {
@@ -93,12 +95,12 @@ public class Visual {
         v.raca = b.readInt(); v.forma = b.readInt(); v.cabelo = b.readInt(); v.rosto = b.readInt(); v.corPele = b.readInt(); v.corCabelo = b.readInt();
         v.corOlhos = b.readInt(); v.corAura = b.readInt(); v.corpo = b.readBoolean(); v.caudaEnrolada = b.readBoolean(); v.carregando = b.readBoolean();
         v.feminino = b.readInt(); v.mechas = b.readString(Mechas.TAMANHO); v.morto = b.readBoolean(); v.fusao = b.readInt(); v.idade = b.readInt(); v.poder = b.readLong();
-        v.voando = b.readBoolean(); v.bloqueando = b.readBoolean(); v.preparo = b.readInt();
+        v.voando = b.readBoolean(); v.bloqueando = b.readBoolean(); v.turbo = b.readBoolean(); v.preparo = b.readInt();
         return v;
     }
 
     /** Resumo para saber se algo mudou desde o ultimo envio. */
     public int resumo() {
-        return Objects.hash(raca, forma, cabelo, rosto, corPele, corCabelo, corOlhos, corAura, corpo, caudaEnrolada, carregando, voando, bloqueando, preparo, feminino, mechas, morto, fusao, idade, poder);
+        return Objects.hash(raca, forma, cabelo, rosto, corPele, corCabelo, corOlhos, corAura, corpo, caudaEnrolada, carregando, voando, bloqueando, turbo, preparo, feminino, mechas, morto, fusao, idade, poder);
     }
 }

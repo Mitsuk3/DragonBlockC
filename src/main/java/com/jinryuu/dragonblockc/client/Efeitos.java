@@ -52,6 +52,15 @@ public class Efeitos {
     private static class Texto { final String cima, baixo; int idade; Texto(String c, String b) { cima = c; baixo = b; } }
     private static final Deque<Texto> FALAS = new ArrayDeque<>(), TITULOS = new ArrayDeque<>();
 
+    /** Titulos e falas que ja passaram, para a pagina de avisos. */
+    static final List<String> HISTORICO = new ArrayList<>();
+    private static int porLer;
+    static void lidos() { porLer = 0; }
+    static int porLer() { return porLer; }
+    /** Parada curta e clarao nos golpes fortes. */
+    private static float clarao, puxao;
+    private static int corClarao;
+
     private static SimpleSound musica;
     private static int musicaDe = -1;
     /** Ticks ate a camera voltar a primeira pessoa, depois da danca. */
@@ -65,10 +74,11 @@ public class Efeitos {
         Entity e = mc.world.getEntityByID(id);
         switch (tipo) {
             case PacoteEfeito.TREMOR:
-                if (a >= tremor * tremorTicks / tremorTotal) { tremor = Math.min(5, a); tremorTicks = tremorTotal = Math.max(1, (int) b); }
+                if (a >= tremor * tremorTicks / tremorTotal) { tremor = Math.min(5, a) * Ajustes.IMPACTO.get() / 100f; tremorTicks = tremorTotal = Math.max(1, (int) b); }
                 break;
             case PacoteEfeito.DANO:
-                if (e != null && NUMEROS.size() < 80 && a >= 0.5f) NUMEROS.add(new Numero(e, curto(a), b > 0 ? 0x70D0FF : e == mc.player ? 0xFF5050 : 0xFFE060));
+                if (e instanceof LivingEntity && Ajustes.IMPACTO.get() > 0) golpe(mc, (LivingEntity) e, a, b > 0);
+                if (e != null && Ajustes.NUMEROS.get() && NUMEROS.size() < 80 && a >= 0.5f) NUMEROS.add(new Numero(e, curto(a), b > 0 ? 0x70D0FF : e == mc.player ? 0xFF5050 : 0xFFE060));
                 break;
             case PacoteEfeito.DASH:
                 if (e == null) break;
@@ -106,7 +116,32 @@ public class Efeitos {
 
     public static void texto(boolean fala, String cima, String baixo) {
         Deque<Texto> f = fala ? FALAS : TITULOS;
-        if (f.size() < 4) f.add(new Texto(cima, baixo));
+        if (f.size() < 5) f.add(new Texto(cima, baixo));
+        String h = "\u00a79" + I18n.format(cima) + ": \u00a70" + I18n.format(baixo);
+        if (HISTORICO.isEmpty() || !HISTORICO.get(HISTORICO.size() - 1).equals(h)) { HISTORICO.add(h); porLer++; }
+        if (HISTORICO.size() > 60) HISTORICO.remove(0);
+    }
+
+    /** Quanto maior a fatia da vida arrancada, mais forte o impacto na tela de quem bate e de quem apanha. */
+    private static void golpe(Minecraft mc, LivingEntity a, float dano, boolean ki) {
+        float q = Math.min(1, dano / Math.max(1, a.getMaxHealth()) * 3) * Ajustes.IMPACTO.get() / 100f;
+        double d = a.getDistance(mc.player);
+        if (a == mc.player) { clarao = Math.max(clarao, 0.15f + q * 0.5f); corClarao = 0xE02020; sacudir(0.5f + q * 3, 8); }
+        else if (d < 24) { sacudir(q * (ki ? 2.2f : 1.6f), 6); puxao = Math.max(puxao, q * 0.12f); if (q > 0.5f) { clarao = Math.max(clarao, 0.12f * q); corClarao = 0xFFFFFF; } }
+        int n = d > 40 ? 0 : (int) (4 + q * 16);
+        for (int i = 0; i < n; i++) // faiscas do impacto
+            mc.world.addParticle(ki ? net.minecraft.particles.ParticleTypes.END_ROD : net.minecraft.particles.ParticleTypes.CRIT, a.getPosX() + (SORTE.nextDouble() - 0.5) * a.getWidth(), a.getPosY() + a.getHeight() * (0.4 + SORTE.nextDouble() * 0.4), a.getPosZ() + (SORTE.nextDouble() - 0.5) * a.getWidth(),
+                    (SORTE.nextDouble() - 0.5) * (0.3 + q), SORTE.nextDouble() * 0.3 * (1 + q), (SORTE.nextDouble() - 0.5) * (0.3 + q));
+    }
+
+    static void sacudir(float f, int ticks) { if (f >= tremor * tremorTicks / tremorTotal) { tremor = Math.min(5, f); tremorTicks = tremorTotal = ticks; } }
+
+    /** Campo de visao: fecha no impacto e abre no voo rapido. */
+    @SubscribeEvent
+    public static void visao(net.minecraftforge.client.event.EntityViewRenderEvent.FOVModifier e) {
+        double f = e.getFOV() * (1 - puxao);
+        if (Ajustes.CAMERA_VOO.get()) f *= 1 + Voo.abertura((float) e.getRenderPartialTicks());
+        e.setFOV(Math.min(150, f));
     }
 
     private static void tocar(Minecraft mc, int id) {
@@ -144,6 +179,7 @@ public class Efeitos {
         if (mc.isGamePaused()) return;
         if (dancaVista > 0 && --dancaVista == 0) mc.gameSettings.thirdPersonView = 0;
         if (tremorTicks > 0) tremorTicks--;
+        clarao *= 0.75f; puxao *= 0.6f;
         for (Iterator<Numero> i = NUMEROS.iterator(); i.hasNext(); ) if (++i.next().idade > 28) i.remove();
         if (!TITULOS.isEmpty() && ++TITULOS.peek().idade > 90) TITULOS.poll();
         if (!FALAS.isEmpty()) {
@@ -181,6 +217,7 @@ public class Efeitos {
     public static void camera(EntityViewRenderEvent.CameraSetup e) {
         Cinema.camera(e);
         Cinema.gigante(e);
+        if (Ajustes.CAMERA_VOO.get() && !Cinema.ativo()) e.setRoll(e.getRoll() + Voo.inclinacao((float) e.getRenderPartialTicks()));
         if (tremorTicks <= 0) return;
         float f = tremor * (tremorTicks - (float) e.getRenderPartialTicks()) / tremorTotal;
         if (f <= 0) return;
@@ -248,6 +285,7 @@ public class Efeitos {
     static void tela(FontRenderer f, int larg, int alt, float parcial) {
         Cinema.tela(f, larg, alt, parcial);
         if (Cinema.ativo()) return;
+        if (clarao > 0.02f) borda(larg, alt, corClarao, clarao);
         Texto t = TITULOS.peek();
         if (t != null) {
             float i = t.idade + parcial, q = Math.min(1, Math.min(i / 12f, (90 - i) / 15f));
@@ -263,10 +301,21 @@ public class Efeitos {
             int w = Math.min(300, larg - 40), x = (larg - w) / 2;
             List<String> linhas = f.listFormattedStringToWidth(texto, w - 16);
             int h = 20 + Math.max(2, linhas.size()) * 10, y = alt - 62 - h;
-            AbstractGui.fill(x, y, x + w, y + h, 0xC0101018);
-            AbstractGui.fill(x, y, x + 2, y + h, 0xFFFF9020);
-            f.drawStringWithShadow(nome, x + 8, y + 5, 0xFF9020);
-            for (int i = 0; i < linhas.size(); i++) f.drawStringWithShadow(linhas.get(i), x + 8, y + 17 + i * 10, 0xFFFFFF);
+            Gui.janela("saa", x, y, w, h, 254, 157); // a janela creme dos dialogos do DBC
+            f.drawString(nome, x + 8, y + 5, 0xA03000);
+            for (int i = 0; i < linhas.size(); i++) f.drawString(linhas.get(i), x + 8, y + 17 + i * 10, 0x000000);
+        }
+    }
+
+    /** Clarao que nasce nas bordas da tela. */
+    private static void borda(int larg, int alt, int cor, float forca) {
+        int n = 12;
+        for (int i = 0; i < n; i++) {
+            int a = (int) (255 * Math.min(0.5f, forca) * (1 - i / (float) n)) / 2, d = i * alt / 60, p = alt / 60 + 1;
+            if (a < 3) break;
+            int c = a << 24 | cor;
+            AbstractGui.fill(d, d, larg - d, d + p, c); AbstractGui.fill(d, alt - d - p, larg - d, alt - d, c);
+            AbstractGui.fill(d, d + p, d + p, alt - d - p, c); AbstractGui.fill(larg - d - p, d + p, larg - d, alt - d - p, c);
         }
     }
 }

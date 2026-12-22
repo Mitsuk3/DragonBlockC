@@ -63,6 +63,9 @@ public class ModSons {
     public static final java.util.List<RegistryObject<SoundEvent>> DISCOS = new java.util.ArrayList<>();
     static { for (int i = 1; i <= 5; i++) DISCOS.add(som("disco." + i)); }
     public static final RegistryObject<SoundEvent> OOZARU_RUGIDO = som("oozaru.rugido");
+    /** voz, dor e morte de cada bicho, pelo id da especie. */
+    public static final java.util.Map<String, RegistryObject<SoundEvent>> DINOS = new java.util.HashMap<>();
+    static { for (String b : new String[]{"paozussauro", "parassauro", "triceratope", "dente_de_sabre"}) for (String q : new String[]{"voz", "dor", "morte"}) DINOS.put(b + "." + q, som("dino." + b + "." + q)); }
     public static final RegistryObject<SoundEvent> SCOUTER_LIGAR = som("scouter.ligar");
 
     /** Toca na posicao da entidade, para todos em volta (use so no servidor). */

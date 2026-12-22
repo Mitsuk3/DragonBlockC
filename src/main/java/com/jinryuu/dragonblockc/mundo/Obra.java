@@ -66,6 +66,7 @@ public class Obra {
         Direction d = Direction.valueOf(q[1].toUpperCase(java.util.Locale.ROOT));
         if (b instanceof StairsBlock) return e.with(StairsBlock.FACING, d);
         if (b instanceof LadderBlock) return e.with(LadderBlock.FACING, d);
+        if (b instanceof net.minecraft.block.HorizontalBlock) return e.with(net.minecraft.block.HorizontalBlock.HORIZONTAL_FACING, d);
         return e;
     }
 

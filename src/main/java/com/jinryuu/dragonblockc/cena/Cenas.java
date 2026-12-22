@@ -81,15 +81,18 @@ public class Cenas {
 
         if (t < EXPLODE) {
             float forca = t / (float) EXPLODE;
-            poeira(m, p, 1.5 + forca * 3, (int) (2 + forca * 10));
-            if (t % 4 == 0) PacoteEfeito.tremor(p, p.getPosX(), p.getPosY(), p.getPosZ(), 40, forca * 1.5f, 6);
+            Estilo es = Estilo.de(c.forma);
+            poeira(m, p, (1.5 + forca * 3) * (es == Estilo.TERREMOTO ? 2 : 1), (int) ((2 + forca * 10) * es.poeira()));
+            if (t % 4 == 0) PacoteEfeito.tremor(p, p.getPosX(), p.getPosY(), p.getPosZ(), 40, forca * es.tremor(), 6);
             if (t % 6 == 0) brilho(m, p, c.forma.cor, 4 + (int) (forca * 14), 0.5 + forca);
-            if (t > 50 && t % 14 == 0) ModSons.tocar(p, ModSons.FORMA_RAIO.get(), 0.6f + forca);
+            es.antes(m, p, c.forma, t, forca);
+            if (es != Estilo.DIVINO && es != Estilo.MAQUINA && t > 50 && t % 14 == 0) ModSons.tocar(p, ModSons.FORMA_RAIO.get(), 0.6f + forca);
             if (t == 60) ModSons.tocar(p, ModSons.FORMA_PODER.get(), 1.4f);
         } else if (t == EXPLODE) {
             CoreRegras.transformar(p, c.forma);
             CoreDados.setKi(p, CoreRegras.kiMax(p));
             p.setHealth(p.getMaxHealth());
+            Estilo.de(c.forma).explodir(m, p, c.forma);
             m.spawnParticle(ParticleTypes.EXPLOSION, p.getPosX(), p.getPosY() + 1, p.getPosZ(), 12, 2, 1, 2, 0);
             for (int i = 0; i < 40; i++) {
                 double a = i * Math.PI / 20;

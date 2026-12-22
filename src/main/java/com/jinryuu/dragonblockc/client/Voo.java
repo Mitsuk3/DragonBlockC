@@ -15,9 +15,13 @@ import net.minecraft.util.math.Vec3d;
  * O servidor autoriza e cobra o ki; a velocidade e calculada aqui, porque e o cliente quem move o jogador.
  */
 public class Voo {
-    private static final double NORMAL = 0.5, VELOZ = 0.95, ACELERA = 0.05, FREIA = 0.035;
+    private static final double NORMAL = 0.85, VELOZ = 2.1, ACELERA = 0.075, FREIA = 0.045;
     private static Vec3d vel = Vec3d.ZERO, rajada = Vec3d.ZERO;
     private static double vertical;
+    /** Rolagem da camera nas curvas e abertura da visao, com o valor do tick anterior para suavizar. */
+    private static float rola, rolaAntes, abre, abreAntes, yawAntes;
+    static float inclinacao(float p) { return MathHelper.lerp(p, rolaAntes, rola); }
+    static float abertura(float p) { return MathHelper.lerp(p, abreAntes, abre); }
     private static int decolando, noAr;
     private static boolean voava, veloz;
 
@@ -42,6 +46,11 @@ public class Voo {
             if (++decolando > 6) { decolando = 0; if (!p.onGround) enviar(PacoteMovimento.VOO_ON); }
         }
         boolean voa = voando(p);
+        rolaAntes = rola; abreAntes = abre;
+        float giro = MathHelper.wrapDegrees(p.rotationYaw - yawAntes);
+        yawAntes = p.rotationYaw;
+        rola += ((voa && veloz ? MathHelper.clamp(giro * 1.4f, -18, 18) : 0) - rola) * 0.12f;
+        abre += ((voa && veloz ? (float) Math.min(0.3, vel.length() * 0.05) : 0) - abre) * 0.1f;
         if (!voa) {
             if (voava) { voava = false; veloz = false; vel = rajada = Vec3d.ZERO; vertical = 0; }
             return;
@@ -73,20 +82,20 @@ public class Voo {
         if (dir) alvo = alvo.add(direita.scale(0.75));
         if (esq) alvo = alvo.add(direita.scale(-0.75));
 
-        double fator = ClienteEstado.velocidade * (0.5 + ClienteEstado.lib / 200.0);
-        // O servidor do Minecraft recusa mais de 10 blocos por tick: este e o unico teto.
-        double max = Math.min(8.5, (corre ? VELOZ : NORMAL) * fator), rapidez = vel.length();
+        double fator = ClienteEstado.velocidade * (0.5 + Math.min(150, ClienteEstado.lib) / 200.0) * (0.95 + 0.05 * ClienteEstado.hab(com.jinryuu.dragonblockc.core.Habilidade.VOO))
+                * (ClienteEstado.op(com.jinryuu.dragonblockc.core.Ficha.TURBO) ? 1.5 : 1);
+        double max = Math.min(com.jinryuu.dragonblockc.Config.VOO_MAXIMO.get(), (corre ? VELOZ : NORMAL) * fator), rapidez = vel.length();
         if (alvo.lengthSquared() > 0.001) {
             double passo = Math.max(0.12 * fator, Math.min(max, rapidez + ACELERA * fator * (corre ? 2 : 1)));
             Vec3d desejada = alvo.normalize().scale(passo);
-            double curva = corre ? 0.45 : 0.18;
+            double curva = corre ? 0.30 : 0.16; // quanto menor, mais larga e macia a curva
             vel = new Vec3d(MathHelper.lerp(curva, vel.x, desejada.x), MathHelper.lerp(curva, vel.y, desejada.y), MathHelper.lerp(curva, vel.z, desejada.z));
         } else {
             vel = rapidez < 0.02 ? Vec3d.ZERO : vel.scale(Math.max(0, rapidez - FREIA * fator) / rapidez);
         }
 
-        double altura = sobe ? 0.42 * fator : desce ? -0.42 * fator : 0;
-        vertical = MathHelper.lerp(0.2, vertical, altura);
+        double altura = sobe ? 0.7 * fator : desce ? -0.7 * fator : 0;
+        vertical = MathHelper.lerp(0.14, vertical, altura);
         double flutua = alvo.lengthSquared() < 0.001 && !sobe && !desce ? MathHelper.sin(p.ticksExisted / 10f) * 0.008 : 0;
 
         // Apanhou: o empurrao do golpe entra no voo em vez de ser ignorado.

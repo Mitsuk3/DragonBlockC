@@ -68,6 +68,8 @@ public class CamadaPersonagem extends LayerRenderer<AbstractClientPlayerEntity, 
         pilha.push();
         getEntityModel().bipedHead.translateRotate(pilha);
         cabeca(pilha, buffer, luz, camada, j, v, raca, forma, pele, ssj, corCabelo);
+        if (raca == Raca.KAIOSHIN && v.corpo) orelhas(pilha, buffer.getBuffer(RenderType.getEntityCutoutNoCull(BRANCO)), luz, camada, pele);
+        if (raca == Raca.ANDROIDE && v.corpo) brincos(pilha, buffer.getBuffer(RenderType.getEntityCutoutNoCull(BRANCO)), camada, forma != null ? forma.cor : 0xE0C040, forma != null);
         if (v.morto) mechas.aureola(pilha, buffer.getBuffer(RenderType.getEntityCutoutNoCull(BRANCO)), OverlayTexture.NO_OVERLAY, idade);
         pilha.pop();
 
@@ -131,6 +133,31 @@ public class CamadaPersonagem extends LayerRenderer<AbstractClientPlayerEntity, 
         else if (raca == Raca.NAMEKUSEIJIN) pintar(pilha, buffer, luz, camada, rosto + "sobrancelha", escurecer(pele), 0);
         pintar(pilha, buffer, luz, camada, rosto + "pele", pele, 0);
     }
+
+    /** Orelhas pontudas e brincos dos Kaioshins: cubos pequenos em degraus, no estilo do resto do corpo. */
+    private static void orelhas(MatrixStack p, IVertexBuilder v, int luz, int camada, int pele) {
+        for (int s = -1; s <= 1; s += 2) {
+            for (int i = 0; i < 4; i++) caixinha(p, v, luz, camada, s * (4.4f + i * 0.45f), -4.2f - i * 0.75f, 0.4f + i * 0.35f, 0.5f, 1.1f - i * 0.18f, 0.8f - i * 0.12f, pele);
+            caixinha(p, v, luz, camada, s * 4.6f, -2.4f, 0.4f, 0.4f, 0.5f, 0.4f, 0xFFD040);
+        }
+    }
+    /** Brincos de argola e as linhas de energia dos androides, que acendem com a forma. */
+    private static void brincos(MatrixStack p, IVertexBuilder v, int camada, int cor, boolean aceso) {
+        for (int s = -1; s <= 1; s += 2) {
+            caixinha(p, v, LUZ_MAXIMA, camada, s * 4.3f, -2.2f, 0.2f, 0.3f, 0.55f, 0.55f, cor);
+            if (aceso) for (int i = 0; i < 3; i++) caixinha(p, v, LUZ_MAXIMA, camada, s * 4.15f, -6.2f + i * 1.2f, -2.6f + i, 0.12f, 0.6f, 0.35f, cor);
+        }
+    }
+    /** Centro e meia largura em pixels do modelo. */
+    private static void caixinha(MatrixStack p, IVertexBuilder v, int luz, int camada, float x, float y, float z, float w, float h, float d, int cor) {
+        p.push();
+        p.translate(x / 16f, y / 16f, z / 16f);
+        p.scale(w / 8f, h / 8f, d / 8f);
+        CUBO.render(p, v, luz, camada, (cor >> 16 & 255) / 255f, (cor >> 8 & 255) / 255f, (cor & 255) / 255f, 1);
+        p.pop();
+    }
+    private static final ModelRenderer CUBO = new ModelRenderer(16, 16, 0, 0);
+    static { CUBO.addBox(-8, -8, -8, 16, 16, 16); }
 
     private static int escurecer(int c) { return ((c >> 1) & 0x7F7F7F) + ((c >> 3) & 0x1F1F1F); }
 

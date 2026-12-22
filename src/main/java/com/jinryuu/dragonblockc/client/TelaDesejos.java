@@ -15,7 +15,7 @@ import java.util.List;
 public class TelaDesejos extends Screen {
     private static final String[] CORES_ID = {"branca", "azul", "vermelha", "amarela", "verde", "roxa", "rosa", "laranja"};
     private static final int[] CORES = {0xFFFFFF, 0x30A0FF, 0xFF3030, 0xFFE030, 0x40FF50, 0xA040FF, 0xFF80C0, 0xFF9020};
-    private static final int LARGURA = 150, ALTURA = 17, ESPACO = 1, TOPO = 28;
+    private static final int LARGURA = 150, ALTURA = 20, ESPACO = 1, TOPO = 34;
     private final int entidade, restantes;
     private final boolean porunga;
     /** 0 lista de desejos, 1 cores, 2 mortos, 3 planetas. */
@@ -33,6 +33,7 @@ public class TelaDesejos extends Screen {
         Minecraft.getInstance().displayGuiScreen(new TelaDesejos(entidade, porunga, restantes, 0, mortos));
     }
 
+    private int fundo;
     private int x(int i) { return width / 2 + (i % 2 == 0 ? -LARGURA - ESPACO / 2 : ESPACO / 2); }
     private int y(int i) { return TOPO + (i / 2) * (ALTURA + ESPACO); }
 
@@ -42,31 +43,32 @@ public class TelaDesejos extends Screen {
         if (escolhendoCor) {
             for (int i = 0; i < CORES.length; i++) {
                 final int cor = CORES[i];
-                addButton(new Button(x(i), y(i), LARGURA, ALTURA, I18n.format("dragonblockc.cor." + CORES_ID[i]), b -> pedir(Desejo.COR_AURA, cor, "")));
+                addButton(Botao.dbc(x(i), y(i), LARGURA, I18n.format("dragonblockc.cor." + CORES_ID[i]), b -> pedir(Desejo.COR_AURA, cor, "")));
             }
             linhas = (CORES.length + 1) / 2;
         } else if (etapa == 2) {
             int n = Math.min(14, mortos.size() / 2);
             for (int i = 0; i < n; i++) {
                 final String id = mortos.get(i * 2);
-                addButton(new Button(x(i), y(i), LARGURA, ALTURA, mortos.get(i * 2 + 1), b -> pedir(Desejo.REVIVER_OUTRO, 0, id)));
+                addButton(Botao.dbc(x(i), y(i), LARGURA, mortos.get(i * 2 + 1), b -> pedir(Desejo.REVIVER_OUTRO, 0, id)));
             }
             linhas = (n + 1) / 2;
         } else if (etapa == 3) {
             for (int i = 0; i < PLANETAS.length; i++) {
                 final int p = i;
-                addButton(new Button(x(i), y(i), LARGURA, ALTURA, I18n.format("dragonblockc.lugar." + PLANETAS[i]), b -> pedir(Desejo.PLANETA, p, "")));
+                addButton(Botao.dbc(x(i), y(i), LARGURA, I18n.format("dragonblockc.lugar." + PLANETAS[i]), b -> pedir(Desejo.PLANETA, p, "")));
             }
             linhas = 2;
         } else {
             List<Desejo> desejos = Desejo.lista(porunga);
             for (int i = 0; i < desejos.size(); i++) {
                 final Desejo d = desejos.get(i);
-                addButton(new Button(x(i), y(i), LARGURA, ALTURA, I18n.format("dragonblockc.desejo." + d.id), b -> escolher(d))).active = d != Desejo.REVIVER_OUTRO && d != Desejo.REVIVER_TODOS || !mortos.isEmpty();
+                addButton(Botao.dbc(x(i), y(i), LARGURA, I18n.format("dragonblockc.desejo." + d.id), b -> escolher(d))).active = d != Desejo.REVIVER_OUTRO && d != Desejo.REVIVER_TODOS || !mortos.isEmpty();
             }
             linhas = (desejos.size() + 1) / 2;
         }
-        addButton(new Button(width / 2 - LARGURA / 2, TOPO + linhas * (ALTURA + ESPACO) + 4, LARGURA, ALTURA,
+        fundo = linhas;
+        addButton(Botao.dbc(width / 2 - LARGURA / 2, TOPO + linhas * (ALTURA + ESPACO) + 4, LARGURA,
                 I18n.format(etapa > 0 ? "gui.back" : "dragonblockc.desejo.depois"), b -> voltar()));
     }
 
@@ -89,14 +91,16 @@ public class TelaDesejos extends Screen {
     @Override
     public void render(int mouseX, int mouseY, float parcial) {
         renderBackground();
-        drawCenteredString(font, title.getFormattedText(), width / 2, 6, 0xFFDD55);
-        drawCenteredString(font, I18n.format(escolhendoCor ? "dragonblockc.desejo.qual_cor" : etapa == 2 ? "dragonblockc.desejo.quem" : etapa == 3 ? "dragonblockc.nave.destino" : "dragonblockc.desejo.restantes", restantes),
-                width / 2, 16, 0xFFFFFF);
+        Gui.janela("wish", width / 2 - LARGURA - 10, 4, LARGURA * 2 + 20, TOPO + fundo * (ALTURA + ESPACO) + 26, 180, 189);
+        font.drawString(title.getFormattedText(), width / 2f - font.getStringWidth(title.getFormattedText()) / 2f, 10, 0x702000);
+        meio(I18n.format(escolhendoCor ? "dragonblockc.desejo.qual_cor" : etapa == 2 ? "dragonblockc.desejo.quem" : etapa == 3 ? "dragonblockc.nave.destino" : "dragonblockc.desejo.restantes", restantes));
         super.render(mouseX, mouseY, parcial);
         if (escolhendoCor) {
             for (int i = 0; i < CORES.length; i++) fill(x(i) + 4, y(i) + 5, x(i) + 14, y(i) + 15, 0xFF000000 | CORES[i]);
         }
     }
+
+    private void meio(String s) { font.drawString(s, width / 2f - font.getStringWidth(s) / 2f, 21, 0); }
 
     @Override
     public boolean isPauseScreen() { return false; }

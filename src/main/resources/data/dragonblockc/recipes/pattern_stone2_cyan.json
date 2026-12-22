@@ -1,0 +1,8 @@
+{
+ "type":"minecraft:stonecutting",
+ "ingredient":{
+  "item":"dragonblockc:colored_stone_cyan"
+ },
+ "result":"dragonblockc:pattern_stone2_cyan",
+ "count":1
+}

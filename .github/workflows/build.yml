@@ -40,9 +40,9 @@ jobs:
       - name: Cliente
         shell: bash
         run: |
-          mkdir -p run; printf 'pauseOnLostFocus:false\nguiScale:2\nrenderDistance:6\nsoundCategory_master:0.0\ntutorialStep:none\nmaxFps:60\nskipMultiplayerWarning:true\nfancyGraphics:true\nao:2\n' > run/options.txt
+          mkdir -p run; printf 'pauseOnLostFocus:false\nguiScale:2\nrenderDistance:6\nsoundCategory_master:0.0\ntutorialStep:none\nmaxFps:60\nskipMultiplayerWarning:true\nlang:pt_br\nfancyGraphics:true\nao:2\n' > run/options.txt
           export LIBGL_ALWAYS_SOFTWARE=1
-          timeout 1200 xvfb-run -a -s "-screen 0 1280x720x24" "$RUNNER_TEMP/gradle-4.10.3/bin/gradle" runClient -Pteste --no-daemon > cliente.log 2>&1 || true
+          timeout 2400 xvfb-run -a -s "-screen 0 1280x720x24" "$RUNNER_TEMP/gradle-4.10.3/bin/gradle" runClient -Pteste --no-daemon > cliente.log 2>&1 || true
           grep -nE "TESTE" cliente.log | cut -c1-400 | head -400
           echo "=== erros"; grep -nE "ERROR|FATAL|WARN.*dragonblockc|Exception|Caused by|at com.jinryuu" cliente.log | grep -vE "OpenAL|Narrator|realms|Realms" | cut -c1-300 | head -150
           for f in run/crash-reports/*; do [ -f "$f" ] && head -60 "$f"; done

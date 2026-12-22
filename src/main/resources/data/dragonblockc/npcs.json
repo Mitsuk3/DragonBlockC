@@ -1,1403 +1,1423 @@
 [
-{
-"id": "namekfrog",
-"nome": "Sapo de Namekusei",
-"modelo": "frog"
-},
-{
-"id": "saibaiman",
-"nome": "Saibaman",
-"modelo": "saibaiman"
-},
-{
-"id": "angel_camparri",
-"nome": "Angel Camparri",
-"modelo": "angelcamparri"
-},
-{
-"id": "angel_cognac",
-"nome": "Angel Cognac",
-"modelo": "angelcognac"
-},
-{
-"id": "angel_cukatail",
-"nome": "Angel Cukatail",
-"modelo": "angelcukatail"
-},
-{
-"id": "angel_korn",
-"nome": "Angel Korn",
-"modelo": "angelkorn"
-},
-{
-"id": "angel_kusu",
-"nome": "Angel Kusu",
-"modelo": "angelkusu"
-},
-{
-"id": "angel_marcarita",
-"nome": "Angel Marcarita",
-"modelo": "angelmarcarita"
-},
-{
-"id": "angel_mohito",
-"nome": "Angel Mohito",
-"modelo": "angelmohito"
-},
-{
-"id": "angel_sour",
-"nome": "Angel Sour",
-"modelo": "angelsour"
-},
-{
-"id": "basil",
-"nome": "Basil",
-"modelo": "basil"
-},
-{
-"id": "beerus",
-"nome": "Beerus",
-"modelo": "beerus"
-},
-{
-"id": "beerus_monaka",
-"nome": "Beerus Monaka",
-"modelo": "beerusmonaka"
-},
-{
-"id": "beerus_monaka2",
-"nome": "Beerus Monaka2",
-"modelo": "beerusmonaka2"
-},
-{
-"id": "beerus_monaka3",
-"nome": "Beerus Monaka3",
-"modelo": "beerusmonaka3"
-},
-{
-"id": "bergamo",
-"nome": "Bergamo",
-"modelo": "bergamo"
-},
-{
-"id": "berryblue",
-"nome": "Berryblue",
-"modelo": "berryblue"
-},
-{
-"id": "caulifla",
-"nome": "Caulifla",
-"modelo": "caulifla"
-},
-{
-"id": "caulifla_ssj",
-"nome": "Caulifla Ssj",
-"modelo": "cauliflassj"
-},
-{
-"id": "champa",
-"nome": "Champa",
-"modelo": "champa"
-},
-{
-"id": "cheelai1",
-"nome": "Cheelai1",
-"modelo": "cheelai"
-},
-{
-"id": "cheelai2",
-"nome": "Cheelai2",
-"modelo": "cheelai"
-},
-{
-"id": "chiaotzu_a",
-"nome": "Chaos",
-"modelo": "chiaotzu"
-},
-{
-"id": "chiaotzu_b",
-"nome": "Chiaotzu B",
-"modelo": "chiaotzu"
-},
-{
-"id": "chiaotzu_buusaga",
-"nome": "Chiaotzu Buusaga",
-"modelo": "chiaotzu2"
-},
-{
-"id": "chiaotzu_super",
-"nome": "Chiaotzu Super",
-"modelo": "chiaotzu"
-},
-{
-"id": "cocotte",
-"nome": "Cocotte",
-"modelo": "cocotte"
-},
-{
-"id": "colonel_silver",
-"nome": "Colonel Silver",
-"modelo": "colonelsilver"
-},
-{
-"id": "colonel_violet",
-"nome": "Colonel Violet",
-"modelo": "colonelviolet"
-},
-{
-"id": "commander_red",
-"nome": "Commander Red",
-"modelo": "commanderred"
-},
-{
-"id": "dbsparagusold",
-"nome": "Dbsparagusold",
-"modelo": "dbsparagus2"
-},
-{
-"id": "dyspo",
-"nome": "Dyspo",
-"modelo": "dyspo"
-},
-{
-"id": "evilmajinbuu",
-"nome": "Majin Buu Maligno",
-"modelo": "buuevil"
-},
-{
-"id": "fangs_the_vampire",
-"nome": "Fangs The Vampire",
-"modelo": "vampire"
-},
-{
-"id": "ganos",
-"nome": "Ganos",
-"modelo": "ganos"
-},
-{
-"id": "general_blue",
-"nome": "General Blue",
-"modelo": "generalblue"
-},
-{
-"id": "general_blue2",
-"nome": "General Blue2",
-"modelo": "generalblue"
-},
-{
-"id": "general_white",
-"nome": "General White",
-"modelo": "generalwhite"
-},
-{
-"id": "general_white2",
-"nome": "General White2",
-"modelo": "generalwhite"
-},
-{
-"id": "god_arak",
-"nome": "God Arak",
-"modelo": "godarak"
-},
-{
-"id": "god_belmod",
-"nome": "God Belmod",
-"modelo": "godbelmod"
-},
-{
-"id": "god_giin",
-"nome": "God Giin",
-"modelo": "godgiin"
-},
-{
-"id": "god_liquiir",
-"nome": "God Liquiir",
-"modelo": "godliquiir"
-},
-{
-"id": "god_quitela",
-"nome": "God Quitela",
-"modelo": "godquitela"
-},
-{
-"id": "god_rumsshi",
-"nome": "God Rumsshi",
-"modelo": "godrumsshi"
-},
-{
-"id": "grandpa_gohan",
-"nome": "Grandpa Gohan",
-"modelo": "grandpagohan"
-},
-{
-"id": "grandpa_gohan_masked",
-"nome": "Grandpa Gohan Masked",
-"modelo": "grandpagohan"
-},
-{
-"id": "hell01",
-"nome": "Ogro do Inferno",
-"modelo": "npcnormal"
-},
-{
-"id": "hell02",
-"nome": "Ogro do Inferno",
-"modelo": "npcnormal"
-},
-{
-"id": "hit",
-"nome": "Hit",
-"modelo": "hit"
-},
-{
-"id": "hop",
-"nome": "Hop",
-"modelo": "hop"
-},
-{
-"id": "jackie_chun",
-"nome": "Jackie Chun",
-"modelo": "jackiechun"
-},
-{
-"id": "jackie_chun_no_shirt",
-"nome": "Jackie Chun No Shirt",
-"modelo": "jackiechun3"
-},
-{
-"id": "kahseral",
-"nome": "Kahseral",
-"modelo": "kahseral"
-},
-{
-"id": "kaionorthold",
-"nome": "Kaionorthold"
-},
-{
-"id": "kakunsa",
-"nome": "Kakunsa",
-"modelo": "kakunsa"
-},
-{
-"id": "kale",
-"nome": "Kale",
-"modelo": "kale"
-},
-{
-"id": "kale_ssj",
-"nome": "Kale Ssj",
-"modelo": "kalessj"
-},
-{
-"id": "kami",
-"nome": "Kami Sama",
-"modelo": "npcnormal"
-},
-{
-"id": "karin",
-"nome": "Karin",
-"modelo": "karin"
-},
-{
-"id": "kefla",
-"nome": "Kefla",
-"modelo": "kefla"
-},
-{
-"id": "kefla_ssj",
-"nome": "Kefla Ssj",
-"modelo": "keflassj"
-},
-{
-"id": "kidmajinbuu",
-"nome": "Kid Buu",
-"modelo": "buukid"
-},
-{
-"id": "king_chappa",
-"nome": "King Chappa",
-"modelo": "kingchappa"
-},
-{
-"id": "krillin",
-"nome": "Kuririn",
-"modelo": "krillin"
-},
-{
-"id": "kunshi",
-"nome": "Kunshi",
-"modelo": "kunshi"
-},
-{
-"id": "launch_bad",
-"nome": "Launch Bad",
-"modelo": "launch"
-},
-{
-"id": "launch_good",
-"nome": "Launch Good",
-"modelo": "launch"
-},
-{
-"id": "lavender",
-"nome": "Lavender",
-"modelo": "lavender"
-},
-{
-"id": "lemo",
-"nome": "Lemo",
-"modelo": "lemo"
-},
-{
-"id": "mai",
-"nome": "Mai",
-"modelo": "mai"
-},
-{
-"id": "manwolf",
-"nome": "Manwolf",
-"modelo": "manwolf"
-},
-{
-"id": "master_roshi",
-"nome": "Master Roshi",
-"modelo": "masterroshi"
-},
-{
-"id": "master_roshi_no_shirt",
-"nome": "Master Roshi No Shirt",
-"modelo": "masterroshi3"
-},
-{
-"id": "master_shen",
-"nome": "Master Shen",
-"modelo": "mastershen"
-},
-{
-"id": "mercenary_tao",
-"nome": "Mercenary Tao",
-"modelo": "mercenarytao"
-},
-{
-"id": "mercenary_tao_cyborg_a",
-"nome": "Mercenary Tao Cyborg A",
-"modelo": "mercenarytao2"
-},
-{
-"id": "mercenary_tao_cyborg_b",
-"nome": "Mercenary Tao Cyborg B",
-"modelo": "mercenarytao2"
-},
-{
-"id": "monaka",
-"nome": "Monaka",
-"modelo": "monaka"
-},
-{
-"id": "nam",
-"nome": "Nam",
-"modelo": "nam"
-},
-{
-"id": "namek01",
-"nome": "Namek01",
-"modelo": "npcnormal"
-},
-{
-"id": "namek02",
-"nome": "Namek02",
-"modelo": "npcnormal"
-},
-{
-"id": "namek03",
-"nome": "Namek03"
-},
-{
-"id": "namek04",
-"nome": "Namek04"
-},
-{
-"id": "ninja_murasaki",
-"nome": "Ninja Murasaki",
-"modelo": "ninjamurasaki"
-},
-{
-"id": "obni",
-"nome": "Obni",
-"modelo": "obni"
-},
-{
-"id": "office_ogre_a",
-"nome": "Office Ogre A",
-"modelo": "officeogre"
-},
-{
-"id": "office_ogre_b",
-"nome": "Office Ogre B",
-"modelo": "officeogre"
-},
-{
-"id": "office_ogre_c",
-"nome": "Office Ogre C",
-"modelo": "officeogre"
-},
-{
-"id": "office_ogre_d",
-"nome": "Office Ogre D",
-"modelo": "officeogre2"
-},
-{
-"id": "office_ogre_e",
-"nome": "Office Ogre E",
-"modelo": "officeogre2"
-},
-{
-"id": "officer_black_a",
-"nome": "Officer Black A",
-"modelo": "officerblack"
-},
-{
-"id": "officer_black_b",
-"nome": "Officer Black B",
-"modelo": "officerblack"
-},
-{
-"id": "oolong",
-"nome": "Oolong",
-"modelo": "oolong"
-},
-{
-"id": "paparoni",
-"nome": "Paparoni",
-"modelo": "paparoni"
-},
-{
-"id": "piano",
-"nome": "Piano",
-"modelo": "piano"
-},
-{
-"id": "pilaf",
-"nome": "Pilaf",
-"modelo": "pilaf"
-},
-{
-"id": "puar",
-"nome": "Puar",
-"modelo": "puar"
-},
-{
-"id": "redribbon_soldier",
-"nome": "Redribbon Soldier",
-"modelo": "redribbonsoldiergunner"
-},
-{
-"id": "redribbon_soldier2",
-"nome": "Redribbon Soldier2",
-"modelo": "redribbonsoldiergunner"
-},
-{
-"id": "redribbon_soldier3",
-"nome": "Redribbon Soldier3",
-"modelo": "redribbonsoldierbazooka"
-},
-{
-"id": "redribbon_soldierb",
-"nome": "Redribbon Soldierb",
-"modelo": "redribbonsoldiergunner"
-},
-{
-"id": "redribbon_soldierb2",
-"nome": "Redribbon Soldierb2",
-"modelo": "redribbonsoldiergunner"
-},
-{
-"id": "redribbon_soldierb3",
-"nome": "Redribbon Soldierb3",
-"modelo": "redribbonsoldierbazooka"
-},
-{
-"id": "roasie",
-"nome": "Roasie",
-"modelo": "roasie"
-},
-{
-"id": "roshi",
-"nome": "Roshi"
-},
-{
-"id": "roshi_super",
-"nome": "Mestre Kame",
-"modelo": "roshi_super"
-},
-{
-"id": "roshishell",
-"nome": "Roshishell",
-"modelo": "roshi_1"
-},
-{
-"id": "saiyan01",
-"nome": "Guerreiro Saiyajin",
-"modelo": "npcnormal"
-},
-{
-"id": "saiyan02",
-"nome": "Guerreiro Saiyajin",
-"modelo": "npcnormal"
-},
-{
-"id": "shisami",
-"nome": "Shisami",
-"modelo": "shisami"
-},
-{
-"id": "shosa",
-"nome": "Shosa",
-"modelo": "shosa"
-},
-{
-"id": "shu",
-"nome": "Shu",
-"modelo": "shu"
-},
-{
-"id": "sorbet",
-"nome": "Sorbet",
-"modelo": "sorbet"
-},
-{
-"id": "sorrel",
-"nome": "Sorrel",
-"modelo": "sorrel"
-},
-{
-"id": "spike_the_devil",
-"nome": "Spike The Devil",
-"modelo": "devil"
-},
-{
-"id": "spirit",
-"nome": "Spirit",
-"modelo": "spirit"
-},
-{
-"id": "supermajinbuu",
-"nome": "Super Buu",
-"modelo": "buusuper"
-},
-{
-"id": "supermajinbuu_buffed",
-"nome": "Super Buu Musculoso",
-"modelo": "buusuper_buffed"
-},
-{
-"id": "supermajinbuu_fusion",
-"nome": "Supermajinbuu Fusion",
-"modelo": "buusuper_fusion"
-},
-{
-"id": "supermajinbuu_ultimate",
-"nome": "Supermajinbuu Ultimate",
-"modelo": "buusuper_ultimate"
-},
-{
-"id": "tagoma",
-"nome": "Tagoma",
-"modelo": "tagoma"
-},
-{
-"id": "tien_shinhan",
-"nome": "Tenshinhan",
-"modelo": "tien"
-},
-{
-"id": "tien_shinhan2",
-"nome": "Tien Shinhan2",
-"modelo": "tien"
-},
-{
-"id": "tien_shinhan3",
-"nome": "Tien Shinhan3",
-"modelo": "tien"
-},
-{
-"id": "tien_shinhan_buusaga_a",
-"nome": "Tien Shinhan Buusaga A",
-"modelo": "tien2"
-},
-{
-"id": "tien_shinhan_buusaga_b",
-"nome": "Tien Shinhan Buusaga B",
-"modelo": "tien2"
-},
-{
-"id": "tien_shinhan_d",
-"nome": "Tien Shinhan D",
-"modelo": "tien"
-},
-{
-"id": "tien_shinhan_super",
-"nome": "Tien Shinhan Super",
-"modelo": "tien"
-},
-{
-"id": "tournament_announcer",
-"nome": "Tournament Announcer",
-"modelo": "tournamentannouncer"
-},
-{
-"id": "upa",
-"nome": "Upa",
-"modelo": "upa"
-},
-{
-"id": "vados",
-"nome": "Vados",
-"modelo": "vados"
-},
-{
-"id": "whis",
-"nome": "Whis",
-"modelo": "whis"
-},
-{
-"id": "yajirobe",
-"nome": "Yajirobe",
-"modelo": "yajirobe"
-},
-{
-"id": "yamcha1",
-"nome": "Yamcha",
-"modelo": "yamcha"
-},
-{
-"id": "yamcha2",
-"nome": "Yamcha2",
-"modelo": "yamcha2"
-},
-{
-"id": "yamcha3",
-"nome": "Yamcha3",
-"modelo": "yamcha2"
-},
-{
-"id": "yamcha4",
-"nome": "Yamcha4",
-"modelo": "yamcha2"
-},
-{
-"id": "yamcha5",
-"nome": "Yamcha5",
-"modelo": "yamcha"
-},
-{
-"id": "zamasu",
-"nome": "Zamasu",
-"modelo": "zamasu"
-},
-{
-"id": "zamasu_fused2",
-"nome": "Zamasu Fused2",
-"modelo": "zamasu_fused2"
-},
-{
-"id": "zeno",
-"nome": "Zeno",
-"modelo": "zeno"
-},
-{
-"id": "dragon",
-"nome": "Dragon",
-"modelo": "dragon"
-},
-{
-"id": "enma",
-"nome": "Enma",
-"modelo": "enma"
-},
-{
-"id": "kaionorth",
-"nome": "Kaionorth",
-"modelo": "kaio"
-},
-{
-"id": "cell3",
-"nome": "Cell Perfeito",
-"modelo": "raditz"
-},
-{
-"id": "goku",
-"nome": "Goku",
-"modelo": "dbczed"
-},
-{
-"id": "gohan1",
-"nome": "Gohan",
-"modelo": "dbczed"
-},
-{
-"id": "trunks1",
-"nome": "Trunks",
-"modelo": "dbczed"
-},
-{
-"id": "freeza5",
-"nome": "Freeza Forma Final",
-"modelo": "fr4"
-},
-{
-"id": "jin",
-"nome": "Jin",
-"modelo": "dbczed"
-},
-{
-"id": "guru",
-"nome": "Patriarca",
-"modelo": "guru"
-},
-{
-"id": "raditz",
-"nome": "Raditz",
-"modelo": "raditz"
-},
-{
-"id": "nappa",
-"nome": "Nappa",
-"modelo": "raditz"
-},
-{
-"id": "vegeta",
-"nome": "Vegeta",
-"modelo": "vegeta"
-},
-{
-"id": "paozusaurus",
-"nome": "Paozusaurus",
-"modelo": "dino01"
-},
-{
-"id": "dino02-1",
-"nome": "Dino02-1",
-"modelo": "dino02"
-},
-{
-"id": "dino03",
-"nome": "Dino03",
-"modelo": "dino03"
-},
-{
-"id": "sabertooth",
-"nome": "Sabertooth",
-"modelo": "sabertooth"
-},
-{
-"id": "cui",
-"nome": "Cui",
-"modelo": "raditz"
-},
-{
-"id": "dodoria",
-"nome": "Dodoria",
-"modelo": "raditz"
-},
-{
-"id": "zarbon",
-"nome": "Zarbon",
-"modelo": "raditz"
-},
-{
-"id": "guldo",
-"nome": "Guldo",
-"modelo": "raditz_0.6"
-},
-{
-"id": "recoome",
-"nome": "Recoome",
-"modelo": "raditz"
-},
-{
-"id": "burter",
-"nome": "Burter",
-"modelo": "raditz"
-},
-{
-"id": "jeice",
-"nome": "Jeice",
-"modelo": "raditz"
-},
-{
-"id": "ginyu",
-"nome": "Capitão Ginyu",
-"modelo": "raditz"
-},
-{
-"id": "soldier2",
-"nome": "Soldado do Freeza",
-"modelo": "raditz"
-},
-{
-"id": "soldier1",
-"nome": "Soldado do Freeza",
-"modelo": "raditz"
-},
-{
-"id": "soldier3",
-"nome": "Soldado do Freeza",
-"modelo": "raditz"
-},
-{
-"id": "freeza1",
-"nome": "Freeza",
-"modelo": "raditz"
-},
-{
-"id": "freeza2",
-"nome": "Freeza 2ª Forma",
-"modelo": "raditz_1.25"
-},
-{
-"id": "freeza3",
-"nome": "Freeza 3ª Forma",
-"modelo": "raditz_1.25"
-},
-{
-"id": "freeza6",
-"nome": "Freeza 100%",
-"modelo": "fr6"
-},
-{
-"id": "puipui",
-"nome": "Pui Pui",
-"modelo": "raditz"
-},
-{
-"id": "yakon",
-"nome": "Yakon",
-"modelo": "yakon_2"
-},
-{
-"id": "darbura",
-"nome": "Dabura",
-"modelo": "raditz"
-},
-{
-"id": "fatmajinbuu",
-"nome": "Majin Buu",
-"modelo": "buufat"
-},
-{
-"id": "babidi",
-"nome": "Babidi",
-"modelo": "babidi"
-},
-{
-"id": "kcold",
-"nome": "King Cold",
-"modelo": "raditz_2"
-},
-{
-"id": "freezam",
-"nome": "Freeza Mecânico",
-"modelo": "fr4"
-},
-{
-"id": "c16",
-"nome": "Androide 16",
-"modelo": "raditz"
-},
-{
-"id": "c17",
-"nome": "Androide 17",
-"modelo": "raditz"
-},
-{
-"id": "c18",
-"nome": "Androide 18",
-"modelo": "raditz"
-},
-{
-"id": "c19",
-"nome": "Androide 19",
-"modelo": "raditz"
-},
-{
-"id": "c20",
-"nome": "Androide 20",
-"modelo": "raditz"
-},
-{
-"id": "cell1",
-"nome": "Cell Imperfeito",
-"modelo": "raditz"
-},
-{
-"id": "cell2",
-"nome": "Cell Semiperfeito",
-"modelo": "raditz"
-},
-{
-"id": "piccolo1",
-"nome": "Piccolo",
-"modelo": "raditz"
-},
-{
-"id": "vegeta2",
-"nome": "Vegeta",
-"modelo": "dbczed"
-},
-{
-"id": "freeza7",
-"nome": "Freeza Dourado",
-"modelo": "fr4"
-},
-{
-"id": "zarbon2",
-"nome": "Zarbon Transformado",
-"modelo": "raditz"
-},
-{
-"id": "celljr",
-"nome": "Cell Jr.",
-"modelo": "raditz2"
-},
-{
-"id": "supermajinbuu_piccolo",
-"nome": "Supermajinbuu Piccolo",
-"modelo": "buusuper_piccolo"
-},
-{
-"id": "botamo",
-"nome": "Botamo",
-"modelo": "botamo"
-},
-{
-"id": "frost1",
-"nome": "Frost1",
-"modelo": "raditz"
-},
-{
-"id": "frost2",
-"nome": "Frost2",
-"modelo": "raditz_1.25"
-},
-{
-"id": "frost3",
-"nome": "Frost3",
-"modelo": "raditz_1.25"
-},
-{
-"id": "frost5",
-"nome": "Frost5",
-"modelo": "fr4"
-},
-{
-"id": "frost6",
-"nome": "Frost6",
-"modelo": "fr6"
-},
-{
-"id": "magetta",
-"nome": "Magetta",
-"modelo": "magetta"
-},
-{
-"id": "gokublack",
-"nome": "Goku Black",
-"modelo": "dbczed"
-},
-{
-"id": "gokublackrose",
-"nome": "Goku Black Rosé",
-"modelo": "dbczed"
-},
-{
-"id": "vegetacopy",
-"nome": "Vegetacopy",
-"modelo": "dbczed"
-},
-{
-"id": "vegetacopyblue",
-"nome": "Vegetacopyblue",
-"modelo": "dbczed"
-},
-{
-"id": "cabba",
-"nome": "Cabba",
-"modelo": "cabba"
-},
-{
-"id": "cabbassj",
-"nome": "Cabbassj",
-"modelo": "cabba"
-},
-{
-"id": "zamasu_fused",
-"nome": "Zamasu Fused",
-"modelo": "zamasu_fused"
-},
-{
-"id": "goku_ssj",
-"nome": "Goku Super Saiyajin",
-"modelo": "dbczed"
-},
-{
-"id": "goku_god",
-"nome": "Goku God",
-"modelo": "dbczed"
-},
-{
-"id": "goku_blue",
-"nome": "Goku Blue",
-"modelo": "dbczed"
-},
-{
-"id": "vegeta2_ssj",
-"nome": "Vegeta2 Ssj",
-"modelo": "dbczed"
-},
-{
-"id": "vegeta2_god",
-"nome": "Vegeta2 God",
-"modelo": "dbczed"
-},
-{
-"id": "vegeta2_blue",
-"nome": "Vegeta2 Blue",
-"modelo": "dbczed"
-},
-{
-"id": "gohan1_ssj",
-"nome": "Gohan1 Ssj",
-"modelo": "dbczed"
-},
-{
-"id": "gohan2",
-"nome": "Gohan",
-"modelo": "dbczed"
-},
-{
-"id": "gohan2_ssj",
-"nome": "Gohan Super Saiyajin",
-"modelo": "dbczed"
-},
-{
-"id": "trunks1_ssj",
-"nome": "Trunks Super Saiyajin",
-"modelo": "dbczed"
-},
-{
-"id": "trunks2",
-"nome": "Trunks",
-"modelo": "dbczed"
-},
-{
-"id": "trunks2_ssj",
-"nome": "Trunks2 Ssj",
-"modelo": "dbczed"
-},
-{
-"id": "angel_awamo",
-"nome": "Angel Awamo",
-"modelo": "angelawamo"
-},
-{
-"id": "angel_martinu",
-"nome": "Angel Martinu",
-"modelo": "angelmartinu"
-},
-{
-"id": "god_heles",
-"nome": "God Heles",
-"modelo": "godheles"
-},
-{
-"id": "god_iwan",
-"nome": "God Iwan",
-"modelo": "godiwan"
-},
-{
-"id": "god_mosco",
-"nome": "God Mosco",
-"modelo": "godmosco"
-},
-{
-"id": "god_sidra",
-"nome": "God Sidra",
-"modelo": "godsidra"
-},
-{
-"id": "brianne",
-"nome": "Brianne",
-"modelo": "brianne"
-},
-{
-"id": "jiren",
-"nome": "Jiren",
-"modelo": "jiren"
-},
-{
-"id": "jiren_full_power",
-"nome": "Jiren Full Power",
-"modelo": "jiren_full_power"
-},
-{
-"id": "toppo",
-"nome": "Toppo",
-"modelo": "toppo"
-},
-{
-"id": "toppo_god",
-"nome": "Toppo God",
-"modelo": "toppo_god"
-},
-{
-"id": "aniraza",
-"nome": "Aniraza",
-"modelo": "aniraza"
-},
-{
-"id": "biarra",
-"nome": "Biarra",
-"modelo": "biarra"
-},
-{
-"id": "dercori",
-"nome": "Dercori",
-"modelo": "dercori"
-},
-{
-"id": "ganos_true_form",
-"nome": "Ganos True Form",
-"modelo": "ganos2"
-},
-{
-"id": "majora",
-"nome": "Majora",
-"modelo": "majora"
-},
-{
-"id": "murichim",
-"nome": "Murichim",
-"modelo": "murichim"
-},
-{
-"id": "napapa",
-"nome": "Napapa",
-"modelo": "napapa"
-},
-{
-"id": "narirama",
-"nome": "Narirama",
-"modelo": "narirama"
-},
-{
-"id": "rylibeu",
-"nome": "Rylibeu",
-"modelo": "rylibeu"
-},
-{
-"id": "borareta",
-"nome": "Borareta",
-"modelo": "borareta"
-},
-{
-"id": "koichiarator",
-"nome": "Koichiarator",
-"modelo": "koichiarator"
-},
-{
-"id": "koitsukai",
-"nome": "Koitsukai",
-"modelo": "koitsukai"
-},
-{
-"id": "panchia",
-"nome": "Panchia",
-"modelo": "panchia"
-},
-{
-"id": "katopesla",
-"nome": "Katopesla",
-"modelo": "katopesla"
-},
-{
-"id": "katopesla_b",
-"nome": "Katopesla B",
-"modelo": "katopesla"
-},
-{
-"id": "katopesla_s",
-"nome": "Katopesla S",
-"modelo": "katopesla"
-},
-{
-"id": "katopesla_u",
-"nome": "Katopesla U",
-"modelo": "katopesla"
-},
-{
-"id": "dbsbroly1",
-"nome": "Dbsbroly1",
-"modelo": "dbsbrolynormal"
-},
-{
-"id": "dbsbroly2",
-"nome": "Dbsbroly2",
-"modelo": "dbsbrolynormal"
-},
-{
-"id": "dbsbroly3",
-"nome": "Dbsbroly3",
-"modelo": "dbsbrolynormal"
-},
-{
-"id": "dbsbroly4",
-"nome": "Dbsbroly4",
-"modelo": "dbsbrolynormal"
-},
-{
-"id": "dbsbrolybuff",
-"nome": "Dbsbrolybuff",
-"modelo": "dbsbrolybuff"
-},
-{
-"id": "dbsbrolybuffssj",
-"nome": "Dbsbrolybuffssj",
-"modelo": "dbsbrolybuff"
-},
-{
-"id": "dbsbrolylegendary",
-"nome": "Dbsbrolylegendary",
-"modelo": "dbsbrolylegendary"
-},
-{
-"id": "dbsparagus",
-"nome": "Dbsparagus",
-"modelo": "dbsparagus"
-},
-{
-"id": "fortuneteller_baba",
-"nome": "Fortuneteller Baba",
-"modelo": "fortunetellerbaba"
-},
-{
-"id": "bandages_the_ummy",
-"nome": "Bandages The ,Ummy",
-"modelo": "mummy"
-},
-{
-"id": "cymbal",
-"nome": "Cymbal",
-"modelo": "cymbal"
-},
-{
-"id": "drum",
-"nome": "Drum",
-"modelo": "drum"
-},
-{
-"id": "king_piccolo_old",
-"nome": "King Piccolo Old",
-"modelo": "kingpiccolo"
-},
-{
-"id": "king_piccolo_young",
-"nome": "King Piccolo Young",
-"modelo": "kingpiccolo2"
-},
-{
-"id": "tambourine",
-"nome": "Tambourine",
-"modelo": "tambourine"
-},
-{
-"id": "master_roshi_max_power",
-"nome": "Master Roshi Max Power",
-"modelo": "masterroshi2"
-},
-{
-"id": "bear_thief",
-"nome": "Bear Thief",
-"modelo": "bearthief"
-},
-{
-"id": "tiger_bandit",
-"nome": "Tiger Bandit",
-"modelo": "tigerbandit"
-},
-{
-"id": "mai_mecha",
-"nome": "Mai Mecha",
-"modelo": "maimecha"
-},
-{
-"id": "pilaf_mecha",
-"nome": "Pilaf Mecha",
-"modelo": "pilafmecha"
-},
-{
-"id": "shu_mecha",
-"nome": "Shu Mecha",
-"modelo": "shumecha"
-},
-{
-"id": "pilaf_combined_mecha",
-"nome": "Pilaf Combined Mecha",
-"modelo": "pilafmechacombined"
-},
-{
-"id": "bacterian",
-"nome": "Bacterian",
-"modelo": "bacterian"
-},
-{
-"id": "giran",
-"nome": "Giran",
-"modelo": "giran"
-},
-{
-"id": "jackie_chun_max_power",
-"nome": "Jackie Chun Max Power",
-"modelo": "jackiechun2"
-},
-{
-"id": "pamput",
-"nome": "Pamput",
-"modelo": "pamput"
-},
-{
-"id": "android_8",
-"nome": "Android 8",
-"modelo": "android8"
-},
-{
-"id": "buyon",
-"nome": "Buyon",
-"modelo": "buyon"
-},
-{
-"id": "major_metallitron",
-"nome": "Major Metallitron",
-"modelo": "majormetallitron"
-},
-{
-"id": "major_metallitron2",
-"nome": "Major Metallitron2",
-"modelo": "majormetallitron"
-},
-{
-"id": "major_metallitron3",
-"nome": "Major Metallitron3",
-"modelo": "majormetallitron"
-},
-{
-"id": "bora",
-"nome": "Bora",
-"modelo": "bora"
-},
-{
-"id": "officer_black_mecha",
-"nome": "Officer Black Mecha",
-"modelo": "officerblack2"
-}
+ {
+  "id":"namekfrog",
+  "nome":"Sapo de Namekusei",
+  "modelo":"frog"
+ },
+ {
+  "id":"saibaiman",
+  "nome":"Saibaman",
+  "modelo":"saibaiman"
+ },
+ {
+  "id":"angel_camparri",
+  "nome":"Angel Camparri",
+  "modelo":"angelcamparri"
+ },
+ {
+  "id":"angel_cognac",
+  "nome":"Angel Cognac",
+  "modelo":"angelcognac"
+ },
+ {
+  "id":"angel_cukatail",
+  "nome":"Angel Cukatail",
+  "modelo":"angelcukatail"
+ },
+ {
+  "id":"angel_korn",
+  "nome":"Angel Korn",
+  "modelo":"angelkorn"
+ },
+ {
+  "id":"angel_kusu",
+  "nome":"Angel Kusu",
+  "modelo":"angelkusu"
+ },
+ {
+  "id":"angel_marcarita",
+  "nome":"Angel Marcarita",
+  "modelo":"angelmarcarita"
+ },
+ {
+  "id":"angel_mohito",
+  "nome":"Angel Mohito",
+  "modelo":"angelmohito"
+ },
+ {
+  "id":"angel_sour",
+  "nome":"Angel Sour",
+  "modelo":"angelsour"
+ },
+ {
+  "id":"basil",
+  "nome":"Basil",
+  "modelo":"basil"
+ },
+ {
+  "id":"beerus",
+  "nome":"Beerus",
+  "modelo":"beerus"
+ },
+ {
+  "id":"beerus_monaka",
+  "nome":"Beerus Monaka",
+  "modelo":"beerusmonaka"
+ },
+ {
+  "id":"beerus_monaka2",
+  "nome":"Beerus Monaka2",
+  "modelo":"beerusmonaka2"
+ },
+ {
+  "id":"beerus_monaka3",
+  "nome":"Beerus Monaka3",
+  "modelo":"beerusmonaka3"
+ },
+ {
+  "id":"bergamo",
+  "nome":"Bergamo",
+  "modelo":"bergamo"
+ },
+ {
+  "id":"berryblue",
+  "nome":"Berryblue",
+  "modelo":"berryblue"
+ },
+ {
+  "id":"caulifla",
+  "nome":"Caulifla",
+  "modelo":"caulifla"
+ },
+ {
+  "id":"caulifla_ssj",
+  "nome":"Caulifla Ssj",
+  "modelo":"cauliflassj"
+ },
+ {
+  "id":"champa",
+  "nome":"Champa",
+  "modelo":"champa"
+ },
+ {
+  "id":"cheelai1",
+  "nome":"Cheelai1",
+  "modelo":"cheelai"
+ },
+ {
+  "id":"cheelai2",
+  "nome":"Cheelai2",
+  "modelo":"cheelai"
+ },
+ {
+  "id":"chiaotzu_a",
+  "nome":"Chaos",
+  "modelo":"chiaotzu"
+ },
+ {
+  "id":"chiaotzu_b",
+  "nome":"Chiaotzu B",
+  "modelo":"chiaotzu"
+ },
+ {
+  "id":"chiaotzu_buusaga",
+  "nome":"Chiaotzu Buusaga",
+  "modelo":"chiaotzu2"
+ },
+ {
+  "id":"chiaotzu_super",
+  "nome":"Chiaotzu Super",
+  "modelo":"chiaotzu"
+ },
+ {
+  "id":"cocotte",
+  "nome":"Cocotte",
+  "modelo":"cocotte"
+ },
+ {
+  "id":"colonel_silver",
+  "nome":"Colonel Silver",
+  "modelo":"colonelsilver"
+ },
+ {
+  "id":"colonel_violet",
+  "nome":"Colonel Violet",
+  "modelo":"colonelviolet"
+ },
+ {
+  "id":"commander_red",
+  "nome":"Commander Red",
+  "modelo":"commanderred"
+ },
+ {
+  "id":"dbsparagusold",
+  "nome":"Dbsparagusold",
+  "modelo":"dbsparagus2"
+ },
+ {
+  "id":"dyspo",
+  "nome":"Dyspo",
+  "modelo":"dyspo"
+ },
+ {
+  "id":"evilmajinbuu",
+  "nome":"Majin Buu Maligno",
+  "modelo":"buuevil"
+ },
+ {
+  "id":"fangs_the_vampire",
+  "nome":"Fangs The Vampire",
+  "modelo":"vampire"
+ },
+ {
+  "id":"ganos",
+  "nome":"Ganos",
+  "modelo":"ganos"
+ },
+ {
+  "id":"general_blue",
+  "nome":"General Blue",
+  "modelo":"generalblue"
+ },
+ {
+  "id":"general_blue2",
+  "nome":"General Blue2",
+  "modelo":"generalblue"
+ },
+ {
+  "id":"general_white",
+  "nome":"General White",
+  "modelo":"generalwhite"
+ },
+ {
+  "id":"general_white2",
+  "nome":"General White2",
+  "modelo":"generalwhite"
+ },
+ {
+  "id":"god_arak",
+  "nome":"God Arak",
+  "modelo":"godarak"
+ },
+ {
+  "id":"god_belmod",
+  "nome":"God Belmod",
+  "modelo":"godbelmod"
+ },
+ {
+  "id":"god_giin",
+  "nome":"God Giin",
+  "modelo":"godgiin"
+ },
+ {
+  "id":"god_liquiir",
+  "nome":"God Liquiir",
+  "modelo":"godliquiir"
+ },
+ {
+  "id":"god_quitela",
+  "nome":"God Quitela",
+  "modelo":"godquitela"
+ },
+ {
+  "id":"god_rumsshi",
+  "nome":"God Rumsshi",
+  "modelo":"godrumsshi"
+ },
+ {
+  "id":"grandpa_gohan",
+  "nome":"Grandpa Gohan",
+  "modelo":"grandpagohan"
+ },
+ {
+  "id":"grandpa_gohan_masked",
+  "nome":"Grandpa Gohan Masked",
+  "modelo":"grandpagohan"
+ },
+ {
+  "id":"hell01",
+  "nome":"Ogro do Inferno",
+  "modelo":"npcnormal"
+ },
+ {
+  "id":"hell02",
+  "nome":"Ogro do Inferno",
+  "modelo":"npcnormal"
+ },
+ {
+  "id":"hit",
+  "nome":"Hit",
+  "modelo":"hit"
+ },
+ {
+  "id":"hop",
+  "nome":"Hop",
+  "modelo":"hop"
+ },
+ {
+  "id":"jackie_chun",
+  "nome":"Jackie Chun",
+  "modelo":"jackiechun"
+ },
+ {
+  "id":"jackie_chun_no_shirt",
+  "nome":"Jackie Chun No Shirt",
+  "modelo":"jackiechun3"
+ },
+ {
+  "id":"kahseral",
+  "nome":"Kahseral",
+  "modelo":"kahseral"
+ },
+ {
+  "id":"kaionorthold",
+  "nome":"Kaionorthold"
+ },
+ {
+  "id":"kakunsa",
+  "nome":"Kakunsa",
+  "modelo":"kakunsa"
+ },
+ {
+  "id":"kale",
+  "nome":"Kale",
+  "modelo":"kale"
+ },
+ {
+  "id":"kale_ssj",
+  "nome":"Kale Ssj",
+  "modelo":"kalessj"
+ },
+ {
+  "id":"kami",
+  "nome":"Kami Sama",
+  "modelo":"npcnormal"
+ },
+ {
+  "id":"karin",
+  "nome":"Karin",
+  "modelo":"karin"
+ },
+ {
+  "id":"kefla",
+  "nome":"Kefla",
+  "modelo":"kefla"
+ },
+ {
+  "id":"kefla_ssj",
+  "nome":"Kefla Ssj",
+  "modelo":"keflassj"
+ },
+ {
+  "id":"kidmajinbuu",
+  "nome":"Kid Buu",
+  "modelo":"buukid"
+ },
+ {
+  "id":"king_chappa",
+  "nome":"King Chappa",
+  "modelo":"kingchappa"
+ },
+ {
+  "id":"krillin",
+  "nome":"Kuririn",
+  "modelo":"krillin"
+ },
+ {
+  "id":"kunshi",
+  "nome":"Kunshi",
+  "modelo":"kunshi"
+ },
+ {
+  "id":"launch_bad",
+  "nome":"Launch Bad",
+  "modelo":"launch"
+ },
+ {
+  "id":"launch_good",
+  "nome":"Launch Good",
+  "modelo":"launch"
+ },
+ {
+  "id":"lavender",
+  "nome":"Lavender",
+  "modelo":"lavender"
+ },
+ {
+  "id":"lemo",
+  "nome":"Lemo",
+  "modelo":"lemo"
+ },
+ {
+  "id":"mai",
+  "nome":"Mai",
+  "modelo":"mai"
+ },
+ {
+  "id":"manwolf",
+  "nome":"Manwolf",
+  "modelo":"manwolf"
+ },
+ {
+  "id":"master_roshi",
+  "nome":"Master Roshi",
+  "modelo":"masterroshi"
+ },
+ {
+  "id":"master_roshi_no_shirt",
+  "nome":"Master Roshi No Shirt",
+  "modelo":"masterroshi3"
+ },
+ {
+  "id":"master_shen",
+  "nome":"Master Shen",
+  "modelo":"mastershen"
+ },
+ {
+  "id":"mercenary_tao",
+  "nome":"Mercenary Tao",
+  "modelo":"mercenarytao"
+ },
+ {
+  "id":"mercenary_tao_cyborg_a",
+  "nome":"Mercenary Tao Cyborg A",
+  "modelo":"mercenarytao2"
+ },
+ {
+  "id":"mercenary_tao_cyborg_b",
+  "nome":"Mercenary Tao Cyborg B",
+  "modelo":"mercenarytao2"
+ },
+ {
+  "id":"monaka",
+  "nome":"Monaka",
+  "modelo":"monaka"
+ },
+ {
+  "id":"nam",
+  "nome":"Nam",
+  "modelo":"nam"
+ },
+ {
+  "id":"namek01",
+  "nome":"Namek01",
+  "modelo":"npcnormal"
+ },
+ {
+  "id":"namek02",
+  "nome":"Namek02",
+  "modelo":"npcnormal"
+ },
+ {
+  "id":"namek03",
+  "nome":"Namek03"
+ },
+ {
+  "id":"namek04",
+  "nome":"Namek04"
+ },
+ {
+  "id":"ninja_murasaki",
+  "nome":"Ninja Murasaki",
+  "modelo":"ninjamurasaki"
+ },
+ {
+  "id":"obni",
+  "nome":"Obni",
+  "modelo":"obni"
+ },
+ {
+  "id":"office_ogre_a",
+  "nome":"Office Ogre A",
+  "modelo":"officeogre"
+ },
+ {
+  "id":"office_ogre_b",
+  "nome":"Office Ogre B",
+  "modelo":"officeogre"
+ },
+ {
+  "id":"office_ogre_c",
+  "nome":"Office Ogre C",
+  "modelo":"officeogre"
+ },
+ {
+  "id":"office_ogre_d",
+  "nome":"Office Ogre D",
+  "modelo":"officeogre2"
+ },
+ {
+  "id":"office_ogre_e",
+  "nome":"Office Ogre E",
+  "modelo":"officeogre2"
+ },
+ {
+  "id":"officer_black_a",
+  "nome":"Officer Black A",
+  "modelo":"officerblack"
+ },
+ {
+  "id":"officer_black_b",
+  "nome":"Officer Black B",
+  "modelo":"officerblack"
+ },
+ {
+  "id":"oolong",
+  "nome":"Oolong",
+  "modelo":"oolong"
+ },
+ {
+  "id":"paparoni",
+  "nome":"Paparoni",
+  "modelo":"paparoni"
+ },
+ {
+  "id":"piano",
+  "nome":"Piano",
+  "modelo":"piano"
+ },
+ {
+  "id":"pilaf",
+  "nome":"Pilaf",
+  "modelo":"pilaf"
+ },
+ {
+  "id":"puar",
+  "nome":"Puar",
+  "modelo":"puar"
+ },
+ {
+  "id":"redribbon_soldier",
+  "nome":"Redribbon Soldier",
+  "modelo":"redribbonsoldiergunner"
+ },
+ {
+  "id":"redribbon_soldier2",
+  "nome":"Redribbon Soldier2",
+  "modelo":"redribbonsoldiergunner"
+ },
+ {
+  "id":"redribbon_soldier3",
+  "nome":"Redribbon Soldier3",
+  "modelo":"redribbonsoldierbazooka"
+ },
+ {
+  "id":"redribbon_soldierb",
+  "nome":"Redribbon Soldierb",
+  "modelo":"redribbonsoldiergunner"
+ },
+ {
+  "id":"redribbon_soldierb2",
+  "nome":"Redribbon Soldierb2",
+  "modelo":"redribbonsoldiergunner"
+ },
+ {
+  "id":"redribbon_soldierb3",
+  "nome":"Redribbon Soldierb3",
+  "modelo":"redribbonsoldierbazooka"
+ },
+ {
+  "id":"roasie",
+  "nome":"Roasie",
+  "modelo":"roasie"
+ },
+ {
+  "id":"roshi",
+  "nome":"Roshi"
+ },
+ {
+  "id":"roshi_super",
+  "nome":"Mestre Kame",
+  "modelo":"roshi_super"
+ },
+ {
+  "id":"roshishell",
+  "nome":"Roshishell",
+  "modelo":"roshi_1"
+ },
+ {
+  "id":"saiyan01",
+  "nome":"Guerreiro Saiyajin",
+  "modelo":"npcnormal"
+ },
+ {
+  "id":"saiyan02",
+  "nome":"Guerreiro Saiyajin",
+  "modelo":"npcnormal"
+ },
+ {
+  "id":"shisami",
+  "nome":"Shisami",
+  "modelo":"shisami"
+ },
+ {
+  "id":"shosa",
+  "nome":"Shosa",
+  "modelo":"shosa"
+ },
+ {
+  "id":"shu",
+  "nome":"Shu",
+  "modelo":"shu"
+ },
+ {
+  "id":"sorbet",
+  "nome":"Sorbet",
+  "modelo":"sorbet"
+ },
+ {
+  "id":"sorrel",
+  "nome":"Sorrel",
+  "modelo":"sorrel"
+ },
+ {
+  "id":"spike_the_devil",
+  "nome":"Spike The Devil",
+  "modelo":"devil"
+ },
+ {
+  "id":"spirit",
+  "nome":"Spirit",
+  "modelo":"spirit"
+ },
+ {
+  "id":"supermajinbuu",
+  "nome":"Super Buu",
+  "modelo":"buusuper"
+ },
+ {
+  "id":"supermajinbuu_buffed",
+  "nome":"Super Buu Musculoso",
+  "modelo":"buusuper_buffed"
+ },
+ {
+  "id":"supermajinbuu_fusion",
+  "nome":"Supermajinbuu Fusion",
+  "modelo":"buusuper_fusion"
+ },
+ {
+  "id":"supermajinbuu_ultimate",
+  "nome":"Supermajinbuu Ultimate",
+  "modelo":"buusuper_ultimate"
+ },
+ {
+  "id":"tagoma",
+  "nome":"Tagoma",
+  "modelo":"tagoma"
+ },
+ {
+  "id":"tien_shinhan",
+  "nome":"Tenshinhan",
+  "modelo":"tien"
+ },
+ {
+  "id":"tien_shinhan2",
+  "nome":"Tien Shinhan2",
+  "modelo":"tien"
+ },
+ {
+  "id":"tien_shinhan3",
+  "nome":"Tien Shinhan3",
+  "modelo":"tien"
+ },
+ {
+  "id":"tien_shinhan_buusaga_a",
+  "nome":"Tien Shinhan Buusaga A",
+  "modelo":"tien2"
+ },
+ {
+  "id":"tien_shinhan_buusaga_b",
+  "nome":"Tien Shinhan Buusaga B",
+  "modelo":"tien2"
+ },
+ {
+  "id":"tien_shinhan_d",
+  "nome":"Tien Shinhan D",
+  "modelo":"tien"
+ },
+ {
+  "id":"tien_shinhan_super",
+  "nome":"Tien Shinhan Super",
+  "modelo":"tien"
+ },
+ {
+  "id":"tournament_announcer",
+  "nome":"Tournament Announcer",
+  "modelo":"tournamentannouncer"
+ },
+ {
+  "id":"upa",
+  "nome":"Upa",
+  "modelo":"upa"
+ },
+ {
+  "id":"vados",
+  "nome":"Vados",
+  "modelo":"vados"
+ },
+ {
+  "id":"whis",
+  "nome":"Whis",
+  "modelo":"whis"
+ },
+ {
+  "id":"yajirobe",
+  "nome":"Yajirobe",
+  "modelo":"yajirobe"
+ },
+ {
+  "id":"yamcha1",
+  "nome":"Yamcha",
+  "modelo":"yamcha"
+ },
+ {
+  "id":"yamcha2",
+  "nome":"Yamcha2",
+  "modelo":"yamcha2"
+ },
+ {
+  "id":"yamcha3",
+  "nome":"Yamcha3",
+  "modelo":"yamcha2"
+ },
+ {
+  "id":"yamcha4",
+  "nome":"Yamcha4",
+  "modelo":"yamcha2"
+ },
+ {
+  "id":"yamcha5",
+  "nome":"Yamcha5",
+  "modelo":"yamcha"
+ },
+ {
+  "id":"zamasu",
+  "nome":"Zamasu",
+  "modelo":"zamasu"
+ },
+ {
+  "id":"zamasu_fused2",
+  "nome":"Zamasu Fused2",
+  "modelo":"zamasu_fused2"
+ },
+ {
+  "id":"zeno",
+  "nome":"Zeno",
+  "modelo":"zeno"
+ },
+ {
+  "id":"dragon",
+  "nome":"Dragon",
+  "modelo":"dragon"
+ },
+ {
+  "id":"enma",
+  "nome":"Enma",
+  "modelo":"enma"
+ },
+ {
+  "id":"kaionorth",
+  "nome":"Kaionorth",
+  "modelo":"kaio"
+ },
+ {
+  "id":"cell3",
+  "nome":"Cell Perfeito",
+  "modelo":"raditz"
+ },
+ {
+  "id":"goku",
+  "nome":"Goku",
+  "modelo":"dbczed"
+ },
+ {
+  "id":"gohan1",
+  "nome":"Gohan",
+  "modelo":"dbczed"
+ },
+ {
+  "id":"trunks1",
+  "nome":"Trunks",
+  "modelo":"dbczed"
+ },
+ {
+  "id":"freeza5",
+  "nome":"Freeza Forma Final",
+  "modelo":"fr4"
+ },
+ {
+  "id":"jin",
+  "nome":"Jin",
+  "modelo":"dbczed"
+ },
+ {
+  "id":"guru",
+  "nome":"Patriarca",
+  "modelo":"guru"
+ },
+ {
+  "id":"raditz",
+  "nome":"Raditz",
+  "modelo":"raditz"
+ },
+ {
+  "id":"nappa",
+  "nome":"Nappa",
+  "modelo":"raditz"
+ },
+ {
+  "id":"vegeta",
+  "nome":"Vegeta",
+  "modelo":"vegeta"
+ },
+ {
+  "id":"paozusaurus",
+  "nome":"Paozusaurus",
+  "modelo":"dino01"
+ },
+ {
+  "id":"dino02-1",
+  "nome":"Dino02-1",
+  "modelo":"dino02"
+ },
+ {
+  "id":"dino03",
+  "nome":"Dino03",
+  "modelo":"dino03"
+ },
+ {
+  "id":"sabertooth",
+  "nome":"Sabertooth",
+  "modelo":"sabertooth"
+ },
+ {
+  "id":"cui",
+  "nome":"Cui",
+  "modelo":"raditz"
+ },
+ {
+  "id":"dodoria",
+  "nome":"Dodoria",
+  "modelo":"raditz"
+ },
+ {
+  "id":"zarbon",
+  "nome":"Zarbon",
+  "modelo":"raditz"
+ },
+ {
+  "id":"guldo",
+  "nome":"Guldo",
+  "modelo":"raditz_0.6"
+ },
+ {
+  "id":"recoome",
+  "nome":"Recoome",
+  "modelo":"raditz"
+ },
+ {
+  "id":"burter",
+  "nome":"Burter",
+  "modelo":"raditz"
+ },
+ {
+  "id":"jeice",
+  "nome":"Jeice",
+  "modelo":"raditz"
+ },
+ {
+  "id":"ginyu",
+  "nome":"Capitão Ginyu",
+  "modelo":"raditz"
+ },
+ {
+  "id":"soldier2",
+  "nome":"Soldado do Freeza",
+  "modelo":"raditz"
+ },
+ {
+  "id":"soldier1",
+  "nome":"Soldado do Freeza",
+  "modelo":"raditz"
+ },
+ {
+  "id":"soldier3",
+  "nome":"Soldado do Freeza",
+  "modelo":"raditz"
+ },
+ {
+  "id":"freeza1",
+  "nome":"Freeza",
+  "modelo":"raditz"
+ },
+ {
+  "id":"freeza2",
+  "nome":"Freeza 2ª Forma",
+  "modelo":"raditz_1.25"
+ },
+ {
+  "id":"freeza3",
+  "nome":"Freeza 3ª Forma",
+  "modelo":"raditz_1.25"
+ },
+ {
+  "id":"freeza6",
+  "nome":"Freeza 100%",
+  "modelo":"fr6"
+ },
+ {
+  "id":"puipui",
+  "nome":"Pui Pui",
+  "modelo":"raditz"
+ },
+ {
+  "id":"yakon",
+  "nome":"Yakon",
+  "modelo":"yakon_2"
+ },
+ {
+  "id":"darbura",
+  "nome":"Dabura",
+  "modelo":"raditz"
+ },
+ {
+  "id":"fatmajinbuu",
+  "nome":"Majin Buu",
+  "modelo":"buufat"
+ },
+ {
+  "id":"babidi",
+  "nome":"Babidi",
+  "modelo":"babidi"
+ },
+ {
+  "id":"kcold",
+  "nome":"King Cold",
+  "modelo":"raditz_2"
+ },
+ {
+  "id":"freezam",
+  "nome":"Freeza Mecânico",
+  "modelo":"fr4"
+ },
+ {
+  "id":"c16",
+  "nome":"Androide 16",
+  "modelo":"raditz"
+ },
+ {
+  "id":"c17",
+  "nome":"Androide 17",
+  "modelo":"raditz"
+ },
+ {
+  "id":"c18",
+  "nome":"Androide 18",
+  "modelo":"raditz"
+ },
+ {
+  "id":"c19",
+  "nome":"Androide 19",
+  "modelo":"raditz"
+ },
+ {
+  "id":"c20",
+  "nome":"Androide 20",
+  "modelo":"raditz"
+ },
+ {
+  "id":"cell1",
+  "nome":"Cell Imperfeito",
+  "modelo":"raditz"
+ },
+ {
+  "id":"cell2",
+  "nome":"Cell Semiperfeito",
+  "modelo":"raditz"
+ },
+ {
+  "id":"piccolo1",
+  "nome":"Piccolo",
+  "modelo":"raditz"
+ },
+ {
+  "id":"vegeta2",
+  "nome":"Vegeta",
+  "modelo":"dbczed"
+ },
+ {
+  "id":"freeza7",
+  "nome":"Freeza Dourado",
+  "modelo":"fr4"
+ },
+ {
+  "id":"zarbon2",
+  "nome":"Zarbon Transformado",
+  "modelo":"raditz"
+ },
+ {
+  "id":"celljr",
+  "nome":"Cell Jr.",
+  "modelo":"raditz2"
+ },
+ {
+  "id":"supermajinbuu_piccolo",
+  "nome":"Supermajinbuu Piccolo",
+  "modelo":"buusuper_piccolo"
+ },
+ {
+  "id":"botamo",
+  "nome":"Botamo",
+  "modelo":"botamo"
+ },
+ {
+  "id":"frost1",
+  "nome":"Frost1",
+  "modelo":"raditz"
+ },
+ {
+  "id":"frost2",
+  "nome":"Frost2",
+  "modelo":"raditz_1.25"
+ },
+ {
+  "id":"frost3",
+  "nome":"Frost3",
+  "modelo":"raditz_1.25"
+ },
+ {
+  "id":"frost5",
+  "nome":"Frost5",
+  "modelo":"fr4"
+ },
+ {
+  "id":"frost6",
+  "nome":"Frost6",
+  "modelo":"fr6"
+ },
+ {
+  "id":"magetta",
+  "nome":"Magetta",
+  "modelo":"magetta"
+ },
+ {
+  "id":"gokublack",
+  "nome":"Goku Black",
+  "modelo":"dbczed"
+ },
+ {
+  "id":"gokublackrose",
+  "nome":"Goku Black Rosé",
+  "modelo":"dbczed"
+ },
+ {
+  "id":"vegetacopy",
+  "nome":"Vegetacopy",
+  "modelo":"dbczed"
+ },
+ {
+  "id":"vegetacopyblue",
+  "nome":"Vegetacopyblue",
+  "modelo":"dbczed"
+ },
+ {
+  "id":"cabba",
+  "nome":"Cabba",
+  "modelo":"cabba"
+ },
+ {
+  "id":"cabbassj",
+  "nome":"Cabbassj",
+  "modelo":"cabba"
+ },
+ {
+  "id":"zamasu_fused",
+  "nome":"Zamasu Fused",
+  "modelo":"zamasu_fused"
+ },
+ {
+  "id":"goku_ssj",
+  "nome":"Goku Super Saiyajin",
+  "modelo":"dbczed"
+ },
+ {
+  "id":"goku_god",
+  "nome":"Goku God",
+  "modelo":"dbczed"
+ },
+ {
+  "id":"goku_blue",
+  "nome":"Goku Blue",
+  "modelo":"dbczed"
+ },
+ {
+  "id":"vegeta2_ssj",
+  "nome":"Vegeta2 Ssj",
+  "modelo":"dbczed"
+ },
+ {
+  "id":"vegeta2_god",
+  "nome":"Vegeta2 God",
+  "modelo":"dbczed"
+ },
+ {
+  "id":"vegeta2_blue",
+  "nome":"Vegeta2 Blue",
+  "modelo":"dbczed"
+ },
+ {
+  "id":"gohan1_ssj",
+  "nome":"Gohan1 Ssj",
+  "modelo":"dbczed"
+ },
+ {
+  "id":"gohan2",
+  "nome":"Gohan",
+  "modelo":"dbczed"
+ },
+ {
+  "id":"gohan2_ssj",
+  "nome":"Gohan Super Saiyajin",
+  "modelo":"dbczed"
+ },
+ {
+  "id":"trunks1_ssj",
+  "nome":"Trunks Super Saiyajin",
+  "modelo":"dbczed"
+ },
+ {
+  "id":"trunks2",
+  "nome":"Trunks",
+  "modelo":"dbczed"
+ },
+ {
+  "id":"trunks2_ssj",
+  "nome":"Trunks2 Ssj",
+  "modelo":"dbczed"
+ },
+ {
+  "id":"angel_awamo",
+  "nome":"Angel Awamo",
+  "modelo":"angelawamo"
+ },
+ {
+  "id":"angel_martinu",
+  "nome":"Angel Martinu",
+  "modelo":"angelmartinu"
+ },
+ {
+  "id":"god_heles",
+  "nome":"God Heles",
+  "modelo":"godheles"
+ },
+ {
+  "id":"god_iwan",
+  "nome":"God Iwan",
+  "modelo":"godiwan"
+ },
+ {
+  "id":"god_mosco",
+  "nome":"God Mosco",
+  "modelo":"godmosco"
+ },
+ {
+  "id":"god_sidra",
+  "nome":"God Sidra",
+  "modelo":"godsidra"
+ },
+ {
+  "id":"brianne",
+  "nome":"Brianne",
+  "modelo":"brianne"
+ },
+ {
+  "id":"jiren",
+  "nome":"Jiren",
+  "modelo":"jiren"
+ },
+ {
+  "id":"jiren_full_power",
+  "nome":"Jiren Full Power",
+  "modelo":"jiren_full_power"
+ },
+ {
+  "id":"toppo",
+  "nome":"Toppo",
+  "modelo":"toppo"
+ },
+ {
+  "id":"toppo_god",
+  "nome":"Toppo God",
+  "modelo":"toppo_god"
+ },
+ {
+  "id":"aniraza",
+  "nome":"Aniraza",
+  "modelo":"aniraza"
+ },
+ {
+  "id":"biarra",
+  "nome":"Biarra",
+  "modelo":"biarra"
+ },
+ {
+  "id":"dercori",
+  "nome":"Dercori",
+  "modelo":"dercori"
+ },
+ {
+  "id":"ganos_true_form",
+  "nome":"Ganos True Form",
+  "modelo":"ganos2"
+ },
+ {
+  "id":"majora",
+  "nome":"Majora",
+  "modelo":"majora"
+ },
+ {
+  "id":"murichim",
+  "nome":"Murichim",
+  "modelo":"murichim"
+ },
+ {
+  "id":"napapa",
+  "nome":"Napapa",
+  "modelo":"napapa"
+ },
+ {
+  "id":"narirama",
+  "nome":"Narirama",
+  "modelo":"narirama"
+ },
+ {
+  "id":"rylibeu",
+  "nome":"Rylibeu",
+  "modelo":"rylibeu"
+ },
+ {
+  "id":"borareta",
+  "nome":"Borareta",
+  "modelo":"borareta"
+ },
+ {
+  "id":"koichiarator",
+  "nome":"Koichiarator",
+  "modelo":"koichiarator"
+ },
+ {
+  "id":"koitsukai",
+  "nome":"Koitsukai",
+  "modelo":"koitsukai"
+ },
+ {
+  "id":"panchia",
+  "nome":"Panchia",
+  "modelo":"panchia"
+ },
+ {
+  "id":"katopesla",
+  "nome":"Katopesla",
+  "modelo":"katopesla"
+ },
+ {
+  "id":"katopesla_b",
+  "nome":"Katopesla B",
+  "modelo":"katopesla"
+ },
+ {
+  "id":"katopesla_s",
+  "nome":"Katopesla S",
+  "modelo":"katopesla"
+ },
+ {
+  "id":"katopesla_u",
+  "nome":"Katopesla U",
+  "modelo":"katopesla"
+ },
+ {
+  "id":"dbsbroly1",
+  "nome":"Dbsbroly1",
+  "modelo":"dbsbrolynormal"
+ },
+ {
+  "id":"dbsbroly2",
+  "nome":"Dbsbroly2",
+  "modelo":"dbsbrolynormal"
+ },
+ {
+  "id":"dbsbroly3",
+  "nome":"Dbsbroly3",
+  "modelo":"dbsbrolynormal"
+ },
+ {
+  "id":"dbsbroly4",
+  "nome":"Dbsbroly4",
+  "modelo":"dbsbrolynormal"
+ },
+ {
+  "id":"dbsbrolybuff",
+  "nome":"Dbsbrolybuff",
+  "modelo":"dbsbrolybuff"
+ },
+ {
+  "id":"dbsbrolybuffssj",
+  "nome":"Dbsbrolybuffssj",
+  "modelo":"dbsbrolybuff"
+ },
+ {
+  "id":"dbsbrolylegendary",
+  "nome":"Dbsbrolylegendary",
+  "modelo":"dbsbrolylegendary"
+ },
+ {
+  "id":"dbsparagus",
+  "nome":"Dbsparagus",
+  "modelo":"dbsparagus"
+ },
+ {
+  "id":"fortuneteller_baba",
+  "nome":"Fortuneteller Baba",
+  "modelo":"fortunetellerbaba"
+ },
+ {
+  "id":"bandages_the_ummy",
+  "nome":"Bandages The ,Ummy",
+  "modelo":"mummy"
+ },
+ {
+  "id":"cymbal",
+  "nome":"Cymbal",
+  "modelo":"cymbal"
+ },
+ {
+  "id":"drum",
+  "nome":"Drum",
+  "modelo":"drum"
+ },
+ {
+  "id":"king_piccolo_old",
+  "nome":"King Piccolo Old",
+  "modelo":"kingpiccolo"
+ },
+ {
+  "id":"king_piccolo_young",
+  "nome":"King Piccolo Young",
+  "modelo":"kingpiccolo2"
+ },
+ {
+  "id":"tambourine",
+  "nome":"Tambourine",
+  "modelo":"tambourine"
+ },
+ {
+  "id":"master_roshi_max_power",
+  "nome":"Master Roshi Max Power",
+  "modelo":"masterroshi2"
+ },
+ {
+  "id":"bear_thief",
+  "nome":"Bear Thief",
+  "modelo":"bearthief"
+ },
+ {
+  "id":"tiger_bandit",
+  "nome":"Tiger Bandit",
+  "modelo":"tigerbandit"
+ },
+ {
+  "id":"mai_mecha",
+  "nome":"Mai Mecha",
+  "modelo":"maimecha"
+ },
+ {
+  "id":"pilaf_mecha",
+  "nome":"Pilaf Mecha",
+  "modelo":"pilafmecha"
+ },
+ {
+  "id":"shu_mecha",
+  "nome":"Shu Mecha",
+  "modelo":"shumecha"
+ },
+ {
+  "id":"pilaf_combined_mecha",
+  "nome":"Pilaf Combined Mecha",
+  "modelo":"pilafmechacombined"
+ },
+ {
+  "id":"bacterian",
+  "nome":"Bacterian",
+  "modelo":"bacterian"
+ },
+ {
+  "id":"giran",
+  "nome":"Giran",
+  "modelo":"giran"
+ },
+ {
+  "id":"jackie_chun_max_power",
+  "nome":"Jackie Chun Max Power",
+  "modelo":"jackiechun2"
+ },
+ {
+  "id":"pamput",
+  "nome":"Pamput",
+  "modelo":"pamput"
+ },
+ {
+  "id":"android_8",
+  "nome":"Android 8",
+  "modelo":"android8"
+ },
+ {
+  "id":"buyon",
+  "nome":"Buyon",
+  "modelo":"buyon"
+ },
+ {
+  "id":"major_metallitron",
+  "nome":"Major Metallitron",
+  "modelo":"majormetallitron"
+ },
+ {
+  "id":"major_metallitron2",
+  "nome":"Major Metallitron2",
+  "modelo":"majormetallitron"
+ },
+ {
+  "id":"major_metallitron3",
+  "nome":"Major Metallitron3",
+  "modelo":"majormetallitron"
+ },
+ {
+  "id":"bora",
+  "nome":"Bora",
+  "modelo":"bora"
+ },
+ {
+  "id":"officer_black_mecha",
+  "nome":"Officer Black Mecha",
+  "modelo":"officerblack2"
+ },
+ {
+  "id":"piccolo2",
+  "nome":"Piccolo Jr.",
+  "modelo":"raditz"
+ },
+ {
+  "id":"cell4",
+  "nome":"Super Cell Perfeito",
+  "modelo":"raditz"
+ },
+ {
+  "id":"zamasu_fused3",
+  "nome":"Zamasu Fundido",
+  "modelo":"zamasu_fused2"
+ },
+ {
+  "id":"homem_invisivel",
+  "nome":"Homem Invisível",
+  "modelo":"hop"
+ }
 ]

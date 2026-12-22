@@ -21,7 +21,6 @@ import net.minecraft.network.datasync.DataSerializers;
 import net.minecraft.network.datasync.EntityDataManager;
 import net.minecraft.util.DamageSource;
 import net.minecraft.util.SoundEvent;
-import net.minecraft.util.SoundEvents;
 import net.minecraft.world.World;
 import net.minecraftforge.fml.RegistryObject;
 import net.minecraftforge.fml.network.NetworkHooks;
@@ -110,9 +109,11 @@ public class DinoEntity extends CreatureEntity {
         return ok;
     }
 
-    @Override protected SoundEvent getAmbientSound() { return especie == Especie.DENTE_DE_SABRE ? SoundEvents.ENTITY_POLAR_BEAR_WARNING : SoundEvents.ENTITY_RAVAGER_AMBIENT; }
-    @Override protected SoundEvent getHurtSound(DamageSource f) { return especie == Especie.DENTE_DE_SABRE ? SoundEvents.ENTITY_POLAR_BEAR_HURT : SoundEvents.ENTITY_RAVAGER_HURT; }
-    @Override protected SoundEvent getDeathSound() { return especie == Especie.DENTE_DE_SABRE ? SoundEvents.ENTITY_POLAR_BEAR_DEATH : SoundEvents.ENTITY_RAVAGER_DEATH; }
+    private SoundEvent som(String qual) { return com.jinryuu.dragonblockc.ModSons.DINOS.get(especie.id + "." + qual).get(); }
+    @Override protected SoundEvent getAmbientSound() { return som("voz"); }
+    @Override protected SoundEvent getHurtSound(DamageSource f) { return som("dor"); }
+    @Override protected SoundEvent getDeathSound() { return som("morte"); }
+    @Override protected float getSoundVolume() { return especie == Especie.PAOZUSSAURO ? 2.5f : 1.2f; }
     @Override public int getTalkInterval() { return 240; }
 
     @Override

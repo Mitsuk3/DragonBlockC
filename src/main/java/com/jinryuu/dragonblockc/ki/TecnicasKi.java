@@ -11,6 +11,7 @@ import com.jinryuu.dragonblockc.rede.Rede;
 import net.minecraft.entity.LivingEntity;
 import net.minecraft.entity.player.PlayerEntity;
 import net.minecraft.entity.player.ServerPlayerEntity;
+import net.minecraft.nbt.CompoundNBT;
 import net.minecraft.potion.EffectInstance;
 import net.minecraft.potion.Effects;
 import net.minecraft.util.DamageSource;
@@ -62,22 +63,38 @@ public class TecnicasKi {
         return c >= 0 ? c : AURA_PADRAO;
     }
 
-    private static boolean serve(PlayerEntity p, Tecnica t) { return t.pontos <= CoreDados.totalPontos(p) && t.serve(CoreDados.raca(p)); }
-
-    /** Primeiro as do jogo, depois as criadas. */
-    public static void proxima(ServerPlayerEntity p) {
-        Tecnica[] todas = Tecnica.values();
-        List<Golpe> minhas = TecnicasProprias.lista(p);
-        int i = CoreDados.tecnica(p);
-        if (i >= PROPRIA) i = i - PROPRIA + 1 < minhas.size() ? i + 1 : -1;
-        if (i < PROPRIA) {
-            do i++; while (i < todas.length && !serve(p, todas[i])); // RAJADA exige 0: sempre ha uma
-            if (i >= todas.length) i = minhas.isEmpty() ? 0 : PROPRIA;
-        }
+    /** Tecnicas ganhas como premio: id -> true. */
+    public static CompoundNBT premios(PlayerEntity p) {
+        CompoundNBT d = CoreDados.dados(p);
+        if (!d.contains("premios")) d.put("premios", new CompoundNBT());
+        return d.getCompound("premios");
+    }
+    public static void premiar(ServerPlayerEntity p, String id) {
+        if (premios(p).getBoolean(id)) return;
+        premios(p).putBoolean(id, true);
+        p.sendMessage(new TranslationTextComponent("dragonblockc.tecnica.ganhou", new TranslationTextComponent("dragonblockc.tecnica." + id)));
+    }
+    private static String recarga(int i) { return i >= PROPRIA ? "tec" + (i - PROPRIA) : "ki" + i; }
+    /** Ticks ate a tecnica escolhida voltar. */
+    public static long restaRecarga(PlayerEntity p) { return CoreDados.restaRecarga(p, recarga(CoreDados.tecnica(p))); }
+    /** Escolha direta (menu ou roda do mouse); confere = veio do cliente. */
+    public static void escolher(ServerPlayerEntity p, int i, boolean confere) {
+        if (confere && (i < 0 || i >= PROPRIA + TecnicasProprias.lista(p).size() || i < PROPRIA && (i >= Tecnica.values().length || !serve(p, Tecnica.values()[i])))) return;
         escolher(p, i);
-        if (i != 0) return;
-        for (Tecnica t : todas) {
-            if (t.pontos <= CoreDados.totalPontos(p) || !t.serve(CoreDados.raca(p))) continue; // mostra a proxima a liberar quando a lista da a volta
+    }
+
+    private static boolean serve(PlayerEntity p, Tecnica t) { return (!t.premio() || premios(p).getBoolean(t.id)) && t.pontos <= CoreDados.totalPontos(p) && t.serve(CoreDados.raca(p)); }
+
+    /** Primeiro as do jogo, depois as criadas; d = 1 avanca, -1 volta. */
+    public static void proxima(ServerPlayerEntity p, int d) {
+        List<Integer> l = new java.util.ArrayList<>();
+        for (Tecnica t : Tecnica.values()) if (serve(p, t)) l.add(t.ordinal());
+        for (int i = 0; i < TecnicasProprias.lista(p).size(); i++) l.add(PROPRIA + i);
+        int i = Math.floorMod(Math.max(0, l.indexOf(CoreDados.tecnica(p))) + d, l.size());
+        escolher(p, l.get(i));
+        if (l.get(i) != 0) return;
+        for (Tecnica t : Tecnica.values()) {
+            if (t.premio() || t.pontos <= CoreDados.totalPontos(p) || !t.serve(CoreDados.raca(p))) continue; // mostra a proxima a liberar quando a lista da a volta
             p.sendStatusMessage(nome(p, 0).appendSibling(new TranslationTextComponent("dragonblockc.tecnica.proxima", t.pontos)), true);
             break;
         }
@@ -103,23 +120,30 @@ public class TecnicasKi {
             if (i - PROPRIA >= l.size()) { CoreDados.setTecnica(p, 0); return; }
             g = l.get(i - PROPRIA);
             if (g.pontos() > CoreDados.totalPontos(p)) { aviso(p, "dragonblockc.tecnica.fraco", g.pontos()); return; }
-            if (CoreDados.emRecarga(p, "tec" + (i - PROPRIA))) { aviso(p, "dragonblockc.tecnica.recarga", CoreDados.restaRecarga(p, "tec" + (i - PROPRIA)) / 20 + 1); return; }
         } else {
             Tecnica t = Tecnica.porOrdinal(i);
             if (!serve(p, t)) { t = Tecnica.RAJADA; CoreDados.setTecnica(p, 0); }
             g = Golpe.de(t, t.cor >= 0 ? t.cor : corKi(p));
         }
+        boolean teste = com.jinryuu.dragonblockc.treino.Treino.testando(p);
+        if (!teste && CoreDados.emRecarga(p, recarga(i))) {
+            long s = CoreDados.restaRecarga(p, recarga(i));
+            if (s > 10) aviso(p, "dragonblockc.tecnica.recarga", s / 20 + 1);
+            return;
+        }
         int lib = CoreDados.lib(p);
         double custo = (10 + CoreRegras.kiMax(p) * g.custo) * lib / 100.0;
         custo *= 100.0 / (100.0 + Math.max(0, CoreRegras.efetivo(p, CoreRegras.MEN) - 5)); // mente alta gasta menos
-        custo *= Racas.fatorCustoKi(p);
-        long gasto = Math.max(1, (long) custo), ki = CoreDados.ki(p);
+        custo *= Racas.fatorCustoKi(p) * com.jinryuu.dragonblockc.Config.CUSTO_KI.get();
+        if (teste) custo = 0;
+        long gasto = Math.max(teste ? 0 : 1, (long) custo), ki = CoreDados.ki(p);
         if (ki < gasto) { aviso(p, "dragonblockc.sem_ki"); return; }
         CoreDados.setKi(p, ki - gasto);
-        double dano = (4 + CoreRegras.efetivo(p, CoreRegras.ESP) * 0.4 * lib / 100.0) * g.dano;
+        double dano = (4 + CoreRegras.efetivo(p, CoreRegras.ESP) * 0.4 * lib / 100.0) * g.dano * (1 + 0.04 * com.jinryuu.dragonblockc.core.Habilidade.IMPULSO.nivel(p)) * com.jinryuu.dragonblockc.Config.DANO_KI.get();
+        if (teste || com.jinryuu.dragonblockc.core.Ficha.op(p, com.jinryuu.dragonblockc.core.Ficha.SEM_DESTRUICAO)) { g = g.origem >= 0 ? g : g.copiar(); g.cratera = 0; }
         Preparo pr = new Preparo(g, dano);
         PREPAROS.put(p.getUniqueID(), pr);
-        if (i >= PROPRIA) CoreDados.iniciarRecarga(p, "tec" + (i - PROPRIA), g.preparo + g.recarga);
+        if (!teste) CoreDados.iniciarRecarga(p, recarga(i), g.preparo + (long) (g.recarga * com.jinryuu.dragonblockc.Config.RECARGA_KI.get()));
         if (g.preparo > 0) pr.carga = nova(p, g, dano);
         if (g.somDaCarga() != null && g.preparo > 0) som(p, g.somDaCarga());
         if (!g.grito.isEmpty()) gritar(p, g.grito);

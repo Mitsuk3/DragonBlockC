@@ -148,7 +148,7 @@ public class Fusao {
         d.putInt("corCabelo", vb.corCabelo); d.putInt("corPele", vb.corPele); d.putInt("corAura", vb.corAura < 0 ? 0x80C8FF : vb.corAura);
         d.putInt("tipo", tipo);
         d.putString("parceiro", b.getUniqueID().toString());
-        d.putLong("ate", a.world.getGameTime() + 20 * 60 * (tipo == 1 ? 8 : tipo == 2 ? 25 : 2));
+        d.putLong("ate", a.world.getGameTime() + 20 * 60 * (tipo == 1 ? 8 : tipo == 2 ? 25 : 2) * (9 + Habilidade.FUSAO.nivel(a)) / 10);
         CoreDados.dados(a).put(TAG, d);
         CompoundNBT h = new CompoundNBT();
         h.putString("dono", a.getUniqueID().toString());

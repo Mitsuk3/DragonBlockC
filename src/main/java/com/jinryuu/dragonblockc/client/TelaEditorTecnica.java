@@ -60,7 +60,7 @@ public class TelaEditorTecnica extends Screen {
         int larg = LARG / 3;
         for (int i = 0; i < ABAS.length; i++) {
             int a = i;
-            addButton(new Button(x() - 126 + i * 54, y(), 53, 18, I18n.format(C + "aba." + ABAS[i]), b -> { guardarTexto(); aba = a; refazer(); })).active = i != aba;
+            addButton(new Botao(x() - 126 + i * 54, y(), 53, 18, I18n.format(C + "aba." + ABAS[i]), b -> { guardarTexto(); aba = a; refazer(); })).active = i != aba;
         }
         switch (aba) {
             case 0:
@@ -93,17 +93,18 @@ public class TelaEditorTecnica extends Screen {
                 lista(2, "efeito", Golpe.Efeito.values(), g.efeito, i -> g.efeito = Golpe.Efeito.values()[i]);
                 break;
             case 4:
-                addButton(new Button(x(), linha(0), LARG / 2 - 1, 20, I18n.format(C + "cor_fora"), b -> { nucleo = false; refazer(); })).active = nucleo;
-                addButton(new Button(x() + LARG / 2 + 1, linha(0), LARG / 2 - 1, 20, I18n.format(C + "cor_nucleo"), b -> { nucleo = true; refazer(); })).active = !nucleo;
-                if (nucleo) addButton(new Button(x(), linha(4), LARG, 20, I18n.format(C + "cor_auto"), b -> { g.nucleo = -1; refazer(); })).active = g.nucleo >= 0;
+                addButton(new Botao(x(), linha(0), LARG / 2 - 1, 20, I18n.format(C + "cor_fora"), b -> { nucleo = false; refazer(); })).active = nucleo;
+                addButton(new Botao(x() + LARG / 2 + 1, linha(0), LARG / 2 - 1, 20, I18n.format(C + "cor_nucleo"), b -> { nucleo = true; refazer(); })).active = !nucleo;
+                if (nucleo) addButton(new Botao(x(), linha(4), LARG, 20, I18n.format(C + "cor_auto"), b -> { g.nucleo = -1; refazer(); })).active = g.nucleo >= 0;
                 break;
             default:
                 nome = campo(1, g.nome, Golpe.NOME);
                 grito = campo(3, g.grito, Golpe.GRITO);
         }
         int b = linha(6) + 34;
-        addButton(new Button(x(), b, LARG / 2 - 1, 20, I18n.format(qual < 0 ? C + "criar" : C + "salvar"), q -> salvar())).active = podeSalvar();
-        addButton(new Button(x() + LARG / 2 + 1, b, LARG / 2 - 1, 20, I18n.format("gui.cancel"), q -> onClose()));
+        addButton(new Botao(x(), b, LARG / 2 - 1, 20, I18n.format(qual < 0 ? C + "criar" : C + "salvar"), q -> salvar())).active = podeSalvar();
+        addButton(new Botao(x() + LARG / 2 + 1, b, LARG / 2 - 21, 20, I18n.format("gui.cancel"), q -> onClose()));
+        addButton(new Botao(x() + LARG - 18, b, 18, 20, "?", q -> Ajustes.mudar(Ajustes.DICAS, !Ajustes.DICAS.get())).dica(I18n.format(C + "dica")));
     }
 
     private TextFieldWidget campo(int i, String texto, int max) {
@@ -121,7 +122,7 @@ public class TelaEditorTecnica extends Screen {
     private void refazer() { init(Minecraft.getInstance(), width, height); }
 
     private void seta(int i, int lado, String t, Runnable r, boolean ativa) {
-        addButton(new Button(lado == 0 ? x() + 76 : x() + LARG - 18, linha(i), 18, 18, t, b -> { r.run(); refazer(); })).active = ativa;
+        addButton(new Botao(lado == 0 ? x() + 76 : x() + LARG - 18, linha(i), 18, 18, t, b -> { r.run(); refazer(); })).active = ativa;
     }
 
     private <T extends Enum<T>> void lista(int i, String id, T[] v, T atual, IntConsumer muda) {
@@ -141,7 +142,7 @@ public class TelaEditorTecnica extends Screen {
     }
 
     private void marca(int i, String id, boolean sim, Runnable troca) {
-        addButton(new Button(x() + 76, linha(i), LARG - 76, 18, I18n.format(sim ? "gui.yes" : "gui.no"), b -> { troca.run(); refazer(); }));
+        addButton(new Botao(x() + 76, linha(i), LARG - 76, 18, I18n.format(sim ? "gui.yes" : "gui.no"), b -> { troca.run(); refazer(); }));
     }
 
     private static void tocar(SoundEvent s) { if (s != null) Minecraft.getInstance().player.playSound(s, 0.7f, 1.0f); }
@@ -178,9 +179,14 @@ public class TelaEditorTecnica extends Screen {
     public void render(int mx, int my, float parcial) {
         renderBackground();
         int x = x();
-        fill(x - 128, y() - 3, x - 6, linha(6) + 56, 0xA0101018);
+        Gui.janela("gui", x - 132, y() + 16, 128, linha(6) + 42 - y(), 256, 159);
+        fill(x - 127, y() + 21, x - 9, y() + 196, 0xFF182030);
         previa();
-        fill(x - 5, y() + 20, x + LARG + 4, linha(6) + 56, 0xC0101018);
+        Gui.janela("gui", x - 6, y() + 16, LARG + 12, linha(6) + 42 - y(), 256, 159);
+        if (Ajustes.DICAS.get()) { // tutorial: o que decidir em cada aba
+            int dy = 2 + y() + 20;
+            for (String s : font.listFormattedStringToWidth(I18n.format(C + "dica." + ABAS[aba]), 112)) { font.drawStringWithShadow(s, x - 124, dy, 0xFFE890); dy += 9; }
+        }
         switch (aba) {
             case 0:
                 valor(0, "tipo", nomeDe("tipo", g.tipo)); valor(1, "estilo", nomeDe("estilo", g.estilo)); valor(2, "tamanho", "" + g.nTamanho);
@@ -203,25 +209,25 @@ public class TelaEditorTecnica extends Screen {
                 }
                 break;
             default:
-                font.drawStringWithShadow(I18n.format(C + "nome"), x, linha(0) + 4, 0xFFFFFF);
-                font.drawStringWithShadow(I18n.format(C + "grito"), x, linha(2) + 4, 0xFFFFFF);
+                font.drawString(I18n.format(C + "nome"), x, linha(0) + 4, 0);
+                font.drawString(I18n.format(C + "grito"), x, linha(2) + 4, 0);
                 int gy = linha(4) - 2;
-                for (String s : font.listFormattedStringToWidth(I18n.format(C + "grito_ajuda"), LARG)) { font.drawStringWithShadow(s, x, gy, 0x999999); gy += 10; }
+                for (String s : font.listFormattedStringToWidth(I18n.format(C + "grito_ajuda"), LARG)) { font.drawString(s, x, gy, 0x404040); gy += 10; }
         }
         int b = linha(6);
-        font.drawStringWithShadow(I18n.format(C + "resumo", String.format("%.1f", g.dano * g.tiros), Math.round(g.custo * 100), String.format("%.1f", g.recarga / 20.0)), x, b, 0xC0E0FF);
-        font.drawStringWithShadow(I18n.format(C + "exige", g.pontos()), x, b + 11, 0xC0C0C0);
-        font.drawStringWithShadow(I18n.format(C + "preco", preco(), Efeitos.curto(ClienteEstado.tp)), x, b + 22, podeSalvar() ? 0xFFDD55 : 0xFF5050);
+        font.drawString(I18n.format(C + "resumo", String.format("%.1f", g.dano * g.tiros), Math.round(g.custo * 100), String.format("%.1f", g.recarga / 20.0)), x, b, 0x003080);
+        font.drawString(I18n.format(C + "exige", g.pontos()), x, b + 11, 0x303030);
+        font.drawString(I18n.format(C + "preco", preco(), Efeitos.curto(ClienteEstado.tp)), x, b + 22, podeSalvar() ? 0x006000 : 0xA00000);
         super.render(mx, my, parcial);
     }
 
     private static String nomeDe(String grupo, Enum<?> e) { return I18n.format(C + grupo + "." + e.name().toLowerCase(Locale.ROOT)); }
-    private void rotulo(int i, String id) { font.drawStringWithShadow(I18n.format(C + id), x(), linha(i) + 5, 0xFFFFFF); }
-    private void valor(int i, String id, String v) { rotulo(i, id); drawCenteredString(font, v, x() + 76 + (LARG - 76) / 2, linha(i) + 5, 0xFFFF80); }
+    private void rotulo(int i, String id) { font.drawString(I18n.format(C + id), x(), linha(i) + 5, 0); }
+    private void valor(int i, String id, String v) { rotulo(i, id); v = font.trimStringToWidth(v, LARG - 114); font.drawString(v, x() + 76 + (LARG - 76 - font.getStringWidth(v)) / 2f, linha(i) + 5, 0x0000A0); }
 
     /** Em cima, o personagem na pose; embaixo, o poder carrega e sai, em repeticao. */
     private void previa() {
-        int cx = x() - 67, base = y() + 118;
+        int cx = x() - 67, base = y() + 128;
         pose = g.lancamento.ordinal();
         InventoryScreen.drawEntityOnScreen(cx - 14, base, 42, -40, 0, Minecraft.getInstance().player);
 
@@ -232,7 +238,7 @@ public class TelaEditorTecnica extends Screen {
         float s = (float) Math.min(26, 24 / Math.max(0.4, g.raio * 1.3));
         float larg = 108 / s, meio = larg / 2;
         MatrixStack p = new MatrixStack();
-        p.translate(cx, y() + 168, 400);
+        p.translate(cx, y() + 172, 400);
         p.scale(s, -s, s);
         p.rotate(Vector3f.XP.rotationDegrees(18));
         IRenderTypeBuffer.Impl b = Minecraft.getInstance().getRenderTypeBuffers().getBufferSource();

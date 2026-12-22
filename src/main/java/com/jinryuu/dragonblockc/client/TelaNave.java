@@ -19,6 +19,7 @@ public class TelaNave extends Screen {
 
     public static void abrir() { Minecraft.getInstance().displayGuiScreen(new TelaNave()); }
 
+    private int meioY() { return (int) (height * 0.69) - 4; }
     private static int aqui(World w) { return ModNamek.ehNamek(w) ? 1 : ModMundos.ehVegeta(w) ? 2 : w.getDimension().isSurfaceWorld() ? 0 : -1; }
 
     @Override
@@ -26,18 +27,26 @@ public class TelaNave extends Screen {
         int onde = aqui(Minecraft.getInstance().world);
         for (int i = 0; i < PLANETAS.length; i++) {
             int d = i;
-            addButton(new Button(width / 2 - 100, height / 2 - 40 + i * 24, 200, 20, I18n.format("dragonblockc.lugar." + PLANETAS[i]), b -> {
+            addButton(Botao.dbc(width / 2 - 75, meioY() - 26 + i * 21, 150, I18n.format("dragonblockc.lugar." + PLANETAS[i]), b -> {
                 Rede.CANAL.sendToServer(new PacoteViagem(d));
                 Minecraft.getInstance().displayGuiScreen(null);
             })).active = i != onde && onde >= 0;
         }
-        addButton(new Button(width / 2 - 100, height / 2 + 40, 200, 20, I18n.format("gui.cancel"), b -> onClose()));
+        addButton(Botao.dbc(width / 2 - 75, meioY() + 38, 150, I18n.format("gui.cancel"), b -> onClose()));
     }
 
     @Override
     public void render(int mx, int my, float parcial) {
         renderBackground();
-        drawCenteredString(font, title.getFormattedText(), width / 2, height / 2 - 62, 0xFFDD55);
+        // O painel de dentro da nave: 400 x 300 no original, aqui do tamanho da tela.
+        int h = height, w = h * 4 / 3;
+        Gui.usar("spacepodgui01"); Gui.normal();
+        Gui.inteira((width - w) / 2, 0, w, h);
+        String t = title.getFormattedText();
+        font.drawStringWithShadow(t, width / 2f - font.getStringWidth(t) / 2f, h * 0.48f, 0xA0FFA0);
+        World m = Minecraft.getInstance().world;
+        String aqui = aqui(m) < 0 ? "-" : I18n.format("dragonblockc.lugar." + PLANETAS[aqui(m)]);
+        font.drawStringWithShadow(aqui, (width - w) / 2f + w * 0.655f, h * 0.44f, 0x40FF60);
         super.render(mx, my, parcial);
     }
 
