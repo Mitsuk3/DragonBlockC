@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    {
+      "item": "dragonblockc:kachi_katchin_2"
+    }
+  ],
+  "result": {
+    "item": "dragonblockc:kachi_katchin_3",
+    "count": 1
+  }
+}

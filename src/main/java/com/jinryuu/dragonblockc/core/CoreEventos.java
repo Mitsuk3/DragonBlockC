@@ -40,6 +40,7 @@ public class CoreEventos {
             CoreRegras.CARREGANDO.remove(p.getUniqueID());
             CoreRegras.aplicarVida(p);
             ENVIADOS.remove(p.getUniqueID()); // forca o envio da aparencia no proximo tick
+            com.jinryuu.dragonblockc.ki.TecnicasProprias.enviar(p);
             Rede.sincronizar(p);
         }
     }

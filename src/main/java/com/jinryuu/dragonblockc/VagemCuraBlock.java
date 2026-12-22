@@ -25,6 +25,10 @@ public class VagemCuraBlock extends Block {
         if (mundo.isRemote) return ActionResultType.SUCCESS;
         long agora = mundo.getGameTime();
         long libera = jogador.getPersistentData().getLong("vagemRecarga");
+        if (agora < libera && jogador.getHeldItem(mao).getItem() instanceof BaldeMedicinalItem) { // liquido novo: sem recarga
+            if (!jogador.isCreative()) jogador.setHeldItem(mao, new net.minecraft.item.ItemStack(net.minecraft.item.Items.BUCKET));
+            libera = 0;
+        }
         if (agora < libera) {
             jogador.sendStatusMessage(new StringTextComponent("A Vagem de Cura está recarregando (" + ((libera - agora) / 20 + 1) + " s)."), true);
             return ActionResultType.SUCCESS;

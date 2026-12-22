@@ -1,0 +1,20 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "F F",
+    "WWW",
+    "WWW"
+  ],
+  "key": {
+    "F": {
+      "item": "dragonblockc:strong_fabric"
+    },
+    "W": {
+      "item": "minecraft:white_wool"
+    }
+  },
+  "result": {
+    "item": "dragonblockc:vanity_coat",
+    "count": 1
+  }
+}

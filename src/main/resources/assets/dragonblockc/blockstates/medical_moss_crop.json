@@ -1,0 +1,16 @@
+{
+  "variants": {
+    "fase=0": {
+      "model": "dragonblockc:block/medical_moss_crop_0"
+    },
+    "fase=1": {
+      "model": "dragonblockc:block/medical_moss_crop_1"
+    },
+    "fase=2": {
+      "model": "dragonblockc:block/medical_moss_crop_2"
+    },
+    "fase=3": {
+      "model": "dragonblockc:block/medical_moss_crop_3"
+    }
+  }
+}

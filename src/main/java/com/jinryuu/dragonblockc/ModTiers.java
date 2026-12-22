@@ -11,6 +11,7 @@ public enum ModTiers implements IItemTier {
     DLOG(2, 250, 6.0f, 2.0f, 14, () -> Ingredient.fromItems(ModItems.DLOG_INGOT.get())),
     LEHNORI(2, 450, 7.0f, 2.5f, 16, () -> Ingredient.fromItems(ModItems.LEHNORI_INGOT.get())),
     DNOMAI(3, 1800, 9.0f, 4.0f, 18, () -> Ingredient.fromItems(ModItems.DNOMAI_INGOT.get())),
+    MADEIRA_NOBRE(1, 260, 5.0f, 1.0f, 18, () -> Ingredient.fromTag(net.minecraft.tags.ItemTags.PLANKS)),
     KATANA(2, 600, 6.0f, 3.0f, 15, () -> Ingredient.fromItems(ModItems.DLOG_INGOT.get())),
     BRAVE(2, 1200, 6.0f, 3.5f, 15, () -> Ingredient.fromItems(ModItems.LEHNORI_INGOT.get())),
     Z_SWORD(3, 2000, 6.0f, 4.0f, 20, () -> Ingredient.fromItems(ModItems.DNOMAI_INGOT.get())),

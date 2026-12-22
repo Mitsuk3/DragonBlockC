@@ -38,6 +38,7 @@ public class DragonBlockC {
         Config.registrar();
         ModEsferas.carregar();
         ModRoupas.carregar();
+        ModExtras.carregar();
         com.jinryuu.dragonblockc.bicho.DinoEntity.registrar();
         ModBlocks.BLOCKS.register(bus);
         ModItems.ITEMS.register(bus);
@@ -51,6 +52,7 @@ public class DragonBlockC {
     }
 
     private void comum(FMLCommonSetupEvent e) {
+        com.jinryuu.dragonblockc.core.SemLimite.soltar();
         GeracaoMinerios.registrar();
         ModNamek.configurar();
         com.jinryuu.dragonblockc.mundo.ModMundos.configurar();

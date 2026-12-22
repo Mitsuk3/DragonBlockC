@@ -259,5 +259,62 @@
     "sounds": [
       "dragonblockc:fusao/fim"
     ]
+  },
+  "disco.1": {
+    "category": "record",
+    "sounds": [
+      {
+        "name": "dragonblockc:disco/dbc1",
+        "stream": true
+      }
+    ]
+  },
+  "disco.2": {
+    "category": "record",
+    "sounds": [
+      {
+        "name": "dragonblockc:disco/dbc2",
+        "stream": true
+      }
+    ]
+  },
+  "disco.3": {
+    "category": "record",
+    "sounds": [
+      {
+        "name": "dragonblockc:disco/dbc3",
+        "stream": true
+      }
+    ]
+  },
+  "disco.4": {
+    "category": "record",
+    "sounds": [
+      {
+        "name": "dragonblockc:disco/dbc4",
+        "stream": true
+      }
+    ]
+  },
+  "disco.5": {
+    "category": "record",
+    "sounds": [
+      {
+        "name": "dragonblockc:disco/dbc5",
+        "stream": true
+      }
+    ]
+  },
+  "oozaru.rugido": {
+    "category": "player",
+    "sounds": [
+      "dragonblockc:forma/oozaru"
+    ]
+  },
+  "scouter.ligar": {
+    "category": "player",
+    "sounds": [
+      "dragonblockc:mov/scouter"
+    ]
   }
 }

@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "P  ",
+    "PP ",
+    "PPP"
+  ],
+  "key": {
+    "P": {
+      "item": "dragonblockc:bordo_planks"
+    }
+  },
+  "result": {
+    "item": "dragonblockc:bordo_stairs",
+    "count": 4
+  }
+}

@@ -43,18 +43,23 @@ import java.util.LinkedHashMap;
 import java.util.Map;
 import java.util.UUID;
 
-/** Outro Mundo (nuvens, palacio do Enma, Caminho da Serpente e, embaixo, o inferno) e Sala do Tempo (vazio branco). */
+/** Outro Mundo (nuvens, palacio do Enma, Caminho da Serpente e, embaixo, o inferno), Sala do Tempo (vazio branco), planeta Vegeta e Reino Nulo. */
 @Mod.EventBusSubscriber(modid = DragonBlockC.MODID)
 public class ModMundos {
-    private static final ResourceLocation ALEM = new ResourceLocation(DragonBlockC.MODID, "alem"), TEMPO = new ResourceLocation(DragonBlockC.MODID, "tempo");
+    private static final ResourceLocation ALEM = new ResourceLocation(DragonBlockC.MODID, "alem"), TEMPO = new ResourceLocation(DragonBlockC.MODID, "tempo"),
+            VEGETA = new ResourceLocation(DragonBlockC.MODID, "vegeta"), NULO = new ResourceLocation(DragonBlockC.MODID, "nulo");
     /** Pontos de chegada dentro das construcoes originais. */
     public static final Vec3d CHEGADA_ALEM = new Vec3d(76, 91, 60.5), CHEGADA_KAIOH = new Vec3d(110.5, 116, -3710.5), CHEGADA_TEMPO = new Vec3d(55.5, 35, 40.5),
-            CHEGADA_KAMI = new Vec3d(70.5, 217, 47.5), CHEGADA_INFERNO = new Vec3d(76, 31, 60);
+            CHEGADA_KAMI = new Vec3d(70.5, 217, 47.5), CHEGADA_INFERNO = new Vec3d(76, 31, 60), CHEGADA_NULO = new Vec3d(73.5, 129, 104.5);
 
     private static final DeferredRegister<ModDimension> DIMENSOES = new DeferredRegister<>(ForgeRegistries.MOD_DIMENSIONS, DragonBlockC.MODID);
     private static final DeferredRegister<Biome> BIOMAS = new DeferredRegister<>(ForgeRegistries.BIOMES, DragonBlockC.MODID);
     private static final RegistryObject<ModDimension> DIM_ALEM = DIMENSOES.register("alem", () -> ModDimension.withFactory(Alem::new));
     private static final RegistryObject<ModDimension> DIM_TEMPO = DIMENSOES.register("tempo", () -> ModDimension.withFactory(Tempo::new));
+    private static final RegistryObject<ModDimension> DIM_VEGETA = DIMENSOES.register("vegeta", () -> ModDimension.withFactory(Vegeta::new));
+    private static final RegistryObject<ModDimension> DIM_NULO = DIMENSOES.register("nulo", () -> ModDimension.withFactory(Nulo::new));
+    public static final RegistryObject<Biome> BIOMA_VEGETA = BIOMAS.register("vegeta", VegetaBiome::new);
+    public static final RegistryObject<Biome> BIOMA_NULO = BIOMAS.register("nulo", () -> new BiomaVazio(0x250939));
     public static final RegistryObject<Biome> BIOMA_ALEM = BIOMAS.register("alem", () -> new BiomaVazio(0xF0B8D8));
     public static final RegistryObject<Biome> BIOMA_TEMPO = BIOMAS.register("tempo", () -> new BiomaVazio(0xFFFFFF));
 
@@ -67,10 +72,16 @@ public class ModMundos {
     public static void dimensoes(RegisterDimensionsEvent e) {
         DimensionManager.registerOrGetDimension(ALEM, DIM_ALEM.get(), new PacketBuffer(Unpooled.buffer()), true);
         DimensionManager.registerOrGetDimension(TEMPO, DIM_TEMPO.get(), new PacketBuffer(Unpooled.buffer()), true);
+        DimensionManager.registerOrGetDimension(VEGETA, DIM_VEGETA.get(), new PacketBuffer(Unpooled.buffer()), true);
+        DimensionManager.registerOrGetDimension(NULO, DIM_NULO.get(), new PacketBuffer(Unpooled.buffer()), true);
     }
 
     public static DimensionType tipoAlem() { return DimensionType.byName(ALEM); }
     public static DimensionType tipoTempo() { return DimensionType.byName(TEMPO); }
+    public static DimensionType tipoVegeta() { return DimensionType.byName(VEGETA); }
+    public static DimensionType tipoNulo() { return DimensionType.byName(NULO); }
+    public static boolean ehVegeta(IWorld m) { return m.getDimension().getType() == tipoVegeta(); }
+    public static boolean ehNulo(IWorld m) { return m.getDimension().getType() == tipoNulo(); }
     public static boolean ehAlem(IWorld m) { return m.getDimension().getType() == tipoAlem(); }
     public static boolean ehTempo(IWorld m) { return m.getDimension().getType() == tipoTempo(); }
 
@@ -81,6 +92,14 @@ public class ModMundos {
         Viagem v = new Viagem();
         v.para = para; v.p = p; v.yaw = yaw;
         VIAGENS.put(j.getUniqueID(), v);
+    }
+
+    /** Destinos da nave: 0 Terra, 1 Namekusei, 2 Vegeta. Pousa em chao seco perto das mesmas coordenadas. */
+    public static final int PLANETAS = 3;
+    public static void agendarPlaneta(ServerPlayerEntity j, int destino) {
+        DimensionType t = destino == 1 ? ModNamek.tipo() : destino == 2 ? tipoVegeta() : DimensionType.OVERWORLD;
+        if (t == null || j.world.getDimension().getType() == t) return;
+        agendar(j, t, null, j.rotationYaw);
     }
 
     /** Cama ou ponto de origem da Terra. */
@@ -101,6 +120,10 @@ public class ModMundos {
             if (j == null || !j.isAlive() || v.para == null) return;
             ServerWorld m = j.getServer().getWorld(v.para);
             j.stopRiding();
+            if (v.p == null) { // viagem entre planetas: o pouso so pode ser procurado aqui, com o mundo de destino carregado
+                BlockPos b = ModNamek.pouso(m, new BlockPos(j.getPosX(), 0, j.getPosZ()));
+                v.p = new Vec3d(b.getX() + 0.5, b.getY() + 0.1, b.getZ() + 0.5);
+            }
             Lugares.preparar(m, new BlockPos(v.p));
             j.teleport(m, v.p.x, v.p.y + 0.1, v.p.z, v.yaw, 0);
             j.setMotion(0, 0, 0);
@@ -162,6 +185,35 @@ public class ModMundos {
         @OnlyIn(Dist.CLIENT) @Override public boolean doesXZShowFog(int x, int z) { return true; }
     }
 
+    /** Vazio sem chao: so existem as arenas. */
+    public static class Nulo extends Plano {
+        public Nulo(World m, DimensionType t) { super(m, t); }
+        @Override Biome bioma() { return BIOMA_NULO.get(); }
+        @Override void camadas(FlatGenerationSettings s) { s.getFlatLayers().add(new FlatLayerInfo(1, Blocks.AIR)); }
+        @OnlyIn(Dist.CLIENT) @Override public Vec3d getFogColor(float angulo, float parcial) { return new Vec3d(0x25 / 255.0, 0x09 / 255.0, 0x39 / 255.0); } // cor do original
+    }
+
+    /** Planeta dos saiyajins: mesmo relevo de Namekusei, terra nua e mar vermelho. Aqui ha noite, e a lua cheia vale para o Oozaru. */
+    public static class Vegeta extends OverworldDimension {
+        public Vegeta(World m, DimensionType t) { super(m, t); }
+
+        @Override
+        public ChunkGenerator<? extends GenerationSettings> createChunkGenerator() {
+            SingleBiomeProvider b = new SingleBiomeProvider(new SingleBiomeProviderSettings(world.getWorldInfo()).setBiome(BIOMA_VEGETA.get()));
+            return new net.minecraft.world.gen.OverworldChunkGenerator(world, b, new net.minecraft.world.gen.OverworldGenSettings());
+        }
+
+        @Override public boolean canRespawnHere() { return false; }
+        @Override public SleepResult canSleepAt(PlayerEntity j, BlockPos p) { return SleepResult.DENY; }
+
+        @OnlyIn(Dist.CLIENT)
+        @Override
+        public Vec3d getFogColor(float angulo, float parcial) {
+            double luz = Math.max(0.08, Math.min(1, Math.cos(angulo * Math.PI * 2) * 2 + 0.5));
+            return new Vec3d(0.95 * luz, 0.42 * luz, 0.36 * luz);
+        }
+    }
+
     private static class BiomaVazio extends Biome {
         private final int ceu;
 
@@ -177,8 +229,9 @@ public class ModMundos {
         @OnlyIn(Dist.CLIENT) @Override public int getSkyColor() { return ceu; }
     }
 
-    /** Ogros do inferno. */
+    /** Ogros do inferno e saiyajins. */
     public static void configurar() {
+        ((VegetaBiome) BIOMA_VEGETA.get()).configurar();
         ((BiomaVazio) BIOMA_ALEM.get()).criatura(net.minecraft.entity.EntityClassification.CREATURE,
                 new Biome.SpawnListEntry(com.jinryuu.dragonblockc.ModEntidades.LUTADOR.get(), 10, 1, 2));
     }

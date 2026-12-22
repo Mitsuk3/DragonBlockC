@@ -1,0 +1,6 @@
+{
+  "parent": "block/cross",
+  "textures": {
+    "cross": "dragonblockc:block/bordo_sapling"
+  }
+}

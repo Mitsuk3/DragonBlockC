@@ -1,0 +1,15 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "PPP"
+  ],
+  "key": {
+    "P": {
+      "item": "dragonblockc:mogno_planks"
+    }
+  },
+  "result": {
+    "item": "dragonblockc:mogno_slab",
+    "count": 6
+  }
+}

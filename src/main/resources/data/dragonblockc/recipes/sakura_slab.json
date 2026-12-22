@@ -1,0 +1,15 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "PPP"
+  ],
+  "key": {
+    "P": {
+      "item": "dragonblockc:sakura_planks"
+    }
+  },
+  "result": {
+    "item": "dragonblockc:sakura_slab",
+    "count": 6
+  }
+}

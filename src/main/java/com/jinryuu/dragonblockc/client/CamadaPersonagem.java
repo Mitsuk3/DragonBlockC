@@ -34,8 +34,9 @@ public class CamadaPersonagem extends LayerRenderer<AbstractClientPlayerEntity, 
     private static final Map<String, ResourceLocation> CACHE = new HashMap<>();
     private static final int CHIFRE = 0x302838, CAUDA = 0x6B3A26;
     private final ModeloPecas pecas = new ModeloPecas("jogador.txt", 64, 32);
-    private final ModeloPecas tronco = new ModeloPecas("feminino.txt", 64, 64), focinho = new ModeloPecas("oozaru.txt", 64, 32);
+    private final ModeloPecas tronco = new ModeloPecas("feminino.txt", 64, 64);
     private final CabeloProprio mechas = new CabeloProprio();
+    private final Vestes vestes = new Vestes();
     private static final float[] CINTURA = {0.92f, 0.75f, 0.85f, 0.95f};
     private final PlanoAura aura = new PlanoAura();
 
@@ -59,7 +60,7 @@ public class CamadaPersonagem extends LayerRenderer<AbstractClientPlayerEntity, 
             if (a.cenaTicks % ritmo < Math.max(2, ritmo / 3)) forma = Forma.porOrdinal(a.cena);
         }
         boolean ssj = forma != null && forma.corCabelo() >= 0; // cabelo arrepiado
-        int corCabelo = ssj ? forma.corCabelo() : v.corCabelo;
+        int corCabelo = ssj ? forma.corCabelo() : v.idade == com.jinryuu.dragonblockc.core.Idade.VELHO && Visual.temCabelo(v.raca) ? grisalho(v.corCabelo) : v.corCabelo;
         int pele = corPele(v, forma);
 
         if (v.corpo) corpo(pilha, buffer, luz, camada, v, raca, forma, pele, ssj, corCabelo);
@@ -74,6 +75,8 @@ public class CamadaPersonagem extends LayerRenderer<AbstractClientPlayerEntity, 
         getEntityModel().bipedBody.translateRotate(pilha);
         cauda(pilha, buffer, luz, camada, v, raca, forma, pele, ssj, corCabelo, idade, forcaPasso);
         pilha.pop();
+
+        vestes.desenhar(pilha, buffer, luz, camada, j, getEntityModel());
 
         if (v.carregando || forma != null || a != null && a.cena >= 0) aura(pilha, buffer, forma != null ? forma.cor : v.corAura >= 0 ? v.corAura : 0x80C8FF, idade, v.carregando || a != null && a.cena >= 0);
     }
@@ -119,7 +122,6 @@ public class CamadaPersonagem extends LayerRenderer<AbstractClientPlayerEntity, 
     private void corpo(MatrixStack pilha, IRenderTypeBuffer buffer, int luz, int camada, Visual v, Raca raca, Forma forma, int pele, boolean ssj, int corCabelo) {
         int busto = feminino(v) && (forma == null || !forma.oozaru()) ? v.feminino : 0;
         for (Pintura p : pinturas(v, forma)) pintar(pilha, buffer, luz, camada, p.tex, p.cor, busto);
-        if (forma != null && forma.oozaru()) { pintar(pilha, buffer, LUZ_MAXIMA, camada, "oozaru_olhos", 0xFFFFFF, 0); return; }
         String rosto = raca == Raca.NAMEKUSEIJIN ? "namek" : raca == Raca.MAJIN ? "majin" : raca == Raca.ARCOSIANO ? "arco" : busto > 0 ? "humana" : "humano";
         rosto = "rosto_" + rosto + "_" + v.rosto + "_";
         int olhos = forma != null && forma.corOlhos() >= 0 ? forma.corOlhos() : v.corOlhos;
@@ -151,14 +153,12 @@ public class CamadaPersonagem extends LayerRenderer<AbstractClientPlayerEntity, 
         pilha.pop();
     }
 
+    private static int grisalho(int c) { return ((c >> 2) & 0x3F3F3F) + 0x949494; }
+
     static float inclinaBusto(int tamanho) { return -0.36f - 0.07f * tamanho; }
 
     private void cabeca(MatrixStack pilha, IRenderTypeBuffer buffer, int luz, int camada, AbstractClientPlayerEntity j, Visual v, Raca raca,
                         Forma forma, int pele, boolean ssj, int corCabelo) {
-        if (forma != null && forma.oozaru() && v.corpo) {
-            focinho.desenhar("focinho", pilha, buffer.getBuffer(RenderType.getEntityCutoutNoCull(jogador("oozaru_focinho"))), luz, camada, pele);
-            return;
-        }
         if (!j.getItemStackFromSlot(EquipmentSlotType.HEAD).isEmpty()) return; // nao atravessa capacetes
         if (Visual.temCabelo(v.raca)) {
             if (v.cabelo <= 0) return;

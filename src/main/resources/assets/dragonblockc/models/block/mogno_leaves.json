@@ -1,0 +1,6 @@
+{
+  "parent": "block/leaves",
+  "textures": {
+    "all": "dragonblockc:block/mogno_leaves"
+  }
+}

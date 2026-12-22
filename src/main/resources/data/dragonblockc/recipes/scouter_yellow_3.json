@@ -1,0 +1,20 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    " C ",
+    "CXC",
+    " C "
+  ],
+  "key": {
+    "X": {
+      "item": "dragonblockc:scouter_yellow_2"
+    },
+    "C": {
+      "item": "dragonblockc:alien_chip_3"
+    }
+  },
+  "result": {
+    "item": "dragonblockc:scouter_yellow_3",
+    "count": 1
+  }
+}

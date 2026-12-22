@@ -1,0 +1,20 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "KKK",
+    "KBK",
+    "KKK"
+  ],
+  "key": {
+    "K": {
+      "item": "dragonblockc:katchin_block_0"
+    },
+    "B": {
+      "item": "minecraft:obsidian"
+    }
+  },
+  "result": {
+    "item": "dragonblockc:kachi_katchin_0",
+    "count": 8
+  }
+}

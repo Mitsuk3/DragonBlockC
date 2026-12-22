@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    " X ",
+    "B B"
+  ],
+  "key": {
+    "X": {
+      "item": "dragonblockc:roupa_tier0_boots"
+    },
+    "B": {
+      "item": "minecraft:brown_dye"
+    }
+  },
+  "result": {
+    "item": "dragonblockc:roupa_tier3_boots",
+    "count": 1
+  }
+}

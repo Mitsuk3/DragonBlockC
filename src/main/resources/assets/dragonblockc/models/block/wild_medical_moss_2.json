@@ -1,0 +1,6 @@
+{
+  "parent": "block/cross",
+  "textures": {
+    "cross": "dragonblockc:block/medical_moss_2"
+  }
+}

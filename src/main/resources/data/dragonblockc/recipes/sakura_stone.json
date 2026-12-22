@@ -1,0 +1,20 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "SSS",
+    "SLS",
+    "SSS"
+  ],
+  "key": {
+    "S": {
+      "item": "minecraft:stone"
+    },
+    "L": {
+      "item": "dragonblockc:sakura_leaves"
+    }
+  },
+  "result": {
+    "item": "dragonblockc:sakura_stone",
+    "count": 8
+  }
+}

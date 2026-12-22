@@ -1,25 +1,23 @@
 {
   "type": "minecraft:crafting_shaped",
   "pattern": [
-    "#G#",
-    "GWG",
-    "#R#"
+    "ICI",
+    "CWC",
+    "ICI"
   ],
   "key": {
-    "#": {
-      "item": "dragonblockc:dlog_ingot"
-    },
-    "G": {
-      "item": "minecraft:glass_pane"
+    "I": {
+      "item": "minecraft:iron_ingot"
     },
     "W": {
       "item": "dragonblockc:warenai_crystal"
     },
-    "R": {
-      "item": "minecraft:redstone"
+    "C": {
+      "item": "dragonblockc:alien_chip_1"
     }
   },
   "result": {
-    "item": "dragonblockc:dragon_radar"
+    "item": "dragonblockc:dragon_radar",
+    "count": 1
   }
 }

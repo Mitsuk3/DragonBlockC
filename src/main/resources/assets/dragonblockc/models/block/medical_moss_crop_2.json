@@ -1,0 +1,6 @@
+{
+  "parent": "block/crop",
+  "textures": {
+    "crop": "dragonblockc:block/medical_moss_2"
+  }
+}

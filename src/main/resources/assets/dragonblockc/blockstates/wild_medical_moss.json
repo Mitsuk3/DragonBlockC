@@ -1,0 +1,16 @@
+{
+  "variants": {
+    "fase=0": {
+      "model": "dragonblockc:block/wild_medical_moss_0"
+    },
+    "fase=1": {
+      "model": "dragonblockc:block/wild_medical_moss_1"
+    },
+    "fase=2": {
+      "model": "dragonblockc:block/wild_medical_moss_2"
+    },
+    "fase=3": {
+      "model": "dragonblockc:block/wild_medical_moss_3"
+    }
+  }
+}

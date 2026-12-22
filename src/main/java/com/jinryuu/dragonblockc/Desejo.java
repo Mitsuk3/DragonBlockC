@@ -23,12 +23,20 @@ public enum Desejo {
     CLAVA("clava", () -> ModItems.SMALL_CLUB.get(), 1, true, true),
     BASTAO("bastao", () -> ModItems.POWER_POLE.get(), 1, true, false),
     LANCA("lanca", () -> ModItems.EVIL_SPEAR.get(), 1, false, true),
-    /** Guarda uma vida: a proxima morte e desfeita na hora (o port ainda nao tem o Outro Mundo). */
+    /** Guarda uma vida: a proxima morte e desfeita na hora. */
     REVIVER("reviver", null, 0, true, true),
     /** Volta as cores originais do personagem (no mod antigo, so da forma final arcosiana). */
     CORES("cores", null, 0, true, true),
     /** 25% do que ja foi treinado, em TP. */
-    PODER("poder", null, 0, false, true);
+    PODER("poder", null, 0, false, true),
+    // Etapa 9
+    REVIVER_OUTRO("reviver_outro", null, 0, true, true),
+    REVIVER_TODOS("reviver_todos", null, 0, false, true),
+    CRIANCA("crianca", null, 0, true, true),
+    JOVEM("jovem", null, 0, true, true),
+    ADULTO("adulto", null, 0, true, true),
+    VELHO("velho", null, 0, true, true),
+    PLANETA("planeta", null, 0, true, true);
 
     public final String id;
     public final int quantidade;

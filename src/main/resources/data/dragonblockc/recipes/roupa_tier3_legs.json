@@ -1,0 +1,22 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    " D ",
+    "BXB"
+  ],
+  "key": {
+    "X": {
+      "item": "dragonblockc:roupa_tier0_legs"
+    },
+    "B": {
+      "item": "minecraft:black_dye"
+    },
+    "D": {
+      "item": "minecraft:brown_dye"
+    }
+  },
+  "result": {
+    "item": "dragonblockc:roupa_tier3_legs",
+    "count": 1
+  }
+}

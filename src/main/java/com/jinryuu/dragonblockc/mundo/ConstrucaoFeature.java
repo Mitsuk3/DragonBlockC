@@ -21,10 +21,10 @@ import net.minecraft.world.gen.feature.NoFeatureConfig;
 import java.util.Random;
 import java.util.function.Function;
 
-/** Aldeias de Namekusei: tres casas redondas. A casa do Patriarca e a nave do Freeza originais ficam em {@link Lugares}. */
+/** Aldeias de Namekusei (tres casas redondas) e postos saiyajins no planeta Vegeta. A casa do Patriarca e a nave do Freeza originais ficam em {@link Lugares}. */
 public class ConstrucaoFeature extends Feature<NoFeatureConfig> {
     public enum Tipo {
-        ALDEIA(60);
+        ALDEIA(60), BASE_SAIYAJIN(45);
         /** Uma tentativa a cada tantos chunks. */
         final int raridade;
         Tipo(int r) { raridade = r; }
@@ -40,13 +40,13 @@ public class ConstrucaoFeature extends Feature<NoFeatureConfig> {
         if (r.nextInt(tipo.raridade) != 0) return false;
         BlockPos c = chao(m, (pos.getX() & ~15) + 8, (pos.getZ() & ~15) + 8); // centro do chunk: nunca passa dos vizinhos
         if (c == null) return false;
-        return aldeia(m, r, c);
+        return tipo == Tipo.BASE_SAIYAJIN ? base(m, r, c) : aldeia(m, r, c);
     }
 
     /** Primeiro bloco livre sobre a grama, ou null se for agua ou outro terreno. */
     private static BlockPos chao(IWorld m, int x, int z) {
         BlockPos p = new BlockPos(x, m.getHeight(Heightmap.Type.WORLD_SURFACE_WG, x, z), z);
-        return p.getY() > 60 && p.getY() < 200 && m.getBlockState(p.down()).getBlock() == ModBlocks.NAMEK_GRASS.get() ? p : null;
+        return p.getY() > 60 && p.getY() < 200 && m.getBlockState(p.down()).getBlock() == (ModMundos.ehVegeta(m) ? ModBlocks.NAMEK_DIRT : ModBlocks.NAMEK_GRASS).get() ? p : null;
     }
 
     private static void por(IWorld m, BlockPos p, BlockState s) { m.setBlockState(p, s, 2); }
@@ -83,6 +83,29 @@ public class ConstrucaoFeature extends Feature<NoFeatureConfig> {
         por(m, p, Blocks.CHEST.getDefaultState());
         TileEntity t = m.getTileEntity(p);
         if (t instanceof IInventory) for (int i = 0; i < itens.length; i++) ((IInventory) t).setInventorySlotContents(i * 4 + 3, itens[i]);
+    }
+
+    /** Posto saiyajin: tres cupulas cinzentas, uma cratera com a capsula de ataque e guerreiros. */
+    private static boolean base(IWorld m, Random r, BlockPos c) {
+        int[][] onde = {{-8, -6}, {8, -5}, {-1, 9}};
+        int casas = 0;
+        for (int[] d : onde) {
+            BlockPos p = chao(m, c.getX() + d[0], c.getZ() + d[1]);
+            if (p == null) continue;
+            cupula(m, p, 4, casas == 0 ? Blocks.GRAY_CONCRETE.getDefaultState() : Blocks.LIGHT_GRAY_CONCRETE.getDefaultState(), Blocks.RED_STAINED_GLASS.getDefaultState());
+            morador(m, p, r.nextBoolean() ? "saiyan01" : "saiyan02", r.nextInt(3) == 0);
+            if (casas++ == 0) bau(m, p.add(-2, 0, 0), new ItemStack(ModItems.SAIBAIMAN_SEED.get(), 2 + r.nextInt(4)), new ItemStack(ModItems.ALIEN_CHIP_1.get(), 1 + r.nextInt(2)), new ItemStack(ModItems.STRONG_FABRIC.get(), 2 + r.nextInt(3)));
+        }
+        if (casas == 0) return false;
+        // Cratera com a capsula redonda.
+        for (int x = -3; x <= 3; x++) for (int z = -3; z <= 3; z++) for (int y = 1; y >= -2; y--) {
+            if (x * x + z * z + (y - 1) * (y - 1) * 2 <= 11) por(m, c.add(x, y - 1, z), Blocks.AIR.getDefaultState());
+        }
+        for (int x = -1; x <= 1; x++) for (int z = -1; z <= 1; z++) for (int y = -1; y <= 1; y++) {
+            if (Math.abs(x) + Math.abs(y) + Math.abs(z) == 3) continue;
+            por(m, c.add(x, y, z), z == 1 && x == 0 && y == 0 ? Blocks.RED_STAINED_GLASS.getDefaultState() : Blocks.WHITE_CONCRETE.getDefaultState());
+        }
+        return true;
     }
 
     private static boolean aldeia(IWorld m, Random r, BlockPos c) {

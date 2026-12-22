@@ -1,0 +1,13 @@
+{
+  "variants": {
+    "type=bottom": {
+      "model": "dragonblockc:block/bordo_slab"
+    },
+    "type=top": {
+      "model": "dragonblockc:block/bordo_slab_top"
+    },
+    "type=double": {
+      "model": "dragonblockc:block/bordo_planks"
+    }
+  }
+}

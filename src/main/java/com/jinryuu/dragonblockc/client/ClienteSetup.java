@@ -40,6 +40,7 @@ public class ClienteSetup {
         RenderTypeLookup.setRenderLayer(ModBlocks.YELLOW_CLOUD.get(), RenderType.getTranslucent());
         RenderTypeLookup.setRenderLayer(ModBlocks.NUVEM_ALEM.get(), RenderType.getTranslucent());
         RenderTypeLookup.setRenderLayer(ModBlocks.PORTA_DO_TEMPO.get(), RenderType.getTranslucent());
+        for (String n : com.jinryuu.dragonblockc.ModExtras.RECORTADOS) RenderTypeLookup.setRenderLayer(com.jinryuu.dragonblockc.ModExtras.bloco(n), n.endsWith("_leaves") ? RenderType.getCutoutMipped() : RenderType.getCutout());
         for (DinoEntity.Especie d : DinoEntity.Especie.values()) RenderingRegistry.registerEntityRenderingHandler(DinoEntity.TIPOS.get(d).get(), m -> new DinoRenderer(m, d));
         RenderingRegistry.registerEntityRenderingHandler(ModEntidades.LUTADOR.get(), LutadorRenderer::new);
         RenderingRegistry.registerEntityRenderingHandler(ModEntidades.CHEFE.get(), LutadorRenderer::new);
@@ -78,6 +79,9 @@ public class ClienteSetup {
     }
 
     private static void cores(ColorHandlerEvent.Item e) {
+        for (RegistryObject<Item> o : com.jinryuu.dragonblockc.ModExtras.OVOS) {
+            e.getItemColors().register((i, camada) -> camada == 0 ? ((com.jinryuu.dragonblockc.OvoItem) i.getItem()).fundo : ((com.jinryuu.dragonblockc.OvoItem) i.getItem()).manchas, o.get());
+        }
         Item[] pecas = ModRoupas.TINGIVEIS.stream().map(RegistryObject::get).toArray(Item[]::new);
         if (pecas.length > 0) {
             e.getItemColors().register((stack, tint) -> tint == 0 ? ((IDyeableArmorItem) stack.getItem()).getColor(stack) : 0xFFFFFF, pecas);

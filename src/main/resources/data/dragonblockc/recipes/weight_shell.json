@@ -1,0 +1,20 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "III",
+    "ITI",
+    "III"
+  ],
+  "key": {
+    "I": {
+      "item": "minecraft:iron_block"
+    },
+    "T": {
+      "item": "minecraft:turtle_helmet"
+    }
+  },
+  "result": {
+    "item": "dragonblockc:weight_shell",
+    "count": 1
+  }
+}

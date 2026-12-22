@@ -24,7 +24,7 @@ public class PacoteSync {
     public static PacoteSync de(ServerPlayerEntity p) {
         return new PacoteSync(CoreDados.ki(p), CoreRegras.kiMax(p), CoreDados.tp(p), CoreDados.lib(p),
                 CoreDados.raca(p), CoreDados.forma(p), CoreRegras.CARREGANDO.contains(p.getUniqueID()), CoreDados.tecnica(p),
-                (int) CoreDados.restaRecarga(p, "racial"), (float) (1 + Math.min(1.5, Math.max(0, CoreRegras.efetivo(p, CoreRegras.DES) - 5) * 0.004)),
+                (int) CoreDados.restaRecarga(p, "racial"), (float) (1 + com.jinryuu.dragonblockc.core.SemLimite.teto(Math.max(0, CoreRegras.efetivo(p, CoreRegras.DES) - 5) * 0.004, 1.5)),
                 (float) CoreDados.maestria(p, CoreRegras.forma(p)));
     }
 

@@ -1,0 +1,13 @@
+{
+  "variants": {
+    "type=bottom": {
+      "model": "dragonblockc:block/mogno_slab"
+    },
+    "type=top": {
+      "model": "dragonblockc:block/mogno_slab_top"
+    },
+    "type=double": {
+      "model": "dragonblockc:block/mogno_planks"
+    }
+  }
+}

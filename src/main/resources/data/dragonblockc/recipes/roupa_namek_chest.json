@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "X X",
+    "XXX",
+    "XXX"
+  ],
+  "key": {
+    "X": {
+      "item": "minecraft:blue_wool"
+    }
+  },
+  "result": {
+    "item": "dragonblockc:roupa_namek_chest",
+    "count": 1
+  }
+}

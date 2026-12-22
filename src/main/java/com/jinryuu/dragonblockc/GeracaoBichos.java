@@ -16,6 +16,11 @@ public class GeracaoBichos {
                     Heightmap.Type.MOTION_BLOCKING_NO_LEAVES, MobEntity::canSpawnOn);
         }
         for (Biome b : ForgeRegistries.BIOMES) {
+            if (b.getCategory() == Biome.Category.FOREST || b.getCategory() == Biome.Category.PLAINS || b.getCategory() == Biome.Category.JUNGLE) {
+                b.addFeature(net.minecraft.world.gen.GenerationStage.Decoration.VEGETAL_DECORATION, com.jinryuu.dragonblockc.mundo.ModNamek.ARVORES.get()
+                        .withConfiguration(net.minecraft.world.gen.feature.IFeatureConfig.NO_FEATURE_CONFIG)
+                        .withPlacement(net.minecraft.world.gen.placement.Placement.COUNT_HEIGHTMAP.configure(new net.minecraft.world.gen.placement.FrequencyConfig(1))));
+            }
             switch (b.getCategory()) {
                 case PLAINS: nasce(b, DinoEntity.Especie.PARASSAURO, 4, 2, 4); nasce(b, DinoEntity.Especie.TRICERATOPE, 3, 1, 3); break;
                 case SAVANNA: nasce(b, DinoEntity.Especie.TRICERATOPE, 5, 1, 3); nasce(b, DinoEntity.Especie.DENTE_DE_SABRE, 4, 1, 2); nasce(b, DinoEntity.Especie.PAOZUSSAURO, 1, 1, 1); break;

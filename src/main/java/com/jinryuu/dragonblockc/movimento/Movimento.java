@@ -126,7 +126,7 @@ public class Movimento {
         Vec3d f = new Vec3d(-Math.sin(yaw), 0, Math.cos(yaw)), d = new Vec3d(-Math.cos(yaw), 0, -Math.sin(yaw));
         Vec3d dir = f.scale(Math.signum(frente)).add(d.scale(Math.signum(lado)));
         dir = dir.lengthSquared() < 0.01 ? f : dir.normalize();
-        double forca = (1.15 + Math.min(1.4, (CoreRegras.efetivo(p, CoreRegras.DES) - 5) * 0.004)) * (duplo ? 1.5 : 1.0);
+        double forca = (1.15 + com.jinryuu.dragonblockc.core.SemLimite.teto(Math.max(0, CoreRegras.efetivo(p, CoreRegras.DES) - 5) * 0.004, 1.4)) * (duplo ? 1.5 : 1.0);
         boolean voando = VOANDO.contains(p.getUniqueID());
         impulso(p, dir.scale(voando ? forca * 1.4 : forca).add(0, voando ? 0 : p.onGround ? 0.32 : 0.18, 0));
         ((ServerWorld) p.world).spawnParticle(ParticleTypes.CLOUD, p.getPosX(), p.getPosY() + 0.3, p.getPosZ(), 12, 0.3, 0.1, 0.3, 0.05);
@@ -311,11 +311,11 @@ public class Movimento {
         if (p.ticksExisted % 10 == 0) velocidade(p);
     }
 
-    /** Destreza deixa a corrida mais rapida (ate +90%). */
+    /** Destreza deixa a corrida mais rapida (sem teto; use a liberacao de poder para correr mais devagar). */
     private static void velocidade(ServerPlayerEntity p) {
         IAttributeInstance a = p.getAttribute(SharedMonsterAttributes.MOVEMENT_SPEED);
         double bonus = CoreDados.racaEscolhida(p) && p.isSprinting()
-                ? Math.min(0.9, Math.max(0, CoreRegras.efetivo(p, CoreRegras.DES) - 5) * 0.003 * CoreDados.lib(p) / 100.0) : 0;
+                ? com.jinryuu.dragonblockc.core.SemLimite.teto(Math.max(0, CoreRegras.efetivo(p, CoreRegras.DES) - 5) * 0.003 * CoreDados.lib(p) / 100.0, 0.9) : 0;
         AttributeModifier m = a.getModifier(VELOCIDADE);
         if (m != null && Math.abs(m.getAmount() - bonus) < 0.001) return;
         if (m != null) a.removeModifier(m);
@@ -326,7 +326,7 @@ public class Movimento {
     public static void queda(LivingFallEvent e) {
         if (!(e.getEntityLiving() instanceof ServerPlayerEntity)) return;
         ServerPlayerEntity p = (ServerPlayerEntity) e.getEntityLiving();
-        if (CoreDados.racaEscolhida(p)) e.setDistance((float) (e.getDistance() - Math.min(40, CoreRegras.efetivo(p, CoreRegras.CON) * 0.1)));
+        if (CoreDados.racaEscolhida(p)) e.setDistance((float) (e.getDistance() - CoreRegras.efetivo(p, CoreRegras.CON) * 0.1));
     }
 
     /** Aviso para o cliente quando o golpe e anulado pela esquiva. */

@@ -1,18 +1,27 @@
 package com.jinryuu.dragonblockc.client;
 
 import com.jinryuu.dragonblockc.DragonBlockC;
+import com.jinryuu.dragonblockc.ModSons;
+import com.jinryuu.dragonblockc.ScouterItem;
 import com.jinryuu.dragonblockc.core.ClienteEstado;
 import com.jinryuu.dragonblockc.core.Forma;
+import com.jinryuu.dragonblockc.core.Racas;
+import com.jinryuu.dragonblockc.core.Visual;
 import com.jinryuu.dragonblockc.ki.Tecnica;
+import com.jinryuu.dragonblockc.ki.TecnicasKi;
 import com.jinryuu.dragonblockc.saga.Capitulo;
+import com.mojang.blaze3d.systems.RenderSystem;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.AbstractGui;
 import net.minecraft.client.gui.FontRenderer;
 import net.minecraft.client.resources.I18n;
 import net.minecraft.entity.LivingEntity;
+import net.minecraft.inventory.EquipmentSlotType;
+import net.minecraft.item.ItemStack;
 import net.minecraft.util.math.MathHelper;
 import net.minecraftforge.api.distmarker.Dist;
 import net.minecraftforge.client.event.RenderGameOverlayEvent;
+import net.minecraftforge.client.gui.ForgeIngameGui;
 import net.minecraftforge.eventbus.api.SubscribeEvent;
 import net.minecraftforge.fml.common.Mod;
 
@@ -38,6 +47,7 @@ public class Hud {
             jogador(mc, f);
             alvo(f, larg);
             saga(f, larg, alt);
+            scouter(mc, f, larg, alt);
         }
         Efeitos.tela(f, larg, alt, e.getPartialTicks());
     }
@@ -62,7 +72,7 @@ public class Hud {
         barra(x, y, 110, 7, kiMostrado, cor);
         f.drawStringWithShadow("Ki " + Efeitos.curto(ClienteEstado.ki) + "/" + Efeitos.curto(ClienteEstado.kiMax) + "  " + ClienteEstado.lib + "%", x, y + 10, 0xFFFFFF);
         f.drawStringWithShadow("TP " + Efeitos.curto(ClienteEstado.tp), x, y + 20, 0xFFDD55);
-        f.drawStringWithShadow(I18n.format("dragonblockc.tecnica." + Tecnica.porOrdinal(ClienteEstado.tecnica).id), x, y + 30, 0x80D8FF);
+        f.drawStringWithShadow(tecnica(), x, y + 30, 0x80D8FF);
         int s = ClienteEstado.recargaRacial / 20;
         f.drawStringWithShadow(I18n.format("dragonblockc.racial." + ClienteEstado.raca) + (s > 0 ? " " + s + "s" : ""), x, y + 40, s > 0 ? 0x888888 : 0x90FF90);
         Forma forma = Forma.porOrdinal(ClienteEstado.forma);
@@ -70,6 +80,59 @@ public class Hud {
             f.drawStringWithShadow(I18n.format("dragonblockc.forma." + forma.id), x, y + 50, forma.cor);
             barra(x, y + 61, 80, 2, ClienteEstado.maestria / 100, forma.cor); // maestria
         }
+    }
+
+    private static String tecnica() {
+        int i = ClienteEstado.tecnica - TecnicasKi.PROPRIA;
+        if (i < 0) return I18n.format("dragonblockc.tecnica." + Tecnica.porOrdinal(ClienteEstado.tecnica).id);
+        return i < ClienteEstado.tecnicas.size() ? ClienteEstado.tecnicas.get(i).nome : "";
+    }
+
+    /** Com muita vida, as fileiras de coracoes cobririam a tela: vira uma barra com numeros no mesmo lugar. */
+    @SubscribeEvent
+    public static void vida(RenderGameOverlayEvent.Pre e) {
+        Minecraft mc = Minecraft.getInstance();
+        if (e.getType() != RenderGameOverlayEvent.ElementType.HEALTH || e.isCanceled() || mc.player == null || mc.player.getMaxHealth() <= 40) return;
+        e.setCanceled(true);
+        int x = mc.getMainWindow().getScaledWidth() / 2 - 91, y = mc.getMainWindow().getScaledHeight() - ForgeIngameGui.left_height;
+        ForgeIngameGui.left_height += 11;
+        float vida = mc.player.getHealth(), max = mc.player.getMaxHealth();
+        barra(x + 1, y + 1, 79, 7, vida / max, vida < max * 0.2f ? 0xFF4040 : 0xC02020);
+        String t = Efeitos.curto(vida) + "/" + Efeitos.curto(max);
+        mc.fontRenderer.drawStringWithShadow(t, x + 40 - mc.fontRenderer.getStringWidth(t) / 2f, y + 1, 0xFFFFFF);
+        RenderSystem.color4f(1, 1, 1, 1);
+        mc.getTextureManager().bindTexture(AbstractGui.GUI_ICONS_LOCATION); // a armadura vem a seguir e conta com esta textura
+    }
+
+    /** Leitura do scouter: nome, poder de luta e distancia de quem esta na frente. */
+    private static void scouter(Minecraft mc, FontRenderer f, int larg, int alt) {
+        ItemStack i = mc.player.getItemStackFromSlot(EquipmentSlotType.HEAD);
+        if (!(i.getItem() instanceof ScouterItem)) { lido = null; return; }
+        ScouterItem s = (ScouterItem) i.getItem();
+        AbstractGui.fill(0, 0, larg, alt, 0x10000000 | s.cor); // vidro colorido
+        LivingEntity a = Mira.alvo() != null ? Mira.alvo() : Racas.naMira(mc.player, s.alcance());
+        if (a != lido) {
+            lido = a;
+            contando = 0;
+            if (a != null) mc.player.playSound(ModSons.SCOUTER_LIGAR.get(), 0.4f, 1.2f);
+        }
+        int x = larg / 2 + 34, y = alt / 2 - 30, cor = 0xFF000000 | s.cor;
+        if (a == null) { f.drawStringWithShadow("---", x, y, cor); return; }
+        contando = Math.min(1, contando + 0.025f);
+        long poder = poder(a);
+        boolean demais = poder > s.maximo();
+        String n = demais ? I18n.format("dragonblockc.scouter.demais", Efeitos.curto(s.maximo())) : Efeitos.curto(poder * (double) contando);
+        AbstractGui.fill(x - 3, y - 3, x + Math.max(76, f.getStringWidth(n) + 6), y + 33, 0x70000000);
+        f.drawStringWithShadow(a.getDisplayName().getFormattedText(), x, y, 0xFFFFFF);
+        f.drawStringWithShadow(n, x, y + 11, demais ? 0xFF4040 : cor);
+        f.drawStringWithShadow(Math.round(a.getHealth() / a.getMaxHealth() * 100) + "%  " + Math.round(a.getDistance(mc.player)) + " m", x, y + 22, 0xC0C0C0);
+    }
+    private static LivingEntity lido;
+    private static float contando;
+
+    private static long poder(LivingEntity a) {
+        Visual v = ClienteEstado.VISUAIS.get(a.getUniqueID());
+        return v != null && v.raca >= 0 ? v.poder : (long) (a.getMaxHealth() * 4 + a.getMaxHealth() * a.getMaxHealth() / 60.0);
     }
 
     private static void alvo(FontRenderer f, int larg) {

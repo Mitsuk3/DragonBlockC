@@ -9,7 +9,7 @@ import net.minecraftforge.fml.network.PacketDistributor;
 import net.minecraftforge.fml.network.simple.SimpleChannel;
 
 public class Rede {
-    private static final String PROTOCOLO = "5";
+    private static final String PROTOCOLO = "6";
     public static final SimpleChannel CANAL = NetworkRegistry.newSimpleChannel(
             new ResourceLocation(DragonBlockC.MODID, "principal"), () -> PROTOCOLO, PROTOCOLO::equals, PROTOCOLO::equals);
 
@@ -25,6 +25,11 @@ public class Rede {
         CANAL.registerMessage(id++, PacoteEfeito.class, PacoteEfeito::codificar, PacoteEfeito::decodificar, PacoteEfeito::tratar);
         CANAL.registerMessage(id++, PacoteTexto.class, PacoteTexto::codificar, PacoteTexto::decodificar, PacoteTexto::tratar);
         CANAL.registerMessage(id++, PacoteSaga.class, PacoteSaga::codificar, PacoteSaga::decodificar, PacoteSaga::tratar);
+        CANAL.registerMessage(id++, PacoteTecnicas.class, PacoteTecnicas::codificar, PacoteTecnicas::decodificar, PacoteTecnicas::tratar);
+        CANAL.registerMessage(id++, PacoteEditarTecnica.class, PacoteEditarTecnica::codificar, PacoteEditarTecnica::decodificar, PacoteEditarTecnica::tratar);
+        CANAL.registerMessage(id++, PacoteStatus.class, PacoteStatus::codificar, PacoteStatus::decodificar, PacoteStatus::tratar);
+        CANAL.registerMessage(id++, PacoteMelhorar.class, PacoteMelhorar::codificar, PacoteMelhorar::decodificar, PacoteMelhorar::tratar);
+        CANAL.registerMessage(id++, PacoteViagem.class, PacoteViagem::codificar, PacoteViagem::decodificar, PacoteViagem::tratar);
     }
 
     /** Aparencia de p para ele mesmo e para todos que o enxergam. */

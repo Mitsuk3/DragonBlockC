@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "X X",
+    "X X"
+  ],
+  "key": {
+    "X": {
+      "item": "minecraft:white_wool"
+    }
+  },
+  "result": {
+    "item": "dragonblockc:roupa_zfighter2_boots",
+    "count": 1
+  }
+}

@@ -15,17 +15,22 @@ import java.util.List;
 public class TelaDesejos extends Screen {
     private static final String[] CORES_ID = {"branca", "azul", "vermelha", "amarela", "verde", "roxa", "rosa", "laranja"};
     private static final int[] CORES = {0xFFFFFF, 0x30A0FF, 0xFF3030, 0xFFE030, 0x40FF50, 0xA040FF, 0xFF80C0, 0xFF9020};
-    private static final int LARGURA = 150, ALTURA = 20, ESPACO = 2, TOPO = 44;
+    private static final int LARGURA = 150, ALTURA = 17, ESPACO = 1, TOPO = 28;
     private final int entidade, restantes;
-    private final boolean porunga, escolhendoCor;
+    private final boolean porunga;
+    /** 0 lista de desejos, 1 cores, 2 mortos, 3 planetas. */
+    private final int etapa;
+    private final boolean escolhendoCor;
+    private final List<String> mortos;
+    private static final String[] PLANETAS = {"terra", "namek", "vegeta"};
 
-    private TelaDesejos(int entidade, boolean porunga, int restantes, boolean escolhendoCor) {
+    private TelaDesejos(int entidade, boolean porunga, int restantes, int etapa, List<String> mortos) {
         super(new StringTextComponent(porunga ? "Porunga" : "Shenron"));
-        this.entidade = entidade; this.porunga = porunga; this.restantes = restantes; this.escolhendoCor = escolhendoCor;
+        this.entidade = entidade; this.porunga = porunga; this.restantes = restantes; this.etapa = etapa; this.escolhendoCor = etapa == 1; this.mortos = mortos;
     }
 
-    public static void abrir(int entidade, boolean porunga, int restantes) {
-        Minecraft.getInstance().displayGuiScreen(new TelaDesejos(entidade, porunga, restantes, false));
+    public static void abrir(int entidade, boolean porunga, int restantes, List<String> mortos) {
+        Minecraft.getInstance().displayGuiScreen(new TelaDesejos(entidade, porunga, restantes, 0, mortos));
     }
 
     private int x(int i) { return width / 2 + (i % 2 == 0 ? -LARGURA - ESPACO / 2 : ESPACO / 2); }
@@ -37,42 +42,56 @@ public class TelaDesejos extends Screen {
         if (escolhendoCor) {
             for (int i = 0; i < CORES.length; i++) {
                 final int cor = CORES[i];
-                addButton(new Button(x(i), y(i), LARGURA, ALTURA, I18n.format("dragonblockc.cor." + CORES_ID[i]), b -> pedir(Desejo.COR_AURA, cor)));
+                addButton(new Button(x(i), y(i), LARGURA, ALTURA, I18n.format("dragonblockc.cor." + CORES_ID[i]), b -> pedir(Desejo.COR_AURA, cor, "")));
             }
             linhas = (CORES.length + 1) / 2;
+        } else if (etapa == 2) {
+            int n = Math.min(14, mortos.size() / 2);
+            for (int i = 0; i < n; i++) {
+                final String id = mortos.get(i * 2);
+                addButton(new Button(x(i), y(i), LARGURA, ALTURA, mortos.get(i * 2 + 1), b -> pedir(Desejo.REVIVER_OUTRO, 0, id)));
+            }
+            linhas = (n + 1) / 2;
+        } else if (etapa == 3) {
+            for (int i = 0; i < PLANETAS.length; i++) {
+                final int p = i;
+                addButton(new Button(x(i), y(i), LARGURA, ALTURA, I18n.format("dragonblockc.lugar." + PLANETAS[i]), b -> pedir(Desejo.PLANETA, p, "")));
+            }
+            linhas = 2;
         } else {
             List<Desejo> desejos = Desejo.lista(porunga);
             for (int i = 0; i < desejos.size(); i++) {
                 final Desejo d = desejos.get(i);
-                addButton(new Button(x(i), y(i), LARGURA, ALTURA, I18n.format("dragonblockc.desejo." + d.id), b -> escolher(d)));
+                addButton(new Button(x(i), y(i), LARGURA, ALTURA, I18n.format("dragonblockc.desejo." + d.id), b -> escolher(d))).active = d != Desejo.REVIVER_OUTRO && d != Desejo.REVIVER_TODOS || !mortos.isEmpty();
             }
             linhas = (desejos.size() + 1) / 2;
         }
-        addButton(new Button(width / 2 - LARGURA / 2, TOPO + linhas * (ALTURA + ESPACO) + 8, LARGURA, ALTURA,
-                I18n.format(escolhendoCor ? "gui.back" : "dragonblockc.desejo.depois"), b -> voltar()));
+        addButton(new Button(width / 2 - LARGURA / 2, TOPO + linhas * (ALTURA + ESPACO) + 4, LARGURA, ALTURA,
+                I18n.format(etapa > 0 ? "gui.back" : "dragonblockc.desejo.depois"), b -> voltar()));
     }
 
     private void escolher(Desejo d) {
-        if (d == Desejo.COR_AURA) Minecraft.getInstance().displayGuiScreen(new TelaDesejos(entidade, porunga, restantes, true));
-        else pedir(d, 0);
+        int e = d == Desejo.COR_AURA ? 1 : d == Desejo.REVIVER_OUTRO ? 2 : d == Desejo.PLANETA ? 3 : 0;
+        if (e > 0) Minecraft.getInstance().displayGuiScreen(new TelaDesejos(entidade, porunga, restantes, e, mortos));
+        else pedir(d, 0, "");
     }
 
-    private void pedir(Desejo d, int cor) {
-        Rede.CANAL.sendToServer(new PacoteDesejo(entidade, d.ordinal(), cor));
+    private void pedir(Desejo d, int cor, String quem) {
+        Rede.CANAL.sendToServer(new PacoteDesejo(entidade, d.ordinal(), cor, quem));
         Minecraft.getInstance().displayGuiScreen(null); // com desejos sobrando, o servidor reabre a tela
     }
 
     private void voltar() {
-        if (escolhendoCor) abrir(entidade, porunga, restantes);
+        if (etapa > 0) abrir(entidade, porunga, restantes, mortos);
         else Minecraft.getInstance().displayGuiScreen(null);
     }
 
     @Override
     public void render(int mouseX, int mouseY, float parcial) {
         renderBackground();
-        drawCenteredString(font, title.getFormattedText(), width / 2, 16, 0xFFDD55);
-        drawCenteredString(font, I18n.format(escolhendoCor ? "dragonblockc.desejo.qual_cor" : "dragonblockc.desejo.restantes", restantes),
-                width / 2, 30, 0xFFFFFF);
+        drawCenteredString(font, title.getFormattedText(), width / 2, 6, 0xFFDD55);
+        drawCenteredString(font, I18n.format(escolhendoCor ? "dragonblockc.desejo.qual_cor" : etapa == 2 ? "dragonblockc.desejo.quem" : etapa == 3 ? "dragonblockc.nave.destino" : "dragonblockc.desejo.restantes", restantes),
+                width / 2, 16, 0xFFFFFF);
         super.render(mouseX, mouseY, parcial);
         if (escolhendoCor) {
             for (int i = 0; i < CORES.length; i++) fill(x(i) + 4, y(i) + 5, x(i) + 14, y(i) + 15, 0xFF000000 | CORES[i]);

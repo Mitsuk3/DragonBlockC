@@ -1,0 +1,8 @@
+{
+  "parent": "block/outer_stairs",
+  "textures": {
+    "bottom": "dragonblockc:block/mogno_planks",
+    "top": "dragonblockc:block/mogno_planks",
+    "side": "dragonblockc:block/mogno_planks"
+  }
+}

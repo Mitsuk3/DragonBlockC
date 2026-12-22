@@ -11,7 +11,7 @@ apply plugin: 'net.minecraftforge.gradle'
 apply plugin: 'eclipse'
 apply plugin: 'maven-publish'
 
-version = '0.8.0'
+version = '0.9.0'
 group = 'com.jinryuu.dragonblockc'
 archivesBaseName = 'dragonblockc-1.15.2'
 

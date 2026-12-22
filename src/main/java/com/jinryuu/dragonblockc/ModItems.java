@@ -32,7 +32,6 @@ public class ModItems {
     public static final RegistryObject<Item> KATCHIN_SHARD = simples("katchin_shard");
     public static final RegistryObject<Item> WARENAI_FABRIC = simples("warenai_fabric");
     public static final RegistryObject<Item> STRONG_FABRIC = simples("strong_fabric");
-    public static final RegistryObject<Item> MEDICAL_MOSS = simples("medical_moss");
 
     public static final RegistryObject<Item> DINO_MEAT = carne("dino_meat", 3, 0.3f);
     public static final RegistryObject<Item> DINO_MEAT_COOKED = carne("dino_meat_cooked", 8, 0.8f);
@@ -91,6 +90,12 @@ public class ModItems {
     public static final RegistryObject<Item> NAVE_ESPACIAL = ITEMS.register("nave_espacial", () -> new NaveItem(p().maxStackSize(1)));
     public static final RegistryObject<Item> NUVEM_VOADORA = ITEMS.register("nuvem_voadora", () -> new NuvemItem(false, p().maxStackSize(1)));
     public static final RegistryObject<Item> NUVEM_NEGRA = ITEMS.register("nuvem_negra", () -> new NuvemItem(true, p().maxStackSize(1)));
+    /** Plantada na terra, choca um saibaiman bravo. */
+    public static final RegistryObject<Item> SAIBAIMAN_SEED = ITEMS.register("saibaiman_seed", () -> new OvoItem(0, 0, m -> {
+        LutadorEntity e = ModEntidades.LUTADOR.get().create(m);
+        if (e != null) { e.vestir("saibaiman"); e.comoInimigo(); }
+        return e;
+    }, p()));
     public static final RegistryObject<Item> POTARA = ITEMS.register("potara", () -> new Item(p().maxStackSize(1)));
     public static final RegistryObject<Item> ALIEN_CHIP_1 = simples("alien_chip_1");
 
@@ -102,10 +107,4 @@ public class ModItems {
     public static final RegistryObject<Item> JANEMBA_ESSENCE = simples("janemba_essence");
     public static final RegistryObject<Item> DRAGON_RADAR = ITEMS.register("dragon_radar",
             () -> new RadarItem(new Item.Properties().group(DragonBlockC.ABA).maxStackSize(1)));
-    public static final RegistryObject<Item> SCOUTER_RED = simples("scouter_red"); // efeito vem com o JRMCore
-    public static final RegistryObject<Item> SCOUTER_BLUE = simples("scouter_blue"); // efeito vem com o JRMCore
-    public static final RegistryObject<Item> SCOUTER_GREEN = simples("scouter_green"); // efeito vem com o JRMCore
-    public static final RegistryObject<Item> SCOUTER_PINK = simples("scouter_pink"); // efeito vem com o JRMCore
-    public static final RegistryObject<Item> SCOUTER_PURPLE = simples("scouter_purple"); // efeito vem com o JRMCore
-    public static final RegistryObject<Item> SCOUTER_YELLOW = simples("scouter_yellow"); // efeito vem com o JRMCore
 }

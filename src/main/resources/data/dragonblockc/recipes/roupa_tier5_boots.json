@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "DXD",
+    "D D"
+  ],
+  "key": {
+    "X": {
+      "item": "dragonblockc:roupa_tier0_boots"
+    },
+    "D": {
+      "item": "minecraft:white_dye"
+    }
+  },
+  "result": {
+    "item": "dragonblockc:roupa_tier5_boots",
+    "count": 1
+  }
+}

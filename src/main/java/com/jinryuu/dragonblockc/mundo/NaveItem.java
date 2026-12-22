@@ -18,7 +18,7 @@ import net.minecraftforge.api.distmarker.OnlyIn;
 import javax.annotation.Nullable;
 import java.util.List;
 
-/** Nave Espacial: segurar o botao direito por 3 s viaja entre a Terra e Namekusei. */
+/** Nave Espacial: segurar o botao direito por 3 s abre a lista de planetas. */
 public class NaveItem extends Item {
     public NaveItem(Properties props) { super(props); }
 
@@ -36,8 +36,11 @@ public class NaveItem extends Item {
         if (quem instanceof ServerPlayerEntity) {
             ServerPlayerEntity j = (ServerPlayerEntity) quem;
             j.getCooldownTracker().setCooldown(this, 100);
-            ModNamek.agendarViagem(j);
+            com.jinryuu.dragonblockc.core.CoreDados.iniciarRecarga(j, "nave", 1200); // um minuto para escolher
+            j.world.playSound(null, j.getPosition(), com.jinryuu.dragonblockc.ModSons.MOV_VOO.get(), net.minecraft.util.SoundCategory.PLAYERS, 0.6f, 0.6f);
         }
+        // A tela de destinos e do cliente; o servidor confere tudo de novo em PacoteViagem.
+        if (mundo.isRemote) net.minecraftforge.fml.DistExecutor.runWhenOn(Dist.CLIENT, () -> () -> com.jinryuu.dragonblockc.client.TelaNave.abrir());
         return pilha;
     }
 

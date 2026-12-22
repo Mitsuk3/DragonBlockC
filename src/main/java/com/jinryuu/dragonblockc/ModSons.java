@@ -60,6 +60,11 @@ public class ModSons {
     public static final RegistryObject<SoundEvent> FUSAO_COMECO = som("fusao.comeco");
     public static final RegistryObject<SoundEvent> FUSAO_FIM = som("fusao.fim");
 
+    public static final java.util.List<RegistryObject<SoundEvent>> DISCOS = new java.util.ArrayList<>();
+    static { for (int i = 1; i <= 5; i++) DISCOS.add(som("disco." + i)); }
+    public static final RegistryObject<SoundEvent> OOZARU_RUGIDO = som("oozaru.rugido");
+    public static final RegistryObject<SoundEvent> SCOUTER_LIGAR = som("scouter.ligar");
+
     /** Toca na posicao da entidade, para todos em volta (use so no servidor). */
     public static void tocar(net.minecraft.entity.Entity e, SoundEvent s, float volume) {
         e.world.playSound(null, e.getPosX(), e.getPosY(), e.getPosZ(), s, net.minecraft.util.SoundCategory.PLAYERS, volume, 0.95f + e.world.rand.nextFloat() * 0.1f);

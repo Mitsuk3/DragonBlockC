@@ -1,4 +1,4 @@
-# Dragon Block C - Port 1.15.2 (Etapa 8: Outro Mundo, Sala do Tempo, Oozaru, fusao e editor de cabelo)
+# Dragon Block C - Port 1.15.2 (Etapa 9: criador de tecnicas, planeta Vegeta, Reino Nulo, Oozaru novo e status sem limite)
 Mod unico. Original: JinRyuu (Dragon Block C, JRMCore, JBRA). Port para Minecraft 1.15.2 em portugues.
 
 > **Ainda nao compilado com o Forge nem testado em jogo.** O codigo inteiro passa no `javac` contra substitutos das classes do Minecraft escritos a mao; a primeira compilacao de verdade e a do GitHub Actions.
@@ -19,8 +19,33 @@ Mod unico. Original: JinRyuu (Dragon Block C, JRMCore, JBRA). Port para Minecraf
 | J | Diario da saga |
 | Setas cima/baixo | Liberacao de poder |
 | P | Personagem |
+| K | Atributos: gastar TP e ver os numeros |
+| U | Criar, editar e escolher tecnicas |
 
 Quem ja jogou uma etapa anterior mantem as teclas antigas em `options.txt`: use "Redefinir" nos Controles.
+
+## Novo na etapa 9
+- **Criador de tecnicas** (U): ate 12 por jogador, com previa. 9 tipos (onda, bola, disco, laser, espiral, bola gigante, rajada, escudo, explosao do corpo), 12 jeitos de lancar (maos na cintura, duas maos, uma mao, dedo, acima da cabeca, testa, boca, olhos, peito, chute, bracos abertos, girando), 9 trajetos (reta, teleguiada, segue a mira, curva, ondulada, parafuso, bumerangue, cai do ceu, mina), 8 efeitos, 6 texturas, cor por fora e do nucleo, dano, velocidade, tamanho, explosao, preparo, alcance, 1 a 12 disparos, sons, grito no chat, atravessar alvos, quebrar blocos, andar enquanto carrega e surgir atras do alvo. Criar custa TP e tecnicas fortes pedem mais pontos de atributo.
+- **Poderes em estilo classico:** cubos com textura de 16 pixels por bloco, feixe quadrado como o do sinalizador e animacao em passos. A carga cresce na mao antes do disparo. Poderes de donos diferentes que se encontram se chocam.
+- **Pressao do ki:** acima de 1000 pontos de atributo somados, carregar ki (C) ou se transformar racha e arranca o chao em volta. Dez vezes mais pontos = 2,5 blocos a mais de raio. Diminuir a liberacao de poder (setas) diminui a cratera. Bau, obsidiana, esferas e construcoes unicas aguentam.
+- **Status sem limite:** tela de atributos (K) com +1, +10, +100 e Max. Sairam os tetos de velocidade, voo, pulo, dano e o limite de 1024 de vida do proprio Minecraft; depois do ponto antigo o ganho continua, so que mais devagar. Com muita vida, os coracoes viram uma barra com numeros.
+- **Oozaru novo:** modelo do addon enviado (classico, com armadura saiyajin se houver roupa no peito, dourado), com olhos que brilham no escuro, andar pesado e rugido.
+- **Planeta Vegeta:** terra nua, mar vermelho, 10 G, saiyajins, Saibamen e bases. A Nave Espacial agora abre uma lista: Terra, Namekusei ou Vegeta.
+- **Reino Nulo:** agache e fale com o **Whis** na Plataforma Celeste (X 83, Y 217, Z 58). Exposicao Zeno (5 rodadas) e Torneio do Poder (11 rodadas, ate o Jiren), abertos pelo apresentador. Quem cai do palco esta fora, inclusive os rivais. Arenas originais.
+- **Gravidade:** aparelho de 0 a 1000 G (clique aumenta, agachado diminui, alcance de 8 blocos) e roupas com peso (100 kg = 1 G). Dentro do que o corpo aguenta rende TP; muito acima, esmaga. A tela K mostra quantos G voce suporta.
+- **Desejos que faltavam:** reviver outro jogador, reviver todos (Porunga), crianca/jovem/adulto/velho (muda o tamanho e um pouco os atributos) e ir para outro planeta.
+- **Scouters** funcionam: nome, poder de luta, vida e distancia de quem esta na mira. Nivel 1 le ate 9.000, nivel 2 ate 1 milhao.
+- **Itens e blocos (133):** musgo medicinal e balde (abastece a Vagem de Cura), madeiras de cerejeira, mogno e bordo com ferramentas, muda de Ajisa, Katchin e Kachi-katchin, pedras coloridas, chips 2 e 3, semente de Saibaman, 5 discos de musica, ovos de dinossauro, roupas da Androide 21, macacoes de batalha, moletons, natal, aureolas e gi laranja de manga azul.
+- **Receitas originais** de chips, scouters, armaduras de batalha, gis, tecidos, radar e nave (as duas ultimas mudaram).
+
+Config (`dragonblockc-common.toml`): `pressaoDoKi`, `pressaoPontos` (1000), `pressaoRaioMaximo`.
+
+### Limitacoes da etapa 9
+- O motor do jogo aceita no maximo cerca de 8,5 blocos por tick no voo: a velocidade cresce sem teto ate ai.
+- Mundo antigo: arvores e musgo so nascem em terreno novo.
+- Nao portados: trono namekuseijin (bloco), padroes de pedra coloriveis e o liquido medicinal como fluido de balde no chao.
+- No original os dinossauros nao tinham sons proprios; aqui tambem nao tem.
+- Receitas dos pesos, do natal, das aureolas e da pedra de cerejeira sao minhas: o original nao trazia.
 
 ## Novo na etapa 8
 - **Corpo feminino:** tronco e rostos originais do JBRA, em tres tamanhos (humano, saiyajin, meio-saiyajin e majin). Gis e armaduras acompanham.
@@ -41,7 +66,6 @@ Config (`dragonblockc-common.toml`, secao `mundo`): `outroMundo`, `esperaEnma`, 
 ### Limitacoes da etapa 8
 - O corpo gigante do Oozaru e so desenho: a caixa de colisao continua a de um jogador.
 - Fusao precisa de dois jogadores em servidor ou LAN.
-- Reino Nulo, planeta Vegeta e musgo ainda nao foram portados.
 
 ## Novo na etapa 7
 - **Movimento:** voo com inercia, dash, esquiva, bloqueio, sequencia de 4 golpes com arremesso (dash em seguida persegue o alvo), corrida mais rapida com Destreza, poses proprias. Mesma dinamica do Dragon Mine Z, com codigo escrito do zero (o DMZ e GPLv3; nada foi copiado).
@@ -79,9 +103,6 @@ Config (`dragonblockc-common.toml`, secao `mundo`): `outroMundo`, `esperaEnma`, 
 - `/dbc esferas espalhar_namek [raio]` (admin), enquanto Namekusei nao existe.
 - **Corrigido da etapa 4:** pacote errado de `FMLJavaModLoadingContext`, retorno de `onBlockActivated` na Vagem de Cura, repositorio Maven antigo e acoes do GitHub desativadas.
 
-## Desejos originais que faltam
-Reviver outro jogador e jovem/crianca/velho (dependem do mod Years C).
-
 ## O que ja funciona (codigo)
 - **Core (JRMCore):** 6 racas, 6 atributos (forca, destreza, constituicao, vontade, mente, espirito) SEM LIMITE de pontos, TP, ki, liberacao de poder.
   Comandos: `/jrmc status`, `/jrmc raca <raca>`, `/jrmc melhorar <atributo> <qtd>`, `/jrmc tp dar <qtd>` (admin).
@@ -100,12 +121,13 @@ Reviver outro jogador e jovem/crianca/velho (dependem do mod Years C).
 - Chaves de idioma antigas do DBC em `legacy.*`.
 
 ## Ainda NAO portado
-- Outras dimensoes (Reino Nulo, Vegeta), missoes secundarias.
-- Conjuntos de roupa sem icone original: vanity_d_0..7, zfighter3.
+- Missoes secundarias.
+- O que esta em "Limitacoes da etapa 9".
 
 ## Compilar
 GitHub: suba a pasta > Actions > "Compilar mod" > Run workflow > baixe o .jar em Artifacts.
 
 ## Licenca / creditos
+Musicas dos discos: Clayton Stroup. Modelo e texturas do Oozaru: addon "dbc-oozaru-remodel" enviado por voce; confirme a autorizacao do autor dele tambem.
 Conteudo original de JinRyuu (veja `LICENSES/`). A licenca exige permissao ESCRITA do autor para modificacao e redistribuicao: guarde a autorizacao dele (print/e-mail) cobrindo DBC, JRMCore e JBRA. Nao publique sem isso.
 Valores de balanceamento, receitas e formulas sao aproximados.

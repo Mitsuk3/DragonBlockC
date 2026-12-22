@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "FFF",
+    "W W"
+  ],
+  "key": {
+    "F": {
+      "item": "dragonblockc:warenai_fabric"
+    },
+    "W": {
+      "item": "minecraft:white_wool"
+    }
+  },
+  "result": {
+    "item": "dragonblockc:roupa_bodysuit5_chest",
+    "count": 1
+  }
+}

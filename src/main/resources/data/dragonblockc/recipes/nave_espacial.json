@@ -1,22 +1,16 @@
 {
   "type": "minecraft:crafting_shaped",
   "pattern": [
-    "LVL",
-    "LRL",
-    "DDD"
+    "WWW",
+    "WCW",
+    "WWW"
   ],
   "key": {
-    "L": {
-      "item": "dragonblockc:lehnori_ingot"
+    "C": {
+      "item": "dragonblockc:alien_chip_2"
     },
-    "V": {
-      "item": "minecraft:glass"
-    },
-    "R": {
-      "item": "minecraft:redstone_block"
-    },
-    "D": {
-      "item": "dragonblockc:dlog_ingot"
+    "W": {
+      "item": "dragonblockc:warenai_crystal"
     }
   },
   "result": {

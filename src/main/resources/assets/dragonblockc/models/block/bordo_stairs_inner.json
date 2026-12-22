@@ -1,0 +1,8 @@
+{
+  "parent": "block/inner_stairs",
+  "textures": {
+    "bottom": "dragonblockc:block/bordo_planks",
+    "top": "dragonblockc:block/bordo_planks",
+    "side": "dragonblockc:block/bordo_planks"
+  }
+}

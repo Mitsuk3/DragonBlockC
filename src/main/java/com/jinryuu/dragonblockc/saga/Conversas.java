@@ -36,6 +36,9 @@ public class Conversas {
             case "kaionorth": resposta = kaioh(p); break;
             case "kami": resposta = kami(p); break;
             case "hell01": ModMundos.agendar(p, ModMundos.tipoAlem(), ModMundos.CHEGADA_ALEM, 180); resposta = "goz"; break;
+            case "whis": resposta = whis(p); break;
+            case "zeno": resposta = "zeno"; break;
+            case "tournament_announcer": resposta = com.jinryuu.dragonblockc.mundo.Torneio.comecar(p); break;
             case "karin": resposta = karin(p); break;
             case "goku": case "master_roshi": case "piccolo1": case "vegeta2": resposta = mestre(p, skin); break;
             default: resposta = "geral." + p.getRNG().nextInt(FALAS_GERAL);
@@ -91,6 +94,14 @@ public class Conversas {
         if (!p.isSneaking() || !CoreDados.racaEscolhida(p)) return "kami.dica";
         ModMundos.agendar(p, ModMundos.tipoAlem(), ModMundos.CHEGADA_ALEM, 180);
         return "kami.viagem";
+    }
+
+    private static String whis(ServerPlayerEntity p) {
+        boolean la = ModMundos.ehNulo(p.world);
+        if (!CoreDados.racaEscolhida(p) || CoreDados.morto(p) || !p.isSneaking() && !la) return "whis.dica";
+        if (la && !p.isSneaking()) return "whis.dica_volta";
+        com.jinryuu.dragonblockc.mundo.Torneio.viajar(p);
+        return "whis.viagem";
     }
 
     private static String karin(ServerPlayerEntity p) {

@@ -45,7 +45,7 @@ public class EventosRender {
         Anim a = Anim.olhar(e.getPlayer().getUniqueID());
         if (v == null || e.isCanceled() || Minecraft.getInstance().currentScreen != null && e.getPlayer() == Minecraft.getInstance().player) return;
         Forma forma = Forma.porOrdinal(v.forma);
-        float escala = forma == null || !v.corpo ? 1 : forma.escala(), frente = 0, lado = 0, giro = 0;
+        float escala = (forma == null || !v.corpo ? 1 : forma.escala()) * com.jinryuu.dragonblockc.core.Idade.tamanho(v.idade), frente = 0, lado = 0, giro = 0;
         if (a != null) {
             float rapido = Anim.v(a.rapido), solto = 1 - rapido;
             frente = (90 + e.getPlayer().rotationPitch) * rapido + Anim.v(a.frente) * 22 * solto;

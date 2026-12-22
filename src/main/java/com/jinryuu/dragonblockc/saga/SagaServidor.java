@@ -269,7 +269,9 @@ public class SagaServidor {
     public static void mudouDeMundo(PlayerEvent.PlayerChangedDimensionEvent e) {
         if (!(e.getPlayer() instanceof ServerPlayerEntity)) return;
         ServerPlayerEntity p = (ServerPlayerEntity) e.getPlayer();
+        net.minecraft.world.dimension.DimensionType vegeta = com.jinryuu.dragonblockc.mundo.ModMundos.tipoVegeta();
         if (e.getTo() == ModNamek.tipo()) PacoteTexto.titulo(p, "dragonblockc.lugar.namek", "dragonblockc.lugar.namek.texto");
-        else if (e.getFrom() == ModNamek.tipo()) PacoteTexto.titulo(p, "dragonblockc.lugar.terra", "dragonblockc.lugar.terra.texto");
+        else if (e.getTo() == vegeta) PacoteTexto.titulo(p, "dragonblockc.lugar.vegeta", "dragonblockc.lugar.vegeta.texto");
+        else if (e.getFrom() == ModNamek.tipo() || e.getFrom() == vegeta) PacoteTexto.titulo(p, "dragonblockc.lugar.terra", "dragonblockc.lugar.terra.texto");
     }
 }

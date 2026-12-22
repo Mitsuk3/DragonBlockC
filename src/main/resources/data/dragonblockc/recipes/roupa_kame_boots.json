@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "B B",
+    "Y Y"
+  ],
+  "key": {
+    "Y": {
+      "item": "minecraft:black_wool"
+    },
+    "B": {
+      "item": "minecraft:white_wool"
+    }
+  },
+  "result": {
+    "item": "dragonblockc:roupa_kame_boots",
+    "count": 1
+  }
+}

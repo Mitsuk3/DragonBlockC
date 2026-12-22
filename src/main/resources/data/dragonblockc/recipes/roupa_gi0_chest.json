@@ -1,0 +1,20 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "F F",
+    "FWF",
+    " F "
+  ],
+  "key": {
+    "F": {
+      "item": "dragonblockc:strong_fabric"
+    },
+    "W": {
+      "item": "minecraft:white_wool"
+    }
+  },
+  "result": {
+    "item": "dragonblockc:roupa_gi0_chest",
+    "count": 1
+  }
+}

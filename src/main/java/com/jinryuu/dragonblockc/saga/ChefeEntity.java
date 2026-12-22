@@ -37,6 +37,9 @@ public class ChefeEntity extends LutadorEntity {
     private double divisor = 1, forca = 5;
     private boolean lacaio;
     private int semAlvo;
+    private boolean torneio;
+    /** Adversario do torneio: nao conta para a saga. */
+    public void doTorneio() { torneio = true; }
 
     public ChefeEntity(EntityType<? extends ChefeEntity> tipo, World mundo) {
         super(tipo, mundo);
@@ -105,7 +108,7 @@ public class ChefeEntity extends LutadorEntity {
     @Override
     public void onDeath(DamageSource fonte) {
         super.onDeath(fonte);
-        if (!world.isRemote && dono != null) SagaServidor.derrotou(this);
+        if (!world.isRemote && dono != null && !torneio) SagaServidor.derrotou(this);
     }
 
     // ------------------------------------------------------------------ taticas
@@ -201,14 +204,14 @@ public class ChefeEntity extends LutadorEntity {
     @Override
     public void writeAdditional(CompoundNBT n) {
         super.writeAdditional(n);
-        n.putDouble("divisor", divisor); n.putDouble("forca", forca); n.putBoolean("lacaio", lacaio);
+        n.putDouble("divisor", divisor); n.putDouble("forca", forca); n.putBoolean("lacaio", lacaio); n.putBoolean("torneio", torneio);
         if (dono != null) n.putString("dono", dono.toString());
     }
 
     @Override
     public void readAdditional(CompoundNBT n) {
         super.readAdditional(n);
-        divisor = Math.max(1, n.getDouble("divisor")); forca = n.getDouble("forca"); lacaio = n.getBoolean("lacaio");
+        divisor = Math.max(1, n.getDouble("divisor")); forca = n.getDouble("forca"); lacaio = n.getBoolean("lacaio"); torneio = n.getBoolean("torneio");
         barra.setVisible(!lacaio);
         if (n.contains("dono")) dono = UUID.fromString(n.getString("dono"));
     }

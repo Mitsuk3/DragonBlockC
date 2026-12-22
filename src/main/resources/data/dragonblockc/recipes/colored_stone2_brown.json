@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "SS",
+    "SS"
+  ],
+  "key": {
+    "S": {
+      "item": "dragonblockc:colored_stone_brown"
+    }
+  },
+  "result": {
+    "item": "dragonblockc:colored_stone2_brown",
+    "count": 4
+  }
+}

@@ -39,12 +39,15 @@ public class Lugares extends WorldSavedData {
     public enum Tipo {
         ALEM("alem", Onde.FIXO, 0, false, npc("enma", 75, 91, 53), npc("kaionorth", 107, 116, -3719), npc("hell01", 76, 31, 68)),
         TEMPO("tempo", Onde.FIXO, 0, false),
-        KAMI("kami", Onde.FIXO, 0, true, npc("kami", 86, 217, 50), npc("piccolo1", 97, 217, 80), npc("vegeta2", 73, 217, 58), npc("karin", 77, 127, 40)),
+        KAMI("kami", Onde.FIXO, 0, true, npc("kami", 86, 217, 50), npc("piccolo1", 97, 217, 80), npc("vegeta2", 73, 217, 58), npc("karin", 77, 127, 40), npc("whis", 83, 217, 58)),
         CASA_KAME("casa_kame", Onde.AGUA, 250, true, npc("master_roshi", -2, -1, 6)),
         CASA_GOKU("casa_goku", Onde.PLANICIE, 300, true, npc("goku", 8, -1, 6)),
         ARENA_CELL("arena_cell", Onde.PLANICIE, 700, true),
         NAVE_FREEZA("nave_freeza", Onde.NAMEK, 150, true, npc("!soldier1", 12, -1, 0), npc("!soldier2", 12, -1, 4), npc("!soldier3", -12, -1, 0)),
-        CASA_PATRIARCA("casa_patriarca", Onde.NAMEK, 200, true, npc("guru", -5, 1, -7), npc("namek01", -5, 1, -2));
+        CASA_PATRIARCA("casa_patriarca", Onde.NAMEK, 200, true, npc("guru", -5, 1, -7), npc("namek01", -5, 1, -2)),
+        /** Reino Nulo: palco do Torneio do Poder, sala do Zeno e arena da Exposicao Zeno. */
+        NULO("nulo", Onde.FIXO, 0, false, npc("whis", 73, 129, 108), npc("tournament_announcer", 78, 129, 104), npc("zeno", 179, 158, 71),
+                npc("tournament_announcer", 384, 82, 72), npc("whis", 390, 82, 72));
 
         public final String id;
         final Onde onde;
@@ -75,6 +78,17 @@ public class Lugares extends WorldSavedData {
     public static Lugares obter(ServerWorld m) { return m.getSavedData().getOrCreate(Lugares::new, NOME); }
 
     private Lugar achar(Tipo t) { for (Lugar l : lugares) if (l.tipo == t) return l; return null; }
+    /** Lugares que nenhum poder pode quebrar: sao unicos e nao voltam. */
+    public static boolean protegido(World m, BlockPos p) {
+        net.minecraft.world.dimension.DimensionType t = m.getDimension().getType();
+        if (t == net.minecraft.world.dimension.DimensionType.OVERWORLD) {
+            if (!Config.CONSTRUCOES.get()) return false;
+            int x = p.getX(), y = p.getY(), z = p.getZ();
+            return y > 160 && x >= 25 && x <= 129 && z >= -10 && z <= 94 || y > 60 && x >= 68 && x <= 86 && z >= 30 && z <= 51;
+        }
+        return t == ModMundos.tipoTempo() || t == ModMundos.tipoNulo() || t == ModMundos.tipoAlem() && p.getY() > 60;
+    }
+
     /** null se ainda nao foi achado neste mundo. */
     public BlockPos onde(Tipo t) { Lugar l = achar(t); return l == null ? null : l.origem; }
 
@@ -137,7 +151,7 @@ public class Lugares extends WorldSavedData {
     }
 
     private void fixos(World m) {
-        Tipo t = ModMundos.ehAlem(m) ? Tipo.ALEM : ModMundos.ehTempo(m) ? Tipo.TEMPO : m.getDimension().getType() == net.minecraft.world.dimension.DimensionType.OVERWORLD ? Tipo.KAMI : null;
+        Tipo t = ModMundos.ehAlem(m) ? Tipo.ALEM : ModMundos.ehTempo(m) ? Tipo.TEMPO : ModMundos.ehNulo(m) ? Tipo.NULO : m.getDimension().getType() == net.minecraft.world.dimension.DimensionType.OVERWORLD ? Tipo.KAMI : null;
         if (t != null && achar(t) == null) criar(t, BlockPos.ZERO);
     }
 
@@ -201,7 +215,7 @@ public class Lugares extends WorldSavedData {
     /** Titulo na primeira vez que cada jogador chega perto. */
     private void anunciar(ServerWorld m) {
         for (Lugar l : lugares) {
-            if (l.tipo == Tipo.ALEM || l.tipo == Tipo.TEMPO) continue;
+            if (l.tipo == Tipo.ALEM || l.tipo == Tipo.TEMPO || l.tipo == Tipo.NULO) continue;
             BlockPos c = l.tipo == Tipo.KAMI ? new BlockPos(77, 200, 42) : l.origem;
             for (ServerPlayerEntity p : m.getPlayers()) {
                 if (p.getDistanceSq(c.getX(), c.getY(), c.getZ()) > 45 * 45 || CoreDados.dados(p).getBoolean("viu_" + l.tipo.id)) continue;

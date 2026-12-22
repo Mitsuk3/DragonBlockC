@@ -25,17 +25,21 @@ public class Visual {
     public String mechas = "";
     /** Morto: aureola. Fusao: 0 nao, 1 danca, 2 potara, 3 danca que falhou. */
     public boolean morto;
+    /** 0 adulto, 1 crianca, 2 jovem, 3 velho (desejos). */
+    public int idade;
+    /** Poder de luta mostrado pelo scouter. */
+    public long poder;
     public int fusao;
     /** Estados passageiros, usados pelas poses. */
     public boolean voando, bloqueando;
-    /** Tecnica sendo preparada (-1 = nenhuma). */
+    /** Pose da tecnica sendo preparada (Golpe.Lancamento; -1 = nenhuma). */
     public int preparo = -1;
 
     public Visual copiar() {
         Visual v = new Visual();
         v.raca = raca; v.forma = forma; v.cabelo = cabelo; v.rosto = rosto; v.corPele = corPele; v.corCabelo = corCabelo;
         v.corOlhos = corOlhos; v.corAura = corAura; v.corpo = corpo; v.caudaEnrolada = caudaEnrolada; v.carregando = carregando;
-        v.feminino = feminino; v.mechas = mechas; v.morto = morto; v.fusao = fusao;
+        v.feminino = feminino; v.mechas = mechas; v.morto = morto; v.fusao = fusao; v.idade = idade; v.poder = poder;
         v.voando = voando; v.bloqueando = bloqueando; v.preparo = preparo;
         return v;
     }
@@ -69,6 +73,7 @@ public class Visual {
         Visual v = CoreDados.lerVisual(p);
         v.carregando = CoreRegras.CARREGANDO.contains(p.getUniqueID());
         v.morto = CoreDados.morto(p);
+        v.poder = CoreRegras.poder(p);
         Fusao.vestir(p, v);
         v.voando = com.jinryuu.dragonblockc.movimento.Movimento.VOANDO.contains(p.getUniqueID());
         v.bloqueando = com.jinryuu.dragonblockc.movimento.Movimento.bloqueando(p);
@@ -79,7 +84,7 @@ public class Visual {
     public void escrever(PacketBuffer b) {
         b.writeInt(raca); b.writeInt(forma); b.writeInt(cabelo); b.writeInt(rosto); b.writeInt(corPele); b.writeInt(corCabelo);
         b.writeInt(corOlhos); b.writeInt(corAura); b.writeBoolean(corpo); b.writeBoolean(caudaEnrolada); b.writeBoolean(carregando);
-        b.writeInt(feminino); b.writeString(mechas, Mechas.TAMANHO); b.writeBoolean(morto); b.writeInt(fusao);
+        b.writeInt(feminino); b.writeString(mechas, Mechas.TAMANHO); b.writeBoolean(morto); b.writeInt(fusao); b.writeInt(idade); b.writeLong(poder);
         b.writeBoolean(voando); b.writeBoolean(bloqueando); b.writeInt(preparo);
     }
 
@@ -87,13 +92,13 @@ public class Visual {
         Visual v = new Visual();
         v.raca = b.readInt(); v.forma = b.readInt(); v.cabelo = b.readInt(); v.rosto = b.readInt(); v.corPele = b.readInt(); v.corCabelo = b.readInt();
         v.corOlhos = b.readInt(); v.corAura = b.readInt(); v.corpo = b.readBoolean(); v.caudaEnrolada = b.readBoolean(); v.carregando = b.readBoolean();
-        v.feminino = b.readInt(); v.mechas = b.readString(Mechas.TAMANHO); v.morto = b.readBoolean(); v.fusao = b.readInt();
+        v.feminino = b.readInt(); v.mechas = b.readString(Mechas.TAMANHO); v.morto = b.readBoolean(); v.fusao = b.readInt(); v.idade = b.readInt(); v.poder = b.readLong();
         v.voando = b.readBoolean(); v.bloqueando = b.readBoolean(); v.preparo = b.readInt();
         return v;
     }
 
     /** Resumo para saber se algo mudou desde o ultimo envio. */
     public int resumo() {
-        return Objects.hash(raca, forma, cabelo, rosto, corPele, corCabelo, corOlhos, corAura, corpo, caudaEnrolada, carregando, voando, bloqueando, preparo, feminino, mechas, morto, fusao);
+        return Objects.hash(raca, forma, cabelo, rosto, corPele, corCabelo, corOlhos, corAura, corpo, caudaEnrolada, carregando, voando, bloqueando, preparo, feminino, mechas, morto, fusao, idade, poder);
     }
 }

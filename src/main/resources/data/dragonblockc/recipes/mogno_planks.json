@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    {
+      "item": "dragonblockc:mogno_log"
+    }
+  ],
+  "result": {
+    "item": "dragonblockc:mogno_planks",
+    "count": 4
+  }
+}

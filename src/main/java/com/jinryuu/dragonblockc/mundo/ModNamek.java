@@ -61,6 +61,10 @@ public class ModNamek {
     public static final RegistryObject<Biome> BIOMA = BIOMAS.register("namek", NamekBiome::new);
     private static final RegistryObject<Feature<NoFeatureConfig>> AJISA = ESTRUTURAS.register("ajisa", () -> new AjisaFeature(NoFeatureConfig::deserialize));
 
+    private static final RegistryObject<Feature<NoFeatureConfig>> MUSGO = ESTRUTURAS.register("musgo_medicinal", () -> new MusgoFeature(NoFeatureConfig::deserialize));
+    /** Cerejeiras, mognos e bordos nos biomas de floresta da Terra. */
+    public static final RegistryObject<Feature<NoFeatureConfig>> ARVORES = ESTRUTURAS.register("arvores", () -> new ArvoreFeature(NoFeatureConfig::deserialize));
+
     private static final List<RegistryObject<Feature<NoFeatureConfig>>> CONSTRUCOES = new ArrayList<>();
     static {
         for (ConstrucaoFeature.Tipo t : ConstrucaoFeature.Tipo.values()) {
@@ -69,6 +73,8 @@ public class ModNamek {
     }
 
     private static final Set<UUID> VIAGENS = new LinkedHashSet<>();
+
+    static Feature<NoFeatureConfig> construcao(ConstrucaoFeature.Tipo t) { return CONSTRUCOES.get(t.ordinal()).get(); }
 
     public static void registrar(IEventBus bus) {
         DIMENSOES.register(bus);
@@ -81,9 +87,12 @@ public class ModNamek {
         NamekBiome b = (NamekBiome) BIOMA.get();
         DefaultBiomeFeatures.addCarvers(b);
         DefaultBiomeFeatures.addOres(b);
+        b.addFeature(GenerationStage.Decoration.VEGETAL_DECORATION, MUSGO.get().withConfiguration(IFeatureConfig.NO_FEATURE_CONFIG)
+                .withPlacement(Placement.COUNT_HEIGHTMAP.configure(new FrequencyConfig(1))));
         b.addFeature(GenerationStage.Decoration.VEGETAL_DECORATION, AJISA.get().withConfiguration(IFeatureConfig.NO_FEATURE_CONFIG)
                 .withPlacement(Placement.COUNT_HEIGHTMAP.configure(new FrequencyConfig(2))));
         for (RegistryObject<Feature<NoFeatureConfig>> f : CONSTRUCOES) {
+            if (f != CONSTRUCOES.get(ConstrucaoFeature.Tipo.ALDEIA.ordinal())) continue; // as outras sao de outros planetas
             b.addFeature(GenerationStage.Decoration.SURFACE_STRUCTURES, f.get().withConfiguration(IFeatureConfig.NO_FEATURE_CONFIG)
                     .withPlacement(Placement.COUNT_HEIGHTMAP.configure(new FrequencyConfig(1))));
         }

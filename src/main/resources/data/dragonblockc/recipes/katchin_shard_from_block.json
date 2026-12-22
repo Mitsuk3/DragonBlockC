@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    {
+      "item": "dragonblockc:katchin_block_0"
+    }
+  ],
+  "result": {
+    "item": "dragonblockc:katchin_shard",
+    "count": 9
+  }
+}

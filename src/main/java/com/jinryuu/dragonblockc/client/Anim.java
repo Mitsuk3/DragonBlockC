@@ -23,7 +23,7 @@ public class Anim {
     private static final Map<UUID, Anim> TODOS = new HashMap<>();
 
     /** [0] = valor atual, [1] = do tick anterior. */
-    final float[] voo = new float[2], rapido = new float[2], carga = new float[2], bloqueio = new float[2], frente = new float[2], lado = new float[2], inclina = new float[2];
+    final float[] voo = new float[2], rapido = new float[2], carga = new float[2], bloqueio = new float[2], frente = new float[2], lado = new float[2], inclina = new float[2], rugido = new float[2];
     int dash, dashLado, dashFrente, golpe, golpeTicks, disparo, preparo = -1, ultimoPreparo = -1;
     /** Forma da cena em andamento (-1 = nenhuma) e ticks passados. */
     int cena = -1, cenaTicks;
@@ -60,6 +60,7 @@ public class Anim {
     }
 
     private void atualizar(AbstractClientPlayerEntity p, Visual v) {
+        int prep = p == Minecraft.getInstance().player && TelaEditorTecnica.pose >= 0 ? TelaEditorTecnica.pose : v.preparo;
         visto = Minecraft.getInstance().player.ticksExisted;
         Vec3d m = new Vec3d(p.getPosX() - p.prevPosX, p.getPosY() - p.prevPosY, p.getPosZ() - p.prevPosZ);
         double vel = m.length();
@@ -69,6 +70,7 @@ public class Anim {
         ir(voo, voa ? 1 : 0, 0.15f);
         ir(rapido, veloz ? 1 : 0, 0.12f);
         ir(carga, v.carregando ? 1 : 0, 0.2f);
+        ir(rugido, v.carregando || prep >= 0 || disparo > 0 ? 1 : 0, 0.25f);
         ir(bloqueio, v.bloqueando ? 1 : 0, 0.34f);
         double yaw = Math.toRadians(p.rotationYaw);
         double f = -Math.sin(yaw) * m.x + Math.cos(yaw) * m.z, l = -Math.cos(yaw) * m.x - Math.sin(yaw) * m.z;
@@ -83,8 +85,8 @@ public class Anim {
         if (dash > 0) dash--;
         if (golpeTicks > 0) golpeTicks--;
         if (disparo > 0) disparo--;
-        if (preparo >= 0 && v.preparo < 0) { ultimoPreparo = preparo; disparo = 12; }
-        preparo = v.preparo;
+        if (preparo >= 0 && prep < 0) { ultimoPreparo = preparo; disparo = 12; }
+        preparo = prep;
         if (cena >= 0 && ++cenaTicks > Cenas.FIM + 20) cena = -1;
     }
 }

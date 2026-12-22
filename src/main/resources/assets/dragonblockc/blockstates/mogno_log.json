@@ -1,0 +1,16 @@
+{
+  "variants": {
+    "axis=y": {
+      "model": "dragonblockc:block/mogno_log"
+    },
+    "axis=z": {
+      "model": "dragonblockc:block/mogno_log",
+      "x": 90
+    },
+    "axis=x": {
+      "model": "dragonblockc:block/mogno_log",
+      "x": 90,
+      "y": 90
+    }
+  }
+}

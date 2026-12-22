@@ -19,7 +19,7 @@ public class CoreRegras {
 
     public static double efetivo(PlayerEntity p, int i) {
         Raca r = Raca.porIndice(CoreDados.raca(p));
-        double v = (5 + CoreDados.attr(p, i) + Fusao.extra(p, i)) * r.mult[i] * Fusao.fator(p);
+        double v = (5.0 + CoreDados.attr(p, i) + Fusao.extra(p, i)) * r.mult[i] * Fusao.fator(p) * Idade.fator(p, i);
         if (i != VON && i != MEN) v *= formaMult(p);
         return v;
     }
@@ -59,6 +59,7 @@ public class CoreRegras {
         CoreDados.marcarUsada(p, f);
         aplicarVida(p);
         com.jinryuu.dragonblockc.cena.Cenas.onda(p, f);
+        com.jinryuu.dragonblockc.ki.Pressao.estouro(p);
         p.sendStatusMessage(new net.minecraft.util.text.TranslationTextComponent("dragonblockc.forma." + f.id), true);
         com.jinryuu.dragonblockc.rede.Rede.enviarVisual(p);
         com.jinryuu.dragonblockc.saga.SagaServidor.transformou(p, f);
@@ -82,6 +83,14 @@ public class CoreRegras {
         p.sendStatusMessage(new StringTextComponent(texto), true);
     }
 
+    /** Numero do scouter: 10 pontos de atributo = cerca de 100; cresce com a forma e a liberacao. */
+    public static long poder(PlayerEntity p) {
+        if (!CoreDados.racaEscolhida(p)) return 5;
+        double s = 0;
+        for (int i = 0; i < CoreDados.ATRIBUTOS.length; i++) s += efetivo(p, i);
+        return (long) (s * s / 25.0 * CoreDados.lib(p) / 100.0);
+    }
+
     public static long kiMax(PlayerEntity p) { return (long) (100 + efetivo(p, VON) * 10 + efetivo(p, ESP) * 5); }
     public static double bonusVida(PlayerEntity p) { return (efetivo(p, CON) - 5) * 0.5; }
     public static double bonusDano(PlayerEntity p) { return (efetivo(p, FOR) - 5) * 0.2 * CoreDados.lib(p) / 100.0; }
@@ -103,11 +112,19 @@ public class CoreRegras {
         }
     }
 
+    /** Quantos pontos o TP compra de uma vez. */
+    public static long maximoPagavel(long atual, long tp) {
+        double b = atual + 4.5;
+        long q = (long) Math.max(0, Math.sqrt(b * b + 2.0 * tp) - b) + 2; // raiz da conta de custoMelhoria, com folga para o arredondamento
+        while (q > 0 && custoMelhoria(atual, q) > tp) q -= Math.max(1, q / 1_000_000);
+        return q;
+    }
+
     public static void aplicarVida(PlayerEntity p) {
         IAttributeInstance vida = p.getAttribute(SharedMonsterAttributes.MAX_HEALTH);
         if (vida == null) return;
         vida.removeModifier(VIDA_UUID);
-        double extra = bonusVida(p);
+        double extra = Math.min(bonusVida(p), Float.MAX_VALUE / 8.0);
         if (extra != 0) {
             vida.applyModifier(new AttributeModifier(VIDA_UUID, "dragonblockc_core_vida", extra, AttributeModifier.Operation.ADDITION));
         }

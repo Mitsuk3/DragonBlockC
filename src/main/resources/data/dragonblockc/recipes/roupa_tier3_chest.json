@@ -1,0 +1,20 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "D D",
+    " X ",
+    " D "
+  ],
+  "key": {
+    "X": {
+      "item": "dragonblockc:roupa_tier0_chest"
+    },
+    "D": {
+      "item": "minecraft:brown_dye"
+    }
+  },
+  "result": {
+    "item": "dragonblockc:roupa_tier3_chest",
+    "count": 1
+  }
+}

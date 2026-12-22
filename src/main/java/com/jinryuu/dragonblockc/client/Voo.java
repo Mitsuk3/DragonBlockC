@@ -74,7 +74,8 @@ public class Voo {
         if (esq) alvo = alvo.add(direita.scale(-0.75));
 
         double fator = ClienteEstado.velocidade * (0.5 + ClienteEstado.lib / 200.0);
-        double max = (corre ? VELOZ : NORMAL) * fator, rapidez = vel.length();
+        // O servidor do Minecraft recusa mais de 10 blocos por tick: este e o unico teto.
+        double max = Math.min(8.5, (corre ? VELOZ : NORMAL) * fator), rapidez = vel.length();
         if (alvo.lengthSquared() > 0.001) {
             double passo = Math.max(0.12 * fator, Math.min(max, rapidez + ACELERA * fator * (corre ? 2 : 1)));
             Vec3d desejada = alvo.normalize().scale(passo);

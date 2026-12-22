@@ -1294,5 +1294,103 @@
     "base": "roupa_zfighter2",
     "slot": "FEET",
     "tingivel": false
+  },
+  {
+    "id": "roupa_android21_chest",
+    "base": "roupa_android21",
+    "slot": "CHEST",
+    "tingivel": false,
+    "n9": true
+  },
+  {
+    "id": "roupa_android21_braco_chest",
+    "base": "roupa_android21_braco",
+    "slot": "CHEST",
+    "tingivel": false,
+    "n9": true
+  },
+  {
+    "id": "roupa_android21_perna_legs",
+    "base": "roupa_android21_perna",
+    "slot": "LEGS",
+    "tingivel": false,
+    "n9": true
+  },
+  {
+    "id": "roupa_zfighter3_chest",
+    "base": "roupa_zfighter3",
+    "slot": "CHEST",
+    "tingivel": false,
+    "n9": true
+  },
+  {
+    "id": "roupa_bodysuit0_chest",
+    "base": "roupa_bodysuit0",
+    "slot": "CHEST",
+    "tingivel": true,
+    "n9": true
+  },
+  {
+    "id": "roupa_bodysuit1_chest",
+    "base": "roupa_bodysuit1",
+    "slot": "CHEST",
+    "tingivel": true,
+    "n9": true
+  },
+  {
+    "id": "roupa_bodysuit2_chest",
+    "base": "roupa_bodysuit2",
+    "slot": "CHEST",
+    "tingivel": true,
+    "n9": true
+  },
+  {
+    "id": "roupa_bodysuit3_chest",
+    "base": "roupa_bodysuit3",
+    "slot": "CHEST",
+    "tingivel": true,
+    "n9": true
+  },
+  {
+    "id": "roupa_bodysuit4_chest",
+    "base": "roupa_bodysuit4",
+    "slot": "CHEST",
+    "tingivel": true,
+    "n9": true
+  },
+  {
+    "id": "roupa_bodysuit5_chest",
+    "base": "roupa_bodysuit5",
+    "slot": "CHEST",
+    "tingivel": true,
+    "n9": true
+  },
+  {
+    "id": "roupa_bodysuit6_chest",
+    "base": "roupa_bodysuit6",
+    "slot": "CHEST",
+    "tingivel": true,
+    "n9": true
+  },
+  {
+    "id": "roupa_bodysuit7_chest",
+    "base": "roupa_bodysuit7",
+    "slot": "CHEST",
+    "tingivel": true,
+    "n9": true
+  },
+  {
+    "id": "roupa_creeper_chest",
+    "base": "roupa_creeper",
+    "slot": "CHEST",
+    "tingivel": false,
+    "n9": true
+  },
+  {
+    "id": "roupa_enderman_chest",
+    "base": "roupa_enderman",
+    "slot": "CHEST",
+    "tingivel": false,
+    "n9": true
   }
 ]

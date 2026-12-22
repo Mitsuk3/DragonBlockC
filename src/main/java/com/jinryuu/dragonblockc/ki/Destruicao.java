@@ -82,7 +82,8 @@ public class Destruicao {
         return n;
     }
 
-    private static boolean remover(ServerWorld m, BlockPos p) {
+    static boolean remover(ServerWorld m, BlockPos p) {
+        if (com.jinryuu.dragonblockc.mundo.Lugares.protegido(m, p)) return false;
         if (p.getY() < 1 || p.getY() > 255 || !m.isBlockLoaded(p)) return false;
         BlockState s = m.getBlockState(p);
         if (s.isAir(m, p) || s.getMaterial().isLiquid() || s.getBlock() instanceof EsferaBlock) return false;

@@ -58,6 +58,7 @@ public class CoreDados {
         v.mechas = d.getString("mechas");
         v.corpo = !d.contains("corpo") || d.getBoolean("corpo");
         v.caudaEnrolada = d.getBoolean("caudaEnrolada");
+        v.idade = d.getInt("idade");
         return v;
     }
 
@@ -113,6 +114,6 @@ public class CoreDados {
     public static long totalPontos(PlayerEntity p) {
         long s = 0;
         for (int i = 0; i < ATRIBUTOS.length; i++) s += attr(p, i) + Fusao.extra(p, i);
-        return s;
+        return s < 0 ? Long.MAX_VALUE : s; // estourou o maior numero que cabe
     }
 }

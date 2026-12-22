@@ -1,0 +1,13 @@
+{
+  "variants": {
+    "type=bottom": {
+      "model": "dragonblockc:block/sakura_slab"
+    },
+    "type=top": {
+      "model": "dragonblockc:block/sakura_slab_top"
+    },
+    "type=double": {
+      "model": "dragonblockc:block/sakura_planks"
+    }
+  }
+}

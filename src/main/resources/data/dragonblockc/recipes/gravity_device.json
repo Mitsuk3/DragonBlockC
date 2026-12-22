@@ -1,0 +1,23 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "IKI",
+    "CCC",
+    "KIK"
+  ],
+  "key": {
+    "C": {
+      "item": "dragonblockc:alien_chip_3"
+    },
+    "I": {
+      "item": "minecraft:iron_ingot"
+    },
+    "K": {
+      "item": "dragonblockc:katchin_shard"
+    }
+  },
+  "result": {
+    "item": "dragonblockc:gravity_device",
+    "count": 1
+  }
+}

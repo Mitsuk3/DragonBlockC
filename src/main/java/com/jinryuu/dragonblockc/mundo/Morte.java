@@ -9,8 +9,6 @@ import com.jinryuu.dragonblockc.rede.PacoteTexto;
 import com.jinryuu.dragonblockc.rede.Rede;
 import net.minecraft.entity.player.PlayerEntity;
 import net.minecraft.entity.player.ServerPlayerEntity;
-import net.minecraft.potion.EffectInstance;
-import net.minecraft.potion.Effects;
 import net.minecraft.util.text.TranslationTextComponent;
 import net.minecraftforge.event.TickEvent;
 import net.minecraftforge.event.entity.living.LivingDeathEvent;
@@ -89,7 +87,6 @@ public class Morte {
         int resta = CoreDados.dados(p).getInt("salaTempo") - 1;
         if (resta <= 0) { p.sendStatusMessage(new TranslationTextComponent("dragonblockc.sala.acabou"), true); sair(p); return; }
         CoreDados.dados(p).putInt("salaTempo", resta);
-        p.addPotionEffect(new EffectInstance(Effects.SLOWNESS, 40, 0, false, false)); // gravidade maior
         if (resta % 5 != 0) return;
         // Treinar rende mais do que ficar parado.
         boolean treina = p.isSwingInProgress || p.isSprinting() || CoreRegras.CARREGANDO.contains(p.getUniqueID()) || CoreRegras.forma(p) != null;

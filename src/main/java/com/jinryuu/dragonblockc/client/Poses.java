@@ -1,7 +1,8 @@
 package com.jinryuu.dragonblockc.client;
 
 import com.jinryuu.dragonblockc.cena.Cenas;
-import com.jinryuu.dragonblockc.ki.Tecnica;
+import com.jinryuu.dragonblockc.ki.Golpe;
+import com.jinryuu.dragonblockc.ki.Golpe.Lancamento;
 import net.minecraft.client.renderer.entity.model.BipedModel;
 import net.minecraft.client.renderer.model.ModelRenderer;
 import net.minecraft.entity.LivingEntity;
@@ -55,8 +56,8 @@ public class Poses {
             bracos(m, carga, -0.45f + treme, 0.25f, 0.55f + treme);
             pernas(m, carga * (1 - voo), 0, 0, 0.16f);
         }
-        if (a.preparo >= 0) preparar(m, Tecnica.porOrdinal(a.preparo), idade);
-        else if (a.disparo > 0) disparar(m, Tecnica.porOrdinal(a.ultimoPreparo), Math.min(1, a.disparo / 4f), pitch);
+        if (a.preparo >= 0) preparar(m, Golpe.de(Lancamento.values(), a.preparo), idade);
+        else if (a.disparo > 0) disparar(m, Golpe.de(Lancamento.values(), Math.max(0, a.ultimoPreparo)), Math.min(1, a.disparo / 4f), pitch);
 
         if (a.golpeTicks > 0) golpe(m, a);
         float bloqueio = Anim.v(a.bloqueio);
@@ -66,30 +67,39 @@ public class Poses {
         m.bipedHeadwear.copyModelAngles(m.bipedHead);
     }
 
-    private static void preparar(BipedModel<?> m, Tecnica t, float idade) {
+    /** Uma pose para cada jeito de lancar (ver Golpe.Lancamento). */
+    private static void preparar(BipedModel<?> m, Lancamento l, float idade) {
         float treme = MathHelper.sin(idade * 2.2f) * 0.02f;
-        switch (t) {
-            case KAMEHAMEHA: case GALICK: // maos juntas ao lado da cintura
+        switch (l) {
+            case CINTURA: // maos juntas ao lado da cintura
                 ir(m.bipedRightArm, 1, 0.45f + treme, 0.2f, 0.25f);
                 ir(m.bipedLeftArm, 1, -0.55f + treme, 0.95f, 0.35f);
                 pernas(m, 0.7f, 0.25f, -0.35f, 0.08f);
                 break;
-            case FINAL_FLASH: bracos(m, 1, 0, 0, 1.5f + treme); break;
-            case MASENKO: bracos(m, 1, -2.7f + treme, -0.4f, 0); break;
-            case GENKI: case SUPERNOVA: case BOLA_VINGANCA: bracos(m, 1, -3.05f + treme, 0, 0.12f); break;
-            case MAKANKO: ir(m.bipedRightArm, 1, -2.25f, -0.55f, treme); break;
-            case KIENZAN: ir(m.bipedRightArm, 1, -3.0f, 0, 0.1f + treme); break;
-            case KIKOHO: bracos(m, 1, -1.5f, -0.55f, treme); break;
+            case BRACOS_ABERTOS: bracos(m, 1, 0, 0, 1.5f + treme); pernas(m, 0.6f, 0, 0, 0.14f); break;
+            case TESTA: bracos(m, 1, -2.45f + treme, -0.5f, 0); break;
+            case ACIMA: bracos(m, 1, -3.05f + treme, 0, 0.12f); break;
+            case DUAS_MAOS: bracos(m, 1, -1.5f, -0.5f, treme); pernas(m, 0.6f, 0.2f, -0.3f, 0.06f); break;
+            case DEDO: ir(m.bipedRightArm, 1, -1.62f + treme, -0.12f, 0); ir(m.bipedLeftArm, 0.6f, 0.1f, 0, -0.35f); break;
+            case BOCA: // peito aberto, cabeca para tras
+                bracos(m, 1, 0.55f + treme, 0, 0.45f);
+                ir(m.bipedHead, 0.7f, m.bipedHead.rotateAngleX - 0.35f, m.bipedHead.rotateAngleY, 0);
+                break;
+            case OLHOS: bracos(m, 1, -0.75f, -0.9f, 0); break; // bracos cruzados
+            case PEITO: bracos(m, 1, 0.3f + treme, 0, 0.75f); pernas(m, 0.6f, 0, 0, 0.14f); break;
+            case CHUTE: ir(m.bipedRightLeg, 1, 0.75f + treme, 0, 0.05f); bracos(m, 0.8f, -0.3f, 0, 0.7f); break;
+            case GIRO: bracos(m, 1, 0, 0, 1.35f + treme); pernas(m, 0.8f, 0.15f, -0.15f, 0.05f); break;
             default: ir(m.bipedRightArm, 1, -1.5f + treme, -0.1f, 0);
         }
     }
 
-    private static void disparar(BipedModel<?> m, Tecnica t, float q, float pitch) {
+    private static void disparar(BipedModel<?> m, Lancamento l, float q, float pitch) {
         float x = -1.55f + (float) Math.toRadians(pitch);
-        switch (t) {
-            case RAJADA: case DODONPA: case MAKANKO: case KIENZAN: case RAIO_MORTE: case RAIO_DOCE: case CHUVA: case GRANADA:
-                ir(m.bipedRightArm, q, x, -0.05f, 0);
-                break;
+        switch (l) {
+            case UMA_MAO: case DEDO: ir(m.bipedRightArm, q, x, -0.05f, 0); break;
+            case BOCA: case OLHOS: case PEITO: bracos(m, q, 0.7f, 0, 0.35f); break;
+            case CHUTE: ir(m.bipedRightLeg, q, -1.6f, -0.1f, 0); bracos(m, q, 0.3f, 0, 0.6f); break;
+            case GIRO: bracos(m, q, 0, 0, 1.55f); break;
             default:
                 bracos(m, q, x, -0.2f, 0);
                 pernas(m, q * 0.6f, 0.3f, -0.4f, 0.05f);

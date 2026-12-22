@@ -115,16 +115,41 @@ public class DragaoEntity extends CreatureEntity {
     private boolean podePedir(ServerPlayerEntity j) { return isAlive() && restantes > 0 && j.getUniqueID().equals(dono); }
 
     private void abrirPedidos(ServerPlayerEntity j) {
-        Rede.CANAL.send(PacketDistributor.PLAYER.with(() -> j), new PacoteAbrirDesejos(getEntityId(), ehPorunga(), restantes));
+        Rede.CANAL.send(PacketDistributor.PLAYER.with(() -> j), new PacoteAbrirDesejos(getEntityId(), ehPorunga(), restantes, mortos(j)));
+    }
+
+    private static java.util.List<String> mortos(ServerPlayerEntity j) {
+        java.util.List<String> l = new java.util.ArrayList<>();
+        for (ServerPlayerEntity p : j.getServer().getPlayerList().getPlayers()) {
+            if (CoreDados.morto(p) && l.size() < 200) { l.add(p.getUniqueID().toString()); l.add(p.getGameProfile().getName()); }
+        }
+        return l;
     }
 
     /** Chamado pelo pacote do cliente; tudo e conferido de novo aqui. */
-    public void conceder(ServerPlayerEntity j, Desejo desejo, int cor) {
+    public void conceder(ServerPlayerEntity j, Desejo desejo, int cor, String quem) {
         if (desejo == null || !podePedir(j) || !desejo.disponivel(ehPorunga()) || getDistanceSq(j) > 64 * 64) return;
         if (desejo == Desejo.COR_AURA) {
             CoreDados.setCorAura(j, cor);
         } else if (desejo == Desejo.REVIVER) {
             CoreDados.setVidasExtras(j, CoreDados.vidasExtras(j) + 1);
+        } else if (desejo == Desejo.REVIVER_OUTRO || desejo == Desejo.REVIVER_TODOS) {
+            int n = 0;
+            for (ServerPlayerEntity p : j.getServer().getPlayerList().getPlayers()) {
+                if (!CoreDados.morto(p) || desejo == Desejo.REVIVER_OUTRO && !p.getUniqueID().toString().equals(quem)) continue;
+                com.jinryuu.dragonblockc.mundo.Morte.reviver(p);
+                n++;
+            }
+            if (n == 0) { // ninguem a reviver: o desejo nao se gasta
+                j.sendStatusMessage(new net.minecraft.util.text.TranslationTextComponent("dragonblockc.desejo.ninguem"), true);
+                return;
+            }
+        } else if (desejo == Desejo.CRIANCA || desejo == Desejo.JOVEM || desejo == Desejo.ADULTO || desejo == Desejo.VELHO) {
+            CoreDados.dados(j).putInt("idade", desejo == Desejo.CRIANCA ? 1 : desejo == Desejo.JOVEM ? 2 : desejo == Desejo.VELHO ? 3 : 0);
+            com.jinryuu.dragonblockc.core.CoreRegras.aplicarVida(j);
+            Rede.enviarVisual(j);
+        } else if (desejo == Desejo.PLANETA) {
+            com.jinryuu.dragonblockc.mundo.ModMundos.agendarPlaneta(j, Math.max(0, Math.min(com.jinryuu.dragonblockc.mundo.ModMundos.PLANETAS - 1, cor)));
         } else if (desejo == Desejo.CORES) {
             for (String c : new String[]{"corPele", "corCabelo", "corOlhos", "corAura"}) CoreDados.dados(j).remove(c);
             Rede.enviarVisual(j);

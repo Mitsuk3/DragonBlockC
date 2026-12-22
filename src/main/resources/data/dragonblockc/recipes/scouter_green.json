@@ -1,0 +1,25 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "YC",
+    "GX"
+  ],
+  "key": {
+    "X": {
+      "item": "dragonblockc:warenai_crystal"
+    },
+    "G": {
+      "item": "minecraft:glass"
+    },
+    "Y": {
+      "item": "minecraft:green_dye"
+    },
+    "C": {
+      "item": "dragonblockc:alien_chip_1"
+    }
+  },
+  "result": {
+    "item": "dragonblockc:scouter_green",
+    "count": 1
+  }
+}

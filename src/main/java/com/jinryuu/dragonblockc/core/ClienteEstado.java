@@ -14,10 +14,13 @@ public class ClienteEstado {
     public static float velocidade = 1, maestria;
     /** true depois do primeiro pacote do servidor (antes disso raca = -1 nao quer dizer nada). */
     public static boolean recebido;
+    /** Tecnicas criadas pelo proprio jogador e numeros da tela de status (null ate chegarem). */
+    public static java.util.List<com.jinryuu.dragonblockc.ki.Golpe> tecnicas = new java.util.ArrayList<>();
+    public static com.jinryuu.dragonblockc.rede.PacoteStatus status;
     public static final Map<UUID, Visual> VISUAIS = new HashMap<>();
 
     /** Ao sair do mundo. */
-    public static void limpar() { recebido = false; raca = -1; forma = -1; tecnica = 0; carregando = false; VISUAIS.clear(); }
+    public static void limpar() { recebido = false; raca = -1; forma = -1; tecnica = 0; carregando = false; VISUAIS.clear(); tecnicas = new java.util.ArrayList<>(); status = null; }
 
     public static void atualizar(long ki, long kiMax, long tp, int lib, int raca, int forma, boolean carregando, int tecnica, int recarga, float velocidade, float maestria) {
         recargaRacial = recarga; ClienteEstado.velocidade = velocidade; ClienteEstado.maestria = maestria;

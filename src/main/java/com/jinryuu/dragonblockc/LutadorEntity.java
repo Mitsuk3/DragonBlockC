@@ -75,6 +75,14 @@ public class LutadorEntity extends CreatureEntity {
             getAttribute(SharedMonsterAttributes.MAX_HEALTH).setBaseValue(120);
             setHealth(120);
         }
+        if ((motivo == SpawnReason.NATURAL || motivo == SpawnReason.CHUNK_GENERATION) && com.jinryuu.dragonblockc.mundo.ModMundos.ehVegeta(mundo)) {
+            int x = rand.nextInt(10);
+            hostil = x < 6;
+            vestir(x == 0 ? "saibaiman" : x < 5 ? "saiyan01" : "saiyan02");
+            getAttribute(SharedMonsterAttributes.MAX_HEALTH).setBaseValue(90);
+            getAttribute(SharedMonsterAttributes.ATTACK_DAMAGE).setBaseValue(9);
+            setHealth(90);
+        }
         return super.onInitialSpawn(mundo, dificuldade, motivo, dados, nbt);
     }
 

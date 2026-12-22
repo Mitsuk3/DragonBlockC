@@ -1,0 +1,23 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "K K",
+    "ICI",
+    "IKI"
+  ],
+  "key": {
+    "I": {
+      "item": "minecraft:iron_block"
+    },
+    "K": {
+      "item": "dragonblockc:katchin_block_0"
+    },
+    "C": {
+      "item": "dragonblockc:roupa_tier0_chest"
+    }
+  },
+  "result": {
+    "item": "dragonblockc:weight_suit",
+    "count": 1
+  }
+}

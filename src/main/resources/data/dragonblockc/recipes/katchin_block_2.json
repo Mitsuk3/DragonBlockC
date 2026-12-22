@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "AA",
+    "AA"
+  ],
+  "key": {
+    "A": {
+      "item": "dragonblockc:katchin_block_1"
+    }
+  },
+  "result": {
+    "item": "dragonblockc:katchin_block_2",
+    "count": 4
+  }
+}

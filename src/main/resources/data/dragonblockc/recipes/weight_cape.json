@@ -1,0 +1,23 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "IFI",
+    "FKF",
+    "FFF"
+  ],
+  "key": {
+    "F": {
+      "item": "dragonblockc:strong_fabric"
+    },
+    "I": {
+      "item": "minecraft:iron_block"
+    },
+    "K": {
+      "item": "dragonblockc:katchin_shard"
+    }
+  },
+  "result": {
+    "item": "dragonblockc:weight_cape",
+    "count": 1
+  }
+}

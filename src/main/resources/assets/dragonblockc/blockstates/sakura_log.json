@@ -1,0 +1,16 @@
+{
+  "variants": {
+    "axis=y": {
+      "model": "dragonblockc:block/sakura_log"
+    },
+    "axis=z": {
+      "model": "dragonblockc:block/sakura_log",
+      "x": 90
+    },
+    "axis=x": {
+      "model": "dragonblockc:block/sakura_log",
+      "x": 90,
+      "y": 90
+    }
+  }
+}

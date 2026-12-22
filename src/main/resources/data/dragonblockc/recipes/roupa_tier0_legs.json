@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "XXX",
+    "X X",
+    "X X"
+  ],
+  "key": {
+    "X": {
+      "item": "dragonblockc:warenai_crystal"
+    }
+  },
+  "result": {
+    "item": "dragonblockc:roupa_tier0_legs",
+    "count": 1
+  }
+}

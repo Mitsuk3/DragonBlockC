@@ -1,0 +1,8 @@
+{
+  "parent": "block/cube_bottom_top",
+  "textures": {
+    "top": "dragonblockc:block/gravity_device_on_top",
+    "side": "dragonblockc:block/gravity_device_on_side",
+    "bottom": "dragonblockc:block/gravity_device_bottom"
+  }
+}

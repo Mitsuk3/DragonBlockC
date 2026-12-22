@@ -1,0 +1,20 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "BBB",
+    "X X",
+    "X X"
+  ],
+  "key": {
+    "X": {
+      "item": "minecraft:blue_wool"
+    },
+    "B": {
+      "item": "minecraft:light_blue_wool"
+    }
+  },
+  "result": {
+    "item": "dragonblockc:roupa_zfighter2_legs",
+    "count": 1
+  }
+}

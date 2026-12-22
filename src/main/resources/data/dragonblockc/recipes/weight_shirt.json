@@ -1,0 +1,20 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "F F",
+    "FIF",
+    "FFF"
+  ],
+  "key": {
+    "F": {
+      "item": "dragonblockc:strong_fabric"
+    },
+    "I": {
+      "item": "minecraft:iron_block"
+    }
+  },
+  "result": {
+    "item": "dragonblockc:weight_shirt",
+    "count": 1
+  }
+}

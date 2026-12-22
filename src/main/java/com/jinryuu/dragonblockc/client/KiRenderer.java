@@ -1,8 +1,8 @@
 package com.jinryuu.dragonblockc.client;
 
 import com.jinryuu.dragonblockc.DragonBlockC;
+import com.jinryuu.dragonblockc.ki.Golpe;
 import com.jinryuu.dragonblockc.ki.KiEntity;
-import com.jinryuu.dragonblockc.ki.Tecnica;
 import com.mojang.blaze3d.matrix.MatrixStack;
 import com.mojang.blaze3d.vertex.IVertexBuilder;
 import net.minecraft.client.renderer.IRenderTypeBuffer;
@@ -10,93 +10,135 @@ import net.minecraft.client.renderer.RenderType;
 import net.minecraft.client.renderer.Vector3f;
 import net.minecraft.client.renderer.entity.EntityRenderer;
 import net.minecraft.client.renderer.entity.EntityRendererManager;
-import net.minecraft.client.renderer.model.Model;
-import net.minecraft.client.renderer.model.ModelRenderer;
-import net.minecraft.client.renderer.texture.OverlayTexture;
+import net.minecraft.entity.LivingEntity;
 import net.minecraft.util.ResourceLocation;
 import net.minecraft.util.math.MathHelper;
 import net.minecraft.util.math.Vec3d;
 
-/** Nucleo claro e brilho colorido por fora; raios ganham um feixe da origem ate a ponta. */
+import java.util.ArrayList;
+import java.util.List;
+
+/**
+ * Poderes em estilo classico: nucleo solido de cubinhos, casca translucida como a do slime, feixe quadrado como o do sinalizador
+ * e animacao em passos, com textura de pixels. Nada de brilho borrado.
+ */
 public class KiRenderer extends EntityRenderer<KiEntity> {
-    private static final ResourceLocation BRANCO = new ResourceLocation(DragonBlockC.MODID, "textures/entity/branco.png");
-    private final Cubo cubo = new Cubo();
+    private static final int QUADROS = 4;
+    private static final ResourceLocation[][] TEXTURAS = new ResourceLocation[Golpe.Estilo.values().length][QUADROS];
+    static {
+        for (Golpe.Estilo e : Golpe.Estilo.values()) for (int i = 0; i < QUADROS; i++) {
+            TEXTURAS[e.ordinal()][i] = new ResourceLocation(DragonBlockC.MODID, "textures/entity/ki/" + e.name().toLowerCase(java.util.Locale.ROOT) + "_" + i + ".png");
+        }
+    }
 
     public KiRenderer(EntityRendererManager m) { super(m); }
 
+    private static ResourceLocation textura(Golpe g, int idade) { return TEXTURAS[g.estilo.ordinal()][idade / 2 % QUADROS]; }
+
     @Override
     public void render(KiEntity e, float yaw, float parcial, MatrixStack pilha, IRenderTypeBuffer buffer, int luz) {
-        Tecnica t = e.tecnica();
-        float r = (float) t.raio, giro = (e.ticksExisted + parcial) * 18;
-        float cr = ((e.cor() >> 16) & 255) / 255f, cg = ((e.cor() >> 8) & 255) / 255f, cb = (e.cor() & 255) / 255f;
-
-        if (t.forma == Tecnica.Forma.DISCO) {
-            for (int i = 0; i < 4; i++) {
-                pilha.push();
-                pilha.rotate(Vector3f.YP.rotationDegrees(giro * 2 + i * 22.5f));
-                camadas(pilha, buffer, r * 1.4f, 0.05f, r * 1.4f, cr, cg, cb);
-                pilha.pop();
-            }
-            return;
-        }
-        if (t.forma == Tecnica.Forma.RAIO) {
-            Vec3d agora = new Vec3d(MathHelper.lerp(parcial, e.lastTickPosX, e.getPosX()), MathHelper.lerp(parcial, e.lastTickPosY, e.getPosY()),
-                    MathHelper.lerp(parcial, e.lastTickPosZ, e.getPosZ()));
-            Vec3d fio = e.origem().subtract(agora);
-            double comp = fio.length();
-            if (comp > 0.1 && comp < 200) {
-                Vec3d d = fio.normalize();
-                pilha.push();
-                pilha.translate(fio.x / 2, fio.y / 2, fio.z / 2);
-                pilha.rotate(Vector3f.YP.rotationDegrees((float) Math.toDegrees(Math.atan2(d.x, d.z))));
-                pilha.rotate(Vector3f.XP.rotationDegrees((float) -Math.toDegrees(Math.asin(d.y))));
-                pilha.rotate(Vector3f.ZP.rotationDegrees(giro));
-                camadas(pilha, buffer, r * 1.1f, r * 1.1f, (float) comp, cr, cg, cb);
-                pilha.pop();
-            }
-        }
-        for (int i = 0; i < 3; i++) { // tres cubos girados formam a esfera
-            pilha.push();
-            pilha.rotate(Vector3f.YP.rotationDegrees(giro + i * 30));
-            pilha.rotate(Vector3f.XP.rotationDegrees(i * 45 + giro * 0.5f));
-            float s = r * 1.5f;
-            camadas(pilha, buffer, s, s, s, cr, cg, cb);
-            pilha.pop();
-        }
-    }
-
-    private void camadas(MatrixStack pilha, IRenderTypeBuffer buffer, float x, float y, float z, float r, float g, float b) {
-        caixa(pilha, buffer.getBuffer(RenderType.getEntityCutoutNoCull(BRANCO)), x * 0.6f, y * 0.6f, z, 0.6f + r * 0.4f, 0.6f + g * 0.4f, 0.6f + b * 0.4f);
-        caixa(pilha, buffer.getBuffer(RenderType.getEyes(BRANCO)), x, y, z * 1.01f, r * 0.45f, g * 0.45f, b * 0.45f);
-        caixa(pilha, buffer.getBuffer(RenderType.getEyes(BRANCO)), x * 1.35f, y * 1.35f, z * 1.02f, r * 0.2f, g * 0.2f, b * 0.2f);
-    }
-
-    private void caixa(MatrixStack pilha, IVertexBuilder v, float x, float y, float z, float r, float g, float b) {
+        Golpe g = e.golpe();
+        LivingEntity dono = e.dono();
+        Vec3d agora = new Vec3d(MathHelper.lerp(parcial, e.lastTickPosX, e.getPosX()), MathHelper.lerp(parcial, e.lastTickPosY, e.getPosY()), MathHelper.lerp(parcial, e.lastTickPosZ, e.getPosZ()));
+        boolean solto = e.estaSolto();
         pilha.push();
-        pilha.scale(x, y, z);
-        cubo.render(pilha, v, CamadaPersonagem.LUZ_MAXIMA, OverlayTexture.NO_OVERLAY, r, g, b, 1.0f);
+        if (dono != null && (!solto || g.noCorpo())) { // preso ao corpo: segue o dono a cada quadro, sem atraso de rede
+            Vec3d d = KiEntity.saida(dono, g, KiEntity.escala(dono), solto, parcial, 0).subtract(agora);
+            pilha.translate(d.x, d.y, d.z);
+        }
+        desenhar(pilha, buffer, g, e.ticksExisted, e.tamanho(parcial), solto, solto ? caminho(e, agora) : null, dono == null ? 1 : KiEntity.escala(dono));
         pilha.pop();
     }
 
-    @Override
-    public ResourceLocation getEntityTexture(KiEntity e) { return BRANCO; }
+    /** Pontos do raio, da mao ate a ponta, em relacao a ponta. */
+    private static List<Vec3d> caminho(KiEntity e, Vec3d agora) {
+        if (!e.golpe().raioContinuo()) return null;
+        List<Vec3d> l = new ArrayList<>();
+        if (e.rastro.size() > 1) {
+            for (int i = 0; i < e.rastro.size() - 1; i++) l.add(e.rastro.get(i).subtract(agora));
+        } else l.add(e.origem().subtract(agora));
+        l.add(Vec3d.ZERO);
+        return l;
+    }
 
-    /** Cubo de 1 bloco centrado na origem. */
-    private static class Cubo extends Model {
-        private final ModelRenderer c;
+    /**
+     * Usado tambem pela previa do criador de tecnicas. tam vai de 0 a 1 durante a carga (e no crescimento da explosao).
+     * Sao duas passadas inteiras, nucleo e depois casca: o jogo so mantem um lote de desenho aberto por vez.
+     */
+    static void desenhar(MatrixStack pilha, IRenderTypeBuffer buffer, Golpe g, int idade, float tam, boolean solto, List<Vec3d> caminho, double escala) {
+        passada(pilha, buffer.getBuffer(RenderType.getEntityCutoutNoCull(textura(g, idade))), false, g, idade, tam, solto, caminho, (float) escala);
+        passada(pilha, buffer.getBuffer(RenderType.getEntityTranslucent(textura(g, idade + 2))), true, g, idade, tam, solto, caminho, (float) escala);
+    }
 
-        Cubo() {
-            super(RenderType::getEntityCutoutNoCull);
-            textureWidth = 64;
-            textureHeight = 32;
-            c = new ModelRenderer(this);
-            c.setTextureOffset(0, 0);
-            c.addBox(-8.0f, -8.0f, -8.0f, 16.0f, 16.0f, 16.0f, 0.0f);
+    private static void passada(MatrixStack pilha, IVertexBuilder v, boolean casca, Golpe g, int idade, float tam, boolean solto, List<Vec3d> caminho, float escala) {
+        Voxel.comecar(pilha);
+        float r = (float) g.raio * tam, passo = idade / 2 * 22.5f, corre = -(idade % 16) / 4f;
+        int cor = casca ? g.cor : g.corNucleo();
+        if (!casca && !solto && !g.noCorpo()) particulas(pilha, v, idade, Math.max(0.35f, r), g.cor);
+        switch (g.tipo) {
+            case DISCO:
+                pilha.push();
+                pilha.rotate(Vector3f.YP.rotationDegrees(passo * 2));
+                if (casca) Voxel.disco(pilha, v, r * 1.25, 0.045, cor, 0.6f, 0); else Voxel.disco(pilha, v, r * 0.8, 0.07, cor, 1, 0);
+                pilha.pop();
+                return;
+            case ESCUDO:
+                if (casca) Voxel.bola(pilha, v, solto ? r * escala : r * 0.4f, cor, 0.32f, 0);
+                return;
+            case EXPLOSAO:
+                if (casca) Voxel.bola(pilha, v, solto ? r : Math.max(0.6f, r * 0.25f), cor, 0.45f, 0);
+                else if (solto) Voxel.bola(pilha, v, r * 0.55, cor, 1, 0);
+                return;
+            default: break;
         }
+        if (caminho != null) for (int i = 1; i < caminho.size(); i++) trecho(pilha, v, casca, g, caminho.get(i - 1), caminho.get(i), r, idade, corre, i == 1);
+        float bola = g.tipo == Golpe.Tipo.LASER ? Math.max(0.12f, r * 1.4f) : g.tipo == Golpe.Tipo.ESPIRAL ? r * 1.3f : g.tipo == Golpe.Tipo.ONDA && solto ? r * 1.25f : r;
+        pilha.push();
+        pilha.rotate(Vector3f.YP.rotationDegrees(passo));
+        Voxel.bola(pilha, v, casca ? bola : bola * 0.72, cor, casca ? 0.5f : 1, 0);
+        pilha.pop();
+    }
 
-        @Override
-        public void render(MatrixStack pilha, IVertexBuilder v, int luz, int sobreposicao, float r, float g, float b, float a) {
-            c.render(pilha, v, luz, sobreposicao, r, g, b, a);
+    /** Pedaco reto do feixe entre dois pontos. */
+    private static void trecho(MatrixStack pilha, IVertexBuilder v, boolean casca, Golpe g, Vec3d a, Vec3d b, float r, int idade, float corre, boolean primeiro) {
+        Vec3d d = b.subtract(a);
+        float comp = (float) d.length();
+        if (comp < 0.05f || comp > 220) return;
+        d = d.scale(1 / comp);
+        pilha.push();
+        pilha.translate(a.x, a.y, a.z);
+        pilha.rotate(Vector3f.YP.rotationDegrees((float) Math.toDegrees(Math.atan2(d.x, d.z))));
+        pilha.rotate(Vector3f.XP.rotationDegrees((float) -Math.toDegrees(Math.asin(MathHelper.clamp(d.y, -1, 1)))));
+        if (casca) {
+            Voxel.coluna(pilha, v, r, comp, g.cor, 0.45f, corre * 1.5f);
+            if (primeiro) Voxel.bola(pilha, v, r * 1.15, g.cor, 0.5f, 0);
+            if (g.tipo == Golpe.Tipo.ONDA) { // aneis quadrados que correm pelo feixe
+                float espaco = Math.max(1.5f, r * 3);
+                for (float z = idade % 8 / 8f * espaco; z < comp && z < 60; z += espaco) Voxel.caixa(pilha, v, -r * 1.3f, -r * 1.3f, z, r * 1.3f, r * 1.3f, z + 0.25f, g.cor, 0.4f, 0);
+            }
+        } else {
+            Voxel.coluna(pilha, v, r * (g.tipo == Golpe.Tipo.ONDA ? 0.6f : 0.55f), comp, g.corNucleo(), 1, corre);
+            if (g.tipo == Golpe.Tipo.ESPIRAL) { // cubinhos dando voltas no feixe
+                float volta = r * 1.9f, cubo = Math.max(0.09f, r * 0.6f);
+                for (float z = 0; z < comp && z < 60; z += cubo * 1.1f) {
+                    double x = z * 2.6 / Math.max(0.4, r * 2) - idade / 2 * 0.785;
+                    Voxel.cubo(pilha, v, (float) Math.cos(x) * volta, (float) Math.sin(x) * volta, z, cubo, g.cor, 1);
+                }
+            }
+        }
+        pilha.pop();
+    }
+
+    /** Pixels que vem de fora e somem na bola que carrega. */
+    private static void particulas(MatrixStack pilha, IVertexBuilder v, int idade, float r, int cor) {
+        for (int i = 0; i < 9; i++) {
+            float f = 1 - (idade + i * 3) % 12 / 12f; // de longe para perto, em 12 passos
+            double a = i * 2.4 + (idade + i * 3) / 12 * 1.3, h = Math.sin(i * 1.7 + (idade + i * 3) / 12) * 1.2;
+            float d = r + f * (0.5f + r);
+            Voxel.cubo(pilha, v, (float) (Math.cos(a) * Math.cos(h)) * d, (float) Math.sin(h) * d, (float) (Math.sin(a) * Math.cos(h)) * d, 0.0625f, cor, 1);
         }
     }
+
+    @Override
+    public ResourceLocation getEntityTexture(KiEntity e) { return textura(e.golpe(), e.ticksExisted); }
 }

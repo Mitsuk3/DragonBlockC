@@ -1,0 +1,29 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "GIR",
+    "CCC",
+    "WWW"
+  ],
+  "key": {
+    "C": {
+      "item": "minecraft:green_dye"
+    },
+    "G": {
+      "item": "minecraft:gold_ingot"
+    },
+    "I": {
+      "item": "minecraft:iron_ingot"
+    },
+    "R": {
+      "item": "minecraft:redstone"
+    },
+    "W": {
+      "item": "dragonblockc:warenai_crystal"
+    }
+  },
+  "result": {
+    "item": "dragonblockc:alien_chip_1",
+    "count": 3
+  }
+}

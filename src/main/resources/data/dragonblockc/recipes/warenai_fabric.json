@@ -1,0 +1,20 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "WOW",
+    "OWO",
+    "WOW"
+  ],
+  "key": {
+    "W": {
+      "item": "minecraft:white_wool"
+    },
+    "O": {
+      "item": "dragonblockc:warenai_crystal"
+    }
+  },
+  "result": {
+    "item": "dragonblockc:warenai_fabric",
+    "count": 4
+  }
+}

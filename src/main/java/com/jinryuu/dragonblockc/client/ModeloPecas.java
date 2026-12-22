@@ -33,6 +33,7 @@ public class ModeloPecas extends Model {
                 String[] partes = l.substring(2).split("\\|", -1);
                 float[] t = numeros(partes[0]);
                 ModelRenderer m = new ModelRenderer(this);
+                if (partes.length > 3) { float[] d = numeros(partes[3]); m.setTextureSize((int) d[0], (int) d[1]); }
                 m.setRotationPoint(t[0], t[1], t[2]);
                 m.rotateAngleX = t[3]; m.rotateAngleY = t[4]; m.rotateAngleZ = t[5];
                 if (!partes[2].isEmpty()) {

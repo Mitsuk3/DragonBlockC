@@ -1,0 +1,23 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "BGB",
+    "CCC",
+    "GBG"
+  ],
+  "key": {
+    "C": {
+      "item": "dragonblockc:alien_chip_1"
+    },
+    "B": {
+      "item": "minecraft:lapis_lazuli"
+    },
+    "G": {
+      "item": "minecraft:glowstone_dust"
+    }
+  },
+  "result": {
+    "item": "dragonblockc:alien_chip_2",
+    "count": 1
+  }
+}

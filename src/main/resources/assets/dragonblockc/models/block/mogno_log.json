@@ -1,0 +1,7 @@
+{
+  "parent": "block/cube_column",
+  "textures": {
+    "end": "dragonblockc:block/mogno_log_top",
+    "side": "dragonblockc:block/mogno_log"
+  }
+}

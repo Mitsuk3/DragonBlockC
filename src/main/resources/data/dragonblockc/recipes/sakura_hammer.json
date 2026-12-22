@@ -1,0 +1,20 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "LLL",
+    "LSL",
+    " S "
+  ],
+  "key": {
+    "L": {
+      "item": "dragonblockc:sakura_log"
+    },
+    "S": {
+      "item": "minecraft:stick"
+    }
+  },
+  "result": {
+    "item": "dragonblockc:sakura_hammer",
+    "count": 1
+  }
+}
