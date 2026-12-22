@@ -42,7 +42,8 @@ class Roteiro {
         for (int r : new int[]{3, 6, 7}) { int q = r; tela("01_criacao_raca" + q, () -> TesteTelas.personagem(q)); }
         passo(5, "confirma raca", () -> { mc.displayGuiScreen(null); Visual v = new Visual(); v.raca = 1; v.cabelo = 3; Rede.CANAL.sendToServer(new PacotePersonagem(v)); cmd("gamerule doDaylightCycle false"); cmd("time set 6000"); cmd("weather clear 100000"); cmd("gamerule doMobSpawning false"); });
         passo(40, "pontos", () -> { noServidor(() -> { for (int k = 0; k < 6; k++) CoreDados.setAttr(eu(), k, 400); CoreDados.setTp(eu(), 100000); CoreRegras.aplicarVida(eu()); eu().setHealth(200); CoreDados.setKi(eu(), CoreRegras.kiMax(eu()) * 7 / 10); Rede.sincronizar(eu()); }); mc.gameSettings.thirdPersonView = 0; });
-        habilidades();
+        passo(40, "meia vida", () -> noServidor(() -> { eu().setHealth(eu().getMaxHealth() * 0.55f); CoreDados.setKi(eu(), CoreRegras.kiMax(eu()) * 6 / 10); Rede.sincronizar(eu()); }));
+        for (int k = 0; k < 4; k++) { int q = k; passo(5, "hud" + k, () -> TesteTelas.hud(q, q)); passo(30, "foto hud" + k, () -> foto("03_hud" + q)); }
         if (RAPIDO) return; passo(5, "tira", () -> noServidor(() -> { com.jinryuu.dragonblockc.core.Espacos e = new com.jinryuu.dragonblockc.core.Espacos(eu()); e.clear(); }));
         passo(100, "loc", () -> mc.player.sendChatMessage("/dbc loc"));
         passo(30, "foto loc", () -> { mc.displayGuiScreen(new net.minecraft.client.gui.screen.ChatScreen("")); });
