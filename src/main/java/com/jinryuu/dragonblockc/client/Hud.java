@@ -27,6 +27,10 @@ import java.util.List;
 @Mod.EventBusSubscriber(modid = DragonBlockC.MODID, value = Dist.CLIENT)
 public class Hud {
     private static float kiMostrado, vidaMostrada, vigorMostrado;
+    private static final int NUMERO = 0x7FFFD4;
+    private static final int[] BARRA_W = {182, 242, 143}, BARRA_H = {10, 25, 16}, CHEIO = {10, 55, 155}, MARCA = {20, 80, 199};
+
+    private static String separado(long n) { return String.format(java.util.Locale.US, "%,d", n); }
 
     /** Durante a cena, some tudo o que nao for a propria cena. */
     @SubscribeEvent
@@ -98,40 +102,31 @@ public class Hud {
         float frac = ClienteEstado.kiMax > 0 ? Math.min(1f, (float) ((double) ClienteEstado.ki / ClienteEstado.kiMax)) : 0;
         kiMostrado += (frac - kiMostrado) * 0.12f; // a barra desliza em vez de pular
         int cor = corEnergia(mc), lib = ClienteEstado.lib;
-        String ki = Efeitos.curto(ClienteEstado.ki) + "/" + Efeitos.curto(ClienteEstado.kiMax);
         int baixo;
-        if (estilo == 3) { redonda(mc, f, x, y, ki); baixo = y + 58; }
+        if (estilo == 3) { redonda(mc, f, x, y, Efeitos.curto(ClienteEstado.ki) + "/" + Efeitos.curto(ClienteEstado.kiMax)); baixo = y + 58; }
         else {
-            int w = estilo == 0 ? 182 : estilo == 1 ? 242 : 143, h = estilo == 0 ? 10 : estilo == 1 ? 25 : 12;
-            int bx = x, by = y;
+            // Medidas do JRMCore (kiBarHelper): largura, altura e a linha de cada peca em energy.png.
+            int w = BARRA_W[estilo], h = BARRA_H[estilo], u = estilo == 2 ? 51 : 0, bx = x + u;
             Gui.usar("energy");
             Gui.normal();
-            if (estilo == 2) {
-                Gui.parte(x, y, 0, 105, 50, 50);
-                bx = x + 48; by = y + 19;
-                Gui.parte(bx, by - 3, 51, 107, w, 17);
-            } else Gui.parte(x, y, 0, estilo == 0 ? 0 : 30, w, h);
-            float brilho = ClienteEstado.carregando || frac < 0.15f ? 0.75f + 0.25f * MathHelper.sin(mc.player.ticksExisted * 0.4f) : 1;
-            Gui.cor(cor, brilho);
-            Gui.parte(bx, by, estilo == 2 ? 51 : 0, estilo == 0 ? 10 : estilo == 1 ? 55 : 160, (int) (w * kiMostrado), h);
+            if (estilo == 2) Gui.parte(x, y, 0, 105, 194, 52); else Gui.parte(x, y, 0, estilo == 0 ? 0 : 30, w, h);
+            Gui.cor(cor, 1);
+            Gui.parte(bx, y, u, CHEIO[estilo], (int) (w * kiMostrado), h);
             Gui.normal();
-            int marca = bx + (int) ((w - 4) * Math.min(100, lib) / 100f); // quanto poder esta liberado
-            Gui.parte(marca, by, estilo == 2 ? 54 : 0, estilo == 0 ? 20 : estilo == 1 ? 80 : 204, 3, h);
-            if (Ajustes.TEXTOS.get()) Gui.contorno(f, ki, bx + (w - f.getStringWidth(ki)) / 2f, by + (h - 8) / 2f + (estilo == 1 ? -3 : 0), 0xFFFFFF, 0x102040);
-            baixo = estilo == 2 ? y + 52 : y + h + 2;
-            if (estilo == 2 && Ajustes.TEXTOS.get()) { String l = lib + "%"; Gui.contorno(f, l, x + 25 - f.getStringWidth(l) / 2f, y + 21, 0xFFFFFF, 0x603000); }
+            RenderSystem.blendFunc(775, 769); // a marca do poder liberado inverte as cores, como no original
+            Gui.parte(bx - 3 + (int) (w / 100f * lib), y, u, MARCA[estilo], 6, h);
+            Gui.normal();
+            if (Ajustes.TEXTOS.get()) {
+                String n = separado(ClienteEstado.ki); // so o ki atual, centrado acima da barra
+                Gui.contorno(f, n, x + (w - f.getStringWidth(n)) / 2, Math.max(0, y - 8), NUMERO, 0);
+                f.drawString("BP" + Efeitos.curto(TelaDbc.ficha().getLong("poder")) + " \u00a78" + I18n.format("dragonblockc.ficha.dificuldade." + TelaDbc.ficha().getInt("dif")) + " \u00a70" + lib + "%",
+                        x + (estilo == 2 ? 57 : 12), y + (estilo == 2 ? 7 : 2), 0);
+                Gui.normal();
+            }
+            baixo = y + h + 2;
         }
-        if (Ajustes.TEXTOS.get()) {
-            f.drawStringWithShadow("BP " + Efeitos.curto(TelaDbc.ficha().getLong("poder")) + " \u00a77" + I18n.format("dragonblockc.ficha.dificuldade." + TelaDbc.ficha().getInt("dif")) + (estilo == 2 || estilo == 3 ? "" : " \u00a7f" + lib + "%")
-                    + "  \u00a7eTP " + Efeitos.curto(ClienteEstado.tp), x + 2, baixo, 0xFFFFFF);
-            baixo += 10;
-        }
-        Forma fo = Forma.porOrdinal(ClienteEstado.forma);
-        if (fo != null) {
-            f.drawStringWithShadow(I18n.format("dragonblockc.forma." + fo.id) + " \u00a77" + (int) ClienteEstado.maestria + "%", x + 2, baixo, fo.cor);
-            baixo += 10;
-        }
-        if (Ajustes.ICONES.get()) baixo = icones(mc, x, baixo + 1, fo);
+        if (Ajustes.ICONES.get()) baixo = icones(mc, x + 2 + (estilo == 2 ? 50 : 0), baixo, Forma.porOrdinal(ClienteEstado.forma));
+        if (estilo == 2) baixo = Math.max(baixo, y + 54);
         ListNBT g = TelaDbc.ficha().getCompound("grupo").getList("membros", 10);
         for (int i = 0; i < g.size(); i++) {
             CompoundNBT m = g.getCompound(i);
@@ -184,23 +179,23 @@ public class Hud {
     private static final int[] FUNDO = {0, 33, 78, 117}, VERMELHO = {11, 48, 91, 130}, AMARELO = {17, 56, 98, 137}, CONTORNO = {22, 63, 104, 143};
     private static final int[] LARGURA = {11, 15, 13, 13}, ALTURA = {41, 133, 105, 105}, LV = {6, 7, 6, 6}, LG = {4, 6, 5, 5};
 
+    private static int topoCorpo(int alt) { return Math.min(alt / 2 + 25, alt - ALTURA[Ajustes.CORPO.get()] - 2); }
+
+    /** renderBodyBar do JRMCore: tudo enche a partir de cima e so a vida leva numero. */
     private static void corpo(Minecraft mc, FontRenderer f, int larg, int alt) {
-        int e = Ajustes.CORPO.get(), h = ALTURA[e], x = larg - LARGURA[e] - 3, y = e == 0 ? alt / 2 + 25 : alt / 2 - h / 2 + 20;
+        int e = Ajustes.CORPO.get(), h = ALTURA[e], x = larg - LARGURA[e] - 2, y = topoCorpo(alt);
         float vida = mc.player.getHealth() / mc.player.getMaxHealth(), vig = TelaDbc.ficha().getInt("vig") / (float) Math.max(1, TelaDbc.ficha().getInt("vigM"));
         vidaMostrada += (vida - vidaMostrada) * 0.15f; vigorMostrado += (vig - vigorMostrado) * 0.15f;
         Gui.usar("health");
         Gui.normal();
         Gui.parte(x, y, FUNDO[e], 0, LARGURA[e], h);
-        int c = (int) Math.ceil(h * MathHelper.clamp(vidaMostrada, 0, 1)), g = (int) Math.ceil(h * MathHelper.clamp(vigorMostrado, 0, 1));
-        if (vida < 0.2f) Gui.cor(0xFFFFFF, 0.6f + 0.4f * MathHelper.sin(mc.player.ticksExisted * 0.5f));
-        Gui.parte(x, y + h - c, VERMELHO[e], h - c, LV[e], c);
-        Gui.normal();
-        Gui.parte(x + LV[e] + (e == 1 ? 1 : 0), y + h - g, AMARELO[e], h - g, LG[e], g);
-        if (vida < 0.35f) Gui.parte(x, y, CONTORNO[e], 0, LARGURA[e], h);
+        int c = Math.round(h * MathHelper.clamp(vidaMostrada, 0, 1)), g = Math.round(h * MathHelper.clamp(vigorMostrado, 0, 1));
+        Gui.parte(x, y, CONTORNO[e], 0, LARGURA[e], c);
+        Gui.parte(x, y, VERMELHO[e], 0, LV[e], c);
+        Gui.parte(x + LG[e] + 2, y, AMARELO[e], 0, LG[e], g);
         if (!Ajustes.TEXTOS.get()) return;
-        String a = Efeitos.curto(mc.player.getHealth()), b = Efeitos.curto(TelaDbc.ficha().getInt("vig"));
-        Gui.contorno(f, a, x - 3 - f.getStringWidth(a), y + h - 19, 0xFF6060, 0x200000);
-        Gui.contorno(f, b, x - 3 - f.getStringWidth(b), y + h - 9, 0xFFE060, 0x202000);
+        String a = separado((long) Math.ceil(mc.player.getHealth()));
+        Gui.contorno(f, a, x + 12 - f.getStringWidth(a), y + 45, NUMERO, 0);
     }
 
     // ------------------------------------------------------------------ tecnicas
@@ -212,7 +207,9 @@ public class Hud {
     private static void tecnicas(FontRenderer f, int larg, int alt) {
         if (--espera <= 0) { espera = 40; lista = TelaTecnicas.liberadas(); }
         if (lista.isEmpty()) return;
-        int x = larg - 14, y = alt / 2 - 28, sel = Math.max(0, lista.indexOf(ClienteEstado.tecnica)), topo = MathHelper.clamp(sel - 1, 0, Math.max(0, lista.size() - 4));
+        int x = larg - 14, y = alt / 2 - 28;
+        if (Ajustes.ENERGIA.get() != 3 && topoCorpo(alt) < y + 43) x = larg - LARGURA[Ajustes.CORPO.get()] - 17; // barra de vida comprida: as casas ficam ao lado
+        int sel = Math.max(0, lista.indexOf(ClienteEstado.tecnica)), topo = MathHelper.clamp(sel - 1, 0, Math.max(0, lista.size() - 4));
         Gui.usar("icons5"); Gui.normal();
         Gui.parte(x, y, 245, 0, 11, 41);
         for (int i = 0; i < 4 && topo + i < lista.size(); i++) TelaTecnicas.icone(TelaTecnicas.golpe(lista.get(topo + i)), x + 1, y + 1 + i * 10);

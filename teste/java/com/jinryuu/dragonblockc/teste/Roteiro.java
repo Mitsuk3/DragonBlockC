@@ -48,6 +48,7 @@ class Roteiro {
         passo(30, "foto loc", () -> { mc.displayGuiScreen(new net.minecraft.client.gui.screen.ChatScreen("")); });
         passo(10, "foto loc", () -> foto("02_loc"));
         passo(5, "limpa", () -> { mc.displayGuiScreen(null); mc.ingameGUI.getChatGUI().clearChatMessages(true); });
+        passo(40, "meia vida", () -> noServidor(() -> eu().setHealth(eu().getMaxHealth() * 0.55f)));
         for (int k = 0; k < 4; k++) { int q = k; passo(5, "hud" + k, () -> TesteTelas.hud(q, q)); passo(30, "hud" + k, () -> foto("03_hud" + q)); }
         passo(5, "hud0", () -> TesteTelas.hud(0, 0));
         tela("04_ficha", () -> TesteTelas.pagina(1)); 
