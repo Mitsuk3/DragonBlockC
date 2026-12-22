@@ -1,0 +1,10 @@
+import org.objectweb.asm.*; import java.io.*; import java.util.*; import java.util.zip.*; import java.nio.file.*;
+public class Casca { public static void main(String[] a) throws Exception {
+ String[] ok={"net/minecraft/","net/minecraftforge/","com/mojang/","org/lwjgl/glfw/","org/lwjgl/opengl/GL11","org/lwjgl/system/","io/netty/buffer/","io/netty/util/Ref","io/netty/util/concurrent/","org/apache/logging/log4j/","com/google/gson/","com/google/common/base/","com/google/common/collect/","javax/annotation/","org/apache/commons/lang3/","it/unimi/dsi/fastutil/","net/jodah/","com/electronwill/"};
+ Set<String> v=new HashSet<>(); ZipOutputStream z=new ZipOutputStream(new FileOutputStream("casca.jar")); z.setLevel(0);
+ for(String l:Files.readAllLines(Paths.get("cp.txt"))) { if(!l.endsWith(".jar")) continue; try(ZipFile f=new ZipFile(l)) { for(ZipEntry e:Collections.list(f.entries())) { String n=e.getName(); if(!n.endsWith(".class")||!v.add(n)) continue; boolean s=false; for(String o:ok) if(n.startsWith(o)) s=true; if(!s) continue;
+  ClassReader r; try(InputStream i=f.getInputStream(e)) { r=new ClassReader(i); } ClassWriter w=new ClassWriter(0);
+  r.accept(new ClassVisitor(Opcodes.ASM6,w){ public MethodVisitor visitMethod(int ac,String nm,String d,String sg,String[] ex){ if((ac&Opcodes.ACC_PRIVATE)!=0||(ac&Opcodes.ACC_SYNTHETIC)!=0&&(ac&Opcodes.ACC_BRIDGE)==0) return null; MethodVisitor m=super.visitMethod(ac,nm,d,sg,ex); if((ac&(Opcodes.ACC_ABSTRACT|Opcodes.ACC_NATIVE))==0){m.visitCode();m.visitInsn(Opcodes.ACONST_NULL);m.visitInsn(Opcodes.ATHROW);m.visitMaxs(1,Type.getArgumentsAndReturnSizes(d)>>2);m.visitEnd();} return new MethodVisitor(Opcodes.ASM6){}; }
+   public FieldVisitor visitField(int ac,String nm,String d,String sg,Object v2){ return (ac&Opcodes.ACC_PRIVATE)!=0?null:super.visitField(ac,nm,d,sg,v2);} },ClassReader.SKIP_CODE|ClassReader.SKIP_DEBUG|ClassReader.SKIP_FRAMES);
+  z.putNextEntry(new ZipEntry(n)); z.write(w.toByteArray()); z.closeEntry(); } } catch(ZipException e){} }
+ z.close(); System.out.println(v.size()); } }

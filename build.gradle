@@ -42,4 +42,5 @@ jar {
         attributes(["Specification-Title": "dragonblockc", "Implementation-Version": "${version}"])
     }
 }
-if (project.hasProperty('teste')) sourceSets.main.java.srcDir 'teste/java'
+if (project.hasProperty('teste')) { sourceSets.main.java.srcDir 'teste/java'
+task cp { doLast { file('cp.txt').text = sourceSets.main.compileClasspath.files.join('\n') } } }

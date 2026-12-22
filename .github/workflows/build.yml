@@ -26,16 +26,15 @@ jobs:
         if: hashFiles('pedir_api') != ''
         shell: bash
         run: |
-          J=$(find ~/.gradle -name "forge-1.15.2-31.2.0_mapped*.jar" | grep -v sources | head -1); echo "$J"
-          mkdir -p api && cd api && unzip -q "$J" 'net/minecraft/*' 'net/minecraftforge/*' 'com/mojang/blaze3d/*' && find . -name "*.class" > ../l.txt
-          split -l 400 ../l.txt ../p_; for f in ../p_*; do javap -protected $(sed 's/\$/\\$/g' $f | tr '\n' ' ' | sed 's/\\\$/$/g'); done > ../api.txt 2>/dev/null; cd ..; wc api.txt
-          xz -9 -k api.txt; echo "ARQ-INICIO api"; base64 -w 1000 api.txt.xz; echo "ARQ-FIM"
+          "$RUNNER_TEMP/gradle-4.10.3/bin/gradle" cp -Pteste --no-daemon -q > /dev/null
+          A=$(find ~/.gradle -name "asm-[6-9]*.jar" | head -1); echo "$A"; javac -cp "$A" -d . ferramenta/Casca.java && java -cp ".:$A" Casca && ls -la casca.jar
+          xz -9e -k casca.jar; ls -la casca.jar.xz; echo "ARQ-INICIO casca"; base64 -w 4000 casca.jar.xz; echo "ARQ-FIM"
       - name: Servidor
         if: hashFiles('sem_servidor') == ''
         shell: bash
         run: |
           mkdir -p run; echo "eula=true" > run/eula.txt; printf 'online-mode=false\nlevel-type=flat\n' > run/server.properties
-          (sleep 100; for i in $(seq 40); do grep -q 'Done (' servidor.log && break; sleep 5; done; echo "jrmc"; sleep 5; echo stop; sleep 20) | timeout 420 "$RUNNER_TEMP/gradle-4.10.3/bin/gradle" runServer -Pteste --no-daemon > servidor.log 2>&1 || true
+          (sleep 40; for i in $(seq 60); do grep -q 'Done (' servidor.log && break; sleep 5; done; echo "jrmc"; sleep 5; echo stop; sleep 20) | timeout 420 "$RUNNER_TEMP/gradle-4.10.3/bin/gradle" runServer -Pteste --no-daemon > servidor.log 2>&1 || true
           grep -E "ERROR|FATAL|Exception|Done \(|dragonblockc" servidor.log | grep -v "FileNotFound.*ops" | head -80
           rm -rf run/world run/crash-reports
       - name: Cliente
