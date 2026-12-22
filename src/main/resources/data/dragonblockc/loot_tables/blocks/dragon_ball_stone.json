@@ -1,0 +1,101 @@
+{
+  "type": "minecraft:block",
+  "pools": [
+    {
+      "rolls": 1,
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "dragonblockc:dragon_ball_stone_1",
+          "conditions": [
+            {
+              "condition": "minecraft:block_state_property",
+              "block": "dragonblockc:dragon_ball_stone",
+              "properties": {
+                "stars": "1"
+              }
+            }
+          ]
+        },
+        {
+          "type": "minecraft:item",
+          "name": "dragonblockc:dragon_ball_stone_2",
+          "conditions": [
+            {
+              "condition": "minecraft:block_state_property",
+              "block": "dragonblockc:dragon_ball_stone",
+              "properties": {
+                "stars": "2"
+              }
+            }
+          ]
+        },
+        {
+          "type": "minecraft:item",
+          "name": "dragonblockc:dragon_ball_stone_3",
+          "conditions": [
+            {
+              "condition": "minecraft:block_state_property",
+              "block": "dragonblockc:dragon_ball_stone",
+              "properties": {
+                "stars": "3"
+              }
+            }
+          ]
+        },
+        {
+          "type": "minecraft:item",
+          "name": "dragonblockc:dragon_ball_stone_4",
+          "conditions": [
+            {
+              "condition": "minecraft:block_state_property",
+              "block": "dragonblockc:dragon_ball_stone",
+              "properties": {
+                "stars": "4"
+              }
+            }
+          ]
+        },
+        {
+          "type": "minecraft:item",
+          "name": "dragonblockc:dragon_ball_stone_5",
+          "conditions": [
+            {
+              "condition": "minecraft:block_state_property",
+              "block": "dragonblockc:dragon_ball_stone",
+              "properties": {
+                "stars": "5"
+              }
+            }
+          ]
+        },
+        {
+          "type": "minecraft:item",
+          "name": "dragonblockc:dragon_ball_stone_6",
+          "conditions": [
+            {
+              "condition": "minecraft:block_state_property",
+              "block": "dragonblockc:dragon_ball_stone",
+              "properties": {
+                "stars": "6"
+              }
+            }
+          ]
+        },
+        {
+          "type": "minecraft:item",
+          "name": "dragonblockc:dragon_ball_stone_7",
+          "conditions": [
+            {
+              "condition": "minecraft:block_state_property",
+              "block": "dragonblockc:dragon_ball_stone",
+              "properties": {
+                "stars": "7"
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

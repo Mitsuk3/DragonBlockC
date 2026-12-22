@@ -1,0 +1,101 @@
+{
+  "type": "minecraft:block",
+  "pools": [
+    {
+      "rolls": 1,
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "dragonblockc:namek_dragon_ball_1",
+          "conditions": [
+            {
+              "condition": "minecraft:block_state_property",
+              "block": "dragonblockc:namek_dragon_ball",
+              "properties": {
+                "stars": "1"
+              }
+            }
+          ]
+        },
+        {
+          "type": "minecraft:item",
+          "name": "dragonblockc:namek_dragon_ball_2",
+          "conditions": [
+            {
+              "condition": "minecraft:block_state_property",
+              "block": "dragonblockc:namek_dragon_ball",
+              "properties": {
+                "stars": "2"
+              }
+            }
+          ]
+        },
+        {
+          "type": "minecraft:item",
+          "name": "dragonblockc:namek_dragon_ball_3",
+          "conditions": [
+            {
+              "condition": "minecraft:block_state_property",
+              "block": "dragonblockc:namek_dragon_ball",
+              "properties": {
+                "stars": "3"
+              }
+            }
+          ]
+        },
+        {
+          "type": "minecraft:item",
+          "name": "dragonblockc:namek_dragon_ball_4",
+          "conditions": [
+            {
+              "condition": "minecraft:block_state_property",
+              "block": "dragonblockc:namek_dragon_ball",
+              "properties": {
+                "stars": "4"
+              }
+            }
+          ]
+        },
+        {
+          "type": "minecraft:item",
+          "name": "dragonblockc:namek_dragon_ball_5",
+          "conditions": [
+            {
+              "condition": "minecraft:block_state_property",
+              "block": "dragonblockc:namek_dragon_ball",
+              "properties": {
+                "stars": "5"
+              }
+            }
+          ]
+        },
+        {
+          "type": "minecraft:item",
+          "name": "dragonblockc:namek_dragon_ball_6",
+          "conditions": [
+            {
+              "condition": "minecraft:block_state_property",
+              "block": "dragonblockc:namek_dragon_ball",
+              "properties": {
+                "stars": "6"
+              }
+            }
+          ]
+        },
+        {
+          "type": "minecraft:item",
+          "name": "dragonblockc:namek_dragon_ball_7",
+          "conditions": [
+            {
+              "condition": "minecraft:block_state_property",
+              "block": "dragonblockc:namek_dragon_ball",
+              "properties": {
+                "stars": "7"
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

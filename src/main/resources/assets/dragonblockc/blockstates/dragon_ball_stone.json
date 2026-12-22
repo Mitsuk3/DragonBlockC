@@ -1,0 +1,25 @@
+{
+  "variants": {
+    "stars=1": {
+      "model": "dragonblockc:block/dragon_ball_stone_1"
+    },
+    "stars=2": {
+      "model": "dragonblockc:block/dragon_ball_stone_2"
+    },
+    "stars=3": {
+      "model": "dragonblockc:block/dragon_ball_stone_3"
+    },
+    "stars=4": {
+      "model": "dragonblockc:block/dragon_ball_stone_4"
+    },
+    "stars=5": {
+      "model": "dragonblockc:block/dragon_ball_stone_5"
+    },
+    "stars=6": {
+      "model": "dragonblockc:block/dragon_ball_stone_6"
+    },
+    "stars=7": {
+      "model": "dragonblockc:block/dragon_ball_stone_7"
+    }
+  }
+}

@@ -1,0 +1,22 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "GGG",
+    "GWG",
+    "III"
+  ],
+  "key": {
+    "G": {
+      "item": "minecraft:glass"
+    },
+    "W": {
+      "item": "dragonblockc:warenai_crystal"
+    },
+    "I": {
+      "item": "dragonblockc:dlog_ingot"
+    }
+  },
+  "result": {
+    "item": "dragonblockc:healing_pod"
+  }
+}

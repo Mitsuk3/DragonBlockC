@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "S ",
+    "SL"
+  ],
+  "key": {
+    "S": {
+      "item": "minecraft:stick"
+    },
+    "L": {
+      "item": "dragonblockc:warenai_fabric"
+    }
+  },
+  "result": {
+    "item": "dragonblockc:brave_sword_hilt"
+  }
+}

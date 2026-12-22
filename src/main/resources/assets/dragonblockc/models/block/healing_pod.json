@@ -1,0 +1,8 @@
+{
+  "parent": "block/cube_bottom_top",
+  "textures": {
+    "top": "dragonblockc:block/healing_pod_top",
+    "bottom": "dragonblockc:block/healing_pod_top",
+    "side": "dragonblockc:block/healing_pod_side"
+  }
+}

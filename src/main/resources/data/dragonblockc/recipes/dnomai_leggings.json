@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "###",
+    "# #",
+    "# #"
+  ],
+  "key": {
+    "#": {
+      "item": "dragonblockc:dnomai_ingot"
+    }
+  },
+  "result": {
+    "item": "dragonblockc:dnomai_leggings"
+  }
+}

@@ -1,0 +1,9 @@
+{
+  "type": "minecraft:smelting",
+  "ingredient": {
+    "item": "dragonblockc:dino_meat_big"
+  },
+  "result": "dragonblockc:dino_meat_cooked_big",
+  "experience": 0.35,
+  "cookingtime": 200
+}

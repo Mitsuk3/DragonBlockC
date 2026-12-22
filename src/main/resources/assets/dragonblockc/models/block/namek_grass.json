@@ -1,0 +1,8 @@
+{
+  "parent": "block/cube_bottom_top",
+  "textures": {
+    "top": "dragonblockc:block/namek_grass_top",
+    "side": "dragonblockc:block/namek_grass_side",
+    "bottom": "dragonblockc:block/namek_dirt"
+  }
+}

@@ -1,0 +1,6 @@
+{
+  "parent": "block/leaves",
+  "textures": {
+    "all": "dragonblockc:block/namek_leaves"
+  }
+}

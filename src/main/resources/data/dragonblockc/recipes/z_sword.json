@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    " #",
+    " #",
+    "H "
+  ],
+  "key": {
+    "#": {
+      "item": "dragonblockc:dnomai_ingot"
+    },
+    "H": {
+      "item": "dragonblockc:z_sword_hilt"
+    }
+  },
+  "result": {
+    "item": "dragonblockc:z_sword"
+  }
+}

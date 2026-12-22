@@ -1,0 +1,1298 @@
+[
+  {
+    "id": "roupa_black_chest",
+    "base": "roupa_black",
+    "slot": "CHEST",
+    "tingivel": false
+  },
+  {
+    "id": "roupa_black_legs",
+    "base": "roupa_black",
+    "slot": "LEGS",
+    "tingivel": false
+  },
+  {
+    "id": "roupa_black_boots",
+    "base": "roupa_black",
+    "slot": "FEET",
+    "tingivel": false
+  },
+  {
+    "id": "roupa_broly_chest",
+    "base": "roupa_broly",
+    "slot": "CHEST",
+    "tingivel": false
+  },
+  {
+    "id": "roupa_broly_legs",
+    "base": "roupa_broly",
+    "slot": "LEGS",
+    "tingivel": false
+  },
+  {
+    "id": "roupa_broly_boots",
+    "base": "roupa_broly",
+    "slot": "FEET",
+    "tingivel": false
+  },
+  {
+    "id": "roupa_c16_chest",
+    "base": "roupa_c16",
+    "slot": "CHEST",
+    "tingivel": false
+  },
+  {
+    "id": "roupa_c16_legs",
+    "base": "roupa_c16",
+    "slot": "LEGS",
+    "tingivel": false
+  },
+  {
+    "id": "roupa_c16_boots",
+    "base": "roupa_c16",
+    "slot": "FEET",
+    "tingivel": false
+  },
+  {
+    "id": "roupa_c17_chest",
+    "base": "roupa_c17",
+    "slot": "CHEST",
+    "tingivel": false
+  },
+  {
+    "id": "roupa_c17_legs",
+    "base": "roupa_c17",
+    "slot": "LEGS",
+    "tingivel": false
+  },
+  {
+    "id": "roupa_c17_boots",
+    "base": "roupa_c17",
+    "slot": "FEET",
+    "tingivel": false
+  },
+  {
+    "id": "roupa_c17s_chest",
+    "base": "roupa_c17s",
+    "slot": "CHEST",
+    "tingivel": false
+  },
+  {
+    "id": "roupa_c17s_legs",
+    "base": "roupa_c17s",
+    "slot": "LEGS",
+    "tingivel": false
+  },
+  {
+    "id": "roupa_c17s_boots",
+    "base": "roupa_c17s",
+    "slot": "FEET",
+    "tingivel": false
+  },
+  {
+    "id": "roupa_c18_chest",
+    "base": "roupa_c18",
+    "slot": "CHEST",
+    "tingivel": false
+  },
+  {
+    "id": "roupa_c18_legs",
+    "base": "roupa_c18",
+    "slot": "LEGS",
+    "tingivel": false
+  },
+  {
+    "id": "roupa_c18_boots",
+    "base": "roupa_c18",
+    "slot": "FEET",
+    "tingivel": false
+  },
+  {
+    "id": "roupa_c18_2_chest",
+    "base": "roupa_c18_2",
+    "slot": "CHEST",
+    "tingivel": false
+  },
+  {
+    "id": "roupa_c18_2_legs",
+    "base": "roupa_c18_2",
+    "slot": "LEGS",
+    "tingivel": false
+  },
+  {
+    "id": "roupa_c18_2_boots",
+    "base": "roupa_c18_2",
+    "slot": "FEET",
+    "tingivel": false
+  },
+  {
+    "id": "roupa_c18s_chest",
+    "base": "roupa_c18s",
+    "slot": "CHEST",
+    "tingivel": false
+  },
+  {
+    "id": "roupa_c18s_legs",
+    "base": "roupa_c18s",
+    "slot": "LEGS",
+    "tingivel": false
+  },
+  {
+    "id": "roupa_c18s_boots",
+    "base": "roupa_c18s",
+    "slot": "FEET",
+    "tingivel": false
+  },
+  {
+    "id": "roupa_c19_head",
+    "base": "roupa_c19",
+    "slot": "HEAD",
+    "tingivel": false
+  },
+  {
+    "id": "roupa_c19_chest",
+    "base": "roupa_c19",
+    "slot": "CHEST",
+    "tingivel": false
+  },
+  {
+    "id": "roupa_c19_legs",
+    "base": "roupa_c19",
+    "slot": "LEGS",
+    "tingivel": false
+  },
+  {
+    "id": "roupa_c19_boots",
+    "base": "roupa_c19",
+    "slot": "FEET",
+    "tingivel": false
+  },
+  {
+    "id": "roupa_c20_head",
+    "base": "roupa_c20",
+    "slot": "HEAD",
+    "tingivel": false
+  },
+  {
+    "id": "roupa_c20_chest",
+    "base": "roupa_c20",
+    "slot": "CHEST",
+    "tingivel": false
+  },
+  {
+    "id": "roupa_c20_legs",
+    "base": "roupa_c20",
+    "slot": "LEGS",
+    "tingivel": false
+  },
+  {
+    "id": "roupa_c20_boots",
+    "base": "roupa_c20",
+    "slot": "FEET",
+    "tingivel": false
+  },
+  {
+    "id": "roupa_cabba_chest",
+    "base": "roupa_cabba",
+    "slot": "CHEST",
+    "tingivel": false
+  },
+  {
+    "id": "roupa_cabba_legs",
+    "base": "roupa_cabba",
+    "slot": "LEGS",
+    "tingivel": false
+  },
+  {
+    "id": "roupa_cabba_boots",
+    "base": "roupa_cabba",
+    "slot": "FEET",
+    "tingivel": false
+  },
+  {
+    "id": "roupa_caulifla_chest",
+    "base": "roupa_caulifla",
+    "slot": "CHEST",
+    "tingivel": false
+  },
+  {
+    "id": "roupa_caulifla_legs",
+    "base": "roupa_caulifla",
+    "slot": "LEGS",
+    "tingivel": false
+  },
+  {
+    "id": "roupa_caulifla_boots",
+    "base": "roupa_caulifla",
+    "slot": "FEET",
+    "tingivel": false
+  },
+  {
+    "id": "roupa_chichi_head",
+    "base": "roupa_chichi",
+    "slot": "HEAD",
+    "tingivel": false
+  },
+  {
+    "id": "roupa_chichi_chest",
+    "base": "roupa_chichi",
+    "slot": "CHEST",
+    "tingivel": false
+  },
+  {
+    "id": "roupa_chichi_legs",
+    "base": "roupa_chichi",
+    "slot": "LEGS",
+    "tingivel": false
+  },
+  {
+    "id": "roupa_chichi_boots",
+    "base": "roupa_chichi",
+    "slot": "FEET",
+    "tingivel": false
+  },
+  {
+    "id": "roupa_darbura_chest",
+    "base": "roupa_darbura",
+    "slot": "CHEST",
+    "tingivel": false
+  },
+  {
+    "id": "roupa_darbura_legs",
+    "base": "roupa_darbura",
+    "slot": "LEGS",
+    "tingivel": false
+  },
+  {
+    "id": "roupa_darbura_boots",
+    "base": "roupa_darbura",
+    "slot": "FEET",
+    "tingivel": false
+  },
+  {
+    "id": "roupa_demonclan_chest",
+    "base": "roupa_demonclan",
+    "slot": "CHEST",
+    "tingivel": false
+  },
+  {
+    "id": "roupa_demonclan_legs",
+    "base": "roupa_demonclan",
+    "slot": "LEGS",
+    "tingivel": false
+  },
+  {
+    "id": "roupa_demonclan_boots",
+    "base": "roupa_demonclan",
+    "slot": "FEET",
+    "tingivel": false
+  },
+  {
+    "id": "roupa_fusiond_chest",
+    "base": "roupa_fusiond",
+    "slot": "CHEST",
+    "tingivel": false
+  },
+  {
+    "id": "roupa_fusiond_legs",
+    "base": "roupa_fusiond",
+    "slot": "LEGS",
+    "tingivel": false
+  },
+  {
+    "id": "roupa_fusiond_boots",
+    "base": "roupa_fusiond",
+    "slot": "FEET",
+    "tingivel": false
+  },
+  {
+    "id": "roupa_future_chest",
+    "base": "roupa_future",
+    "slot": "CHEST",
+    "tingivel": false
+  },
+  {
+    "id": "roupa_future_legs",
+    "base": "roupa_future",
+    "slot": "LEGS",
+    "tingivel": false
+  },
+  {
+    "id": "roupa_future_boots",
+    "base": "roupa_future",
+    "slot": "FEET",
+    "tingivel": false
+  },
+  {
+    "id": "roupa_genblue_head",
+    "base": "roupa_genblue",
+    "slot": "HEAD",
+    "tingivel": false
+  },
+  {
+    "id": "roupa_genblue_chest",
+    "base": "roupa_genblue",
+    "slot": "CHEST",
+    "tingivel": false
+  },
+  {
+    "id": "roupa_genblue_legs",
+    "base": "roupa_genblue",
+    "slot": "LEGS",
+    "tingivel": false
+  },
+  {
+    "id": "roupa_genblue_boots",
+    "base": "roupa_genblue",
+    "slot": "FEET",
+    "tingivel": false
+  },
+  {
+    "id": "roupa_gi0_chest",
+    "base": "roupa_gi0",
+    "slot": "CHEST",
+    "tingivel": true
+  },
+  {
+    "id": "roupa_gi1_chest",
+    "base": "roupa_gi1",
+    "slot": "CHEST",
+    "tingivel": true
+  },
+  {
+    "id": "roupa_gi2_chest",
+    "base": "roupa_gi2",
+    "slot": "CHEST",
+    "tingivel": true
+  },
+  {
+    "id": "roupa_gi_color_0_chest",
+    "base": "roupa_gi_color_0",
+    "slot": "CHEST",
+    "tingivel": true
+  },
+  {
+    "id": "roupa_gi_color_0_legs",
+    "base": "roupa_gi_color_0",
+    "slot": "LEGS",
+    "tingivel": true
+  },
+  {
+    "id": "roupa_gi_color_0_boots",
+    "base": "roupa_gi_color_0",
+    "slot": "FEET",
+    "tingivel": true
+  },
+  {
+    "id": "roupa_gi_color_10_chest",
+    "base": "roupa_gi_color_10",
+    "slot": "CHEST",
+    "tingivel": true
+  },
+  {
+    "id": "roupa_gi_color_11_chest",
+    "base": "roupa_gi_color_11",
+    "slot": "CHEST",
+    "tingivel": true
+  },
+  {
+    "id": "roupa_gi_color_13_chest",
+    "base": "roupa_gi_color_13",
+    "slot": "CHEST",
+    "tingivel": false
+  },
+  {
+    "id": "roupa_gi_color_14_chest",
+    "base": "roupa_gi_color_14",
+    "slot": "CHEST",
+    "tingivel": false
+  },
+  {
+    "id": "roupa_gi_color_15_chest",
+    "base": "roupa_gi_color_15",
+    "slot": "CHEST",
+    "tingivel": true
+  },
+  {
+    "id": "roupa_gi_color_16_chest",
+    "base": "roupa_gi_color_16",
+    "slot": "CHEST",
+    "tingivel": true
+  },
+  {
+    "id": "roupa_gi_color_3_chest",
+    "base": "roupa_gi_color_3",
+    "slot": "CHEST",
+    "tingivel": true
+  },
+  {
+    "id": "roupa_gi_color_4_chest",
+    "base": "roupa_gi_color_4",
+    "slot": "CHEST",
+    "tingivel": true
+  },
+  {
+    "id": "roupa_gi_color_5_chest",
+    "base": "roupa_gi_color_5",
+    "slot": "CHEST",
+    "tingivel": true
+  },
+  {
+    "id": "roupa_gi_color_6_chest",
+    "base": "roupa_gi_color_6",
+    "slot": "CHEST",
+    "tingivel": true
+  },
+  {
+    "id": "roupa_gi_color_7_chest",
+    "base": "roupa_gi_color_7",
+    "slot": "CHEST",
+    "tingivel": true
+  },
+  {
+    "id": "roupa_gokugtgi_chest",
+    "base": "roupa_gokugtgi",
+    "slot": "CHEST",
+    "tingivel": false
+  },
+  {
+    "id": "roupa_gokugtgi_legs",
+    "base": "roupa_gokugtgi",
+    "slot": "LEGS",
+    "tingivel": false
+  },
+  {
+    "id": "roupa_gokugtgi_boots",
+    "base": "roupa_gokugtgi",
+    "slot": "FEET",
+    "tingivel": false
+  },
+  {
+    "id": "roupa_gokus_chest",
+    "base": "roupa_gokus",
+    "slot": "CHEST",
+    "tingivel": false
+  },
+  {
+    "id": "roupa_gokus_legs",
+    "base": "roupa_gokus",
+    "slot": "LEGS",
+    "tingivel": false
+  },
+  {
+    "id": "roupa_gokus_boots",
+    "base": "roupa_gokus",
+    "slot": "FEET",
+    "tingivel": false
+  },
+  {
+    "id": "roupa_hercules_chest",
+    "base": "roupa_hercules",
+    "slot": "CHEST",
+    "tingivel": false
+  },
+  {
+    "id": "roupa_hercules_legs",
+    "base": "roupa_hercules",
+    "slot": "LEGS",
+    "tingivel": false
+  },
+  {
+    "id": "roupa_hercules_boots",
+    "base": "roupa_hercules",
+    "slot": "FEET",
+    "tingivel": false
+  },
+  {
+    "id": "roupa_highschool_head",
+    "base": "roupa_highschool",
+    "slot": "HEAD",
+    "tingivel": false
+  },
+  {
+    "id": "roupa_highschool_chest",
+    "base": "roupa_highschool",
+    "slot": "CHEST",
+    "tingivel": false
+  },
+  {
+    "id": "roupa_highschool_legs",
+    "base": "roupa_highschool",
+    "slot": "LEGS",
+    "tingivel": false
+  },
+  {
+    "id": "roupa_highschool_boots",
+    "base": "roupa_highschool",
+    "slot": "FEET",
+    "tingivel": false
+  },
+  {
+    "id": "roupa_hit_chest",
+    "base": "roupa_hit",
+    "slot": "CHEST",
+    "tingivel": false
+  },
+  {
+    "id": "roupa_hit_legs",
+    "base": "roupa_hit",
+    "slot": "LEGS",
+    "tingivel": false
+  },
+  {
+    "id": "roupa_hit_boots",
+    "base": "roupa_hit",
+    "slot": "FEET",
+    "tingivel": false
+  },
+  {
+    "id": "roupa_jin_chest",
+    "base": "roupa_jin",
+    "slot": "CHEST",
+    "tingivel": false
+  },
+  {
+    "id": "roupa_jin_legs",
+    "base": "roupa_jin",
+    "slot": "LEGS",
+    "tingivel": false
+  },
+  {
+    "id": "roupa_jin_boots",
+    "base": "roupa_jin",
+    "slot": "FEET",
+    "tingivel": false
+  },
+  {
+    "id": "roupa_kale_chest",
+    "base": "roupa_kale",
+    "slot": "CHEST",
+    "tingivel": false
+  },
+  {
+    "id": "roupa_kale_legs",
+    "base": "roupa_kale",
+    "slot": "LEGS",
+    "tingivel": false
+  },
+  {
+    "id": "roupa_kale_boots",
+    "base": "roupa_kale",
+    "slot": "FEET",
+    "tingivel": false
+  },
+  {
+    "id": "roupa_kame_chest",
+    "base": "roupa_kame",
+    "slot": "CHEST",
+    "tingivel": false
+  },
+  {
+    "id": "roupa_kame_boots",
+    "base": "roupa_kame",
+    "slot": "FEET",
+    "tingivel": false
+  },
+  {
+    "id": "roupa_karinga_head",
+    "base": "roupa_karinga",
+    "slot": "HEAD",
+    "tingivel": false
+  },
+  {
+    "id": "roupa_karinga_chest",
+    "base": "roupa_karinga",
+    "slot": "CHEST",
+    "tingivel": false
+  },
+  {
+    "id": "roupa_karinga_legs",
+    "base": "roupa_karinga",
+    "slot": "LEGS",
+    "tingivel": false
+  },
+  {
+    "id": "roupa_karinga_boots",
+    "base": "roupa_karinga",
+    "slot": "FEET",
+    "tingivel": false
+  },
+  {
+    "id": "roupa_kingkai_chest",
+    "base": "roupa_kingkai",
+    "slot": "CHEST",
+    "tingivel": false
+  },
+  {
+    "id": "roupa_kingkai_legs",
+    "base": "roupa_kingkai",
+    "slot": "LEGS",
+    "tingivel": false
+  },
+  {
+    "id": "roupa_kingkai_boots",
+    "base": "roupa_kingkai",
+    "slot": "FEET",
+    "tingivel": false
+  },
+  {
+    "id": "roupa_lordslug_chest",
+    "base": "roupa_lordslug",
+    "slot": "CHEST",
+    "tingivel": false
+  },
+  {
+    "id": "roupa_lordslug_legs",
+    "base": "roupa_lordslug",
+    "slot": "LEGS",
+    "tingivel": false
+  },
+  {
+    "id": "roupa_lordslug_boots",
+    "base": "roupa_lordslug",
+    "slot": "FEET",
+    "tingivel": false
+  },
+  {
+    "id": "roupa_majinbuu_chest",
+    "base": "roupa_majinbuu",
+    "slot": "CHEST",
+    "tingivel": false
+  },
+  {
+    "id": "roupa_majinbuu_legs",
+    "base": "roupa_majinbuu",
+    "slot": "LEGS",
+    "tingivel": false
+  },
+  {
+    "id": "roupa_majinbuu_boots",
+    "base": "roupa_majinbuu",
+    "slot": "FEET",
+    "tingivel": false
+  },
+  {
+    "id": "roupa_majinbuufat_chest",
+    "base": "roupa_majinbuufat",
+    "slot": "CHEST",
+    "tingivel": false
+  },
+  {
+    "id": "roupa_majinbuufat_legs",
+    "base": "roupa_majinbuufat",
+    "slot": "LEGS",
+    "tingivel": false
+  },
+  {
+    "id": "roupa_majinbuufat_boots",
+    "base": "roupa_majinbuufat",
+    "slot": "FEET",
+    "tingivel": false
+  },
+  {
+    "id": "roupa_mrpopo_chest",
+    "base": "roupa_mrpopo",
+    "slot": "CHEST",
+    "tingivel": false
+  },
+  {
+    "id": "roupa_mrpopo_legs",
+    "base": "roupa_mrpopo",
+    "slot": "LEGS",
+    "tingivel": false
+  },
+  {
+    "id": "roupa_mrpopo_boots",
+    "base": "roupa_mrpopo",
+    "slot": "FEET",
+    "tingivel": false
+  },
+  {
+    "id": "roupa_namek_chest",
+    "base": "roupa_namek",
+    "slot": "CHEST",
+    "tingivel": false
+  },
+  {
+    "id": "roupa_namek_legs",
+    "base": "roupa_namek",
+    "slot": "LEGS",
+    "tingivel": false
+  },
+  {
+    "id": "roupa_namek_boots",
+    "base": "roupa_namek",
+    "slot": "FEET",
+    "tingivel": false
+  },
+  {
+    "id": "roupa_orintemp_chest",
+    "base": "roupa_orintemp",
+    "slot": "CHEST",
+    "tingivel": false
+  },
+  {
+    "id": "roupa_orintemp_legs",
+    "base": "roupa_orintemp",
+    "slot": "LEGS",
+    "tingivel": false
+  },
+  {
+    "id": "roupa_orintemp_boots",
+    "base": "roupa_orintemp",
+    "slot": "FEET",
+    "tingivel": false
+  },
+  {
+    "id": "roupa_pan_chest",
+    "base": "roupa_pan",
+    "slot": "CHEST",
+    "tingivel": false
+  },
+  {
+    "id": "roupa_pan_legs",
+    "base": "roupa_pan",
+    "slot": "LEGS",
+    "tingivel": false
+  },
+  {
+    "id": "roupa_pan_boots",
+    "base": "roupa_pan",
+    "slot": "FEET",
+    "tingivel": false
+  },
+  {
+    "id": "roupa_pilaf_head",
+    "base": "roupa_pilaf",
+    "slot": "HEAD",
+    "tingivel": false
+  },
+  {
+    "id": "roupa_pilaf_chest",
+    "base": "roupa_pilaf",
+    "slot": "CHEST",
+    "tingivel": false
+  },
+  {
+    "id": "roupa_pilaf_legs",
+    "base": "roupa_pilaf",
+    "slot": "LEGS",
+    "tingivel": false
+  },
+  {
+    "id": "roupa_pilaf_boots",
+    "base": "roupa_pilaf",
+    "slot": "FEET",
+    "tingivel": false
+  },
+  {
+    "id": "roupa_pridetrooper_chest",
+    "base": "roupa_pridetrooper",
+    "slot": "CHEST",
+    "tingivel": false
+  },
+  {
+    "id": "roupa_pridetrooper_legs",
+    "base": "roupa_pridetrooper",
+    "slot": "LEGS",
+    "tingivel": false
+  },
+  {
+    "id": "roupa_pridetrooper_boots",
+    "base": "roupa_pridetrooper",
+    "slot": "FEET",
+    "tingivel": false
+  },
+  {
+    "id": "roupa_saiyaman_head",
+    "base": "roupa_saiyaman",
+    "slot": "HEAD",
+    "tingivel": false
+  },
+  {
+    "id": "roupa_saiyaman_chest",
+    "base": "roupa_saiyaman",
+    "slot": "CHEST",
+    "tingivel": false
+  },
+  {
+    "id": "roupa_saiyaman_legs",
+    "base": "roupa_saiyaman",
+    "slot": "LEGS",
+    "tingivel": false
+  },
+  {
+    "id": "roupa_saiyaman_boots",
+    "base": "roupa_saiyaman",
+    "slot": "FEET",
+    "tingivel": false
+  },
+  {
+    "id": "roupa_superc17_chest",
+    "base": "roupa_superc17",
+    "slot": "CHEST",
+    "tingivel": false
+  },
+  {
+    "id": "roupa_superc17_legs",
+    "base": "roupa_superc17",
+    "slot": "LEGS",
+    "tingivel": false
+  },
+  {
+    "id": "roupa_superc17_boots",
+    "base": "roupa_superc17",
+    "slot": "FEET",
+    "tingivel": false
+  },
+  {
+    "id": "roupa_supkai_head",
+    "base": "roupa_supkai",
+    "slot": "HEAD",
+    "tingivel": false
+  },
+  {
+    "id": "roupa_supkai_chest",
+    "base": "roupa_supkai",
+    "slot": "CHEST",
+    "tingivel": false
+  },
+  {
+    "id": "roupa_supkai_legs",
+    "base": "roupa_supkai",
+    "slot": "LEGS",
+    "tingivel": false
+  },
+  {
+    "id": "roupa_supkai_boots",
+    "base": "roupa_supkai",
+    "slot": "FEET",
+    "tingivel": false
+  },
+  {
+    "id": "roupa_supkaiblack_chest",
+    "base": "roupa_supkaiblack",
+    "slot": "CHEST",
+    "tingivel": false
+  },
+  {
+    "id": "roupa_supkaiblack_legs",
+    "base": "roupa_supkaiblack",
+    "slot": "LEGS",
+    "tingivel": false
+  },
+  {
+    "id": "roupa_supkaiblack_boots",
+    "base": "roupa_supkaiblack",
+    "slot": "FEET",
+    "tingivel": false
+  },
+  {
+    "id": "roupa_tien_head",
+    "base": "roupa_tien",
+    "slot": "HEAD",
+    "tingivel": false
+  },
+  {
+    "id": "roupa_tien_chest",
+    "base": "roupa_tien",
+    "slot": "CHEST",
+    "tingivel": false
+  },
+  {
+    "id": "roupa_tien_legs",
+    "base": "roupa_tien",
+    "slot": "LEGS",
+    "tingivel": false
+  },
+  {
+    "id": "roupa_tien_boots",
+    "base": "roupa_tien",
+    "slot": "FEET",
+    "tingivel": false
+  },
+  {
+    "id": "roupa_tienb_chest",
+    "base": "roupa_tienb",
+    "slot": "CHEST",
+    "tingivel": false
+  },
+  {
+    "id": "roupa_tienb_legs",
+    "base": "roupa_tienb",
+    "slot": "LEGS",
+    "tingivel": false
+  },
+  {
+    "id": "roupa_tienb_boots",
+    "base": "roupa_tienb",
+    "slot": "FEET",
+    "tingivel": false
+  },
+  {
+    "id": "roupa_tiens_chest",
+    "base": "roupa_tiens",
+    "slot": "CHEST",
+    "tingivel": false
+  },
+  {
+    "id": "roupa_tiens_legs",
+    "base": "roupa_tiens",
+    "slot": "LEGS",
+    "tingivel": false
+  },
+  {
+    "id": "roupa_tiens_boots",
+    "base": "roupa_tiens",
+    "slot": "FEET",
+    "tingivel": false
+  },
+  {
+    "id": "roupa_tier0_chest",
+    "base": "roupa_tier0",
+    "slot": "CHEST",
+    "tingivel": false
+  },
+  {
+    "id": "roupa_tier0_legs",
+    "base": "roupa_tier0",
+    "slot": "LEGS",
+    "tingivel": false
+  },
+  {
+    "id": "roupa_tier0_boots",
+    "base": "roupa_tier0",
+    "slot": "FEET",
+    "tingivel": false
+  },
+  {
+    "id": "roupa_tier1_chest",
+    "base": "roupa_tier1",
+    "slot": "CHEST",
+    "tingivel": false
+  },
+  {
+    "id": "roupa_tier1_legs",
+    "base": "roupa_tier1",
+    "slot": "LEGS",
+    "tingivel": false
+  },
+  {
+    "id": "roupa_tier1_boots",
+    "base": "roupa_tier1",
+    "slot": "FEET",
+    "tingivel": false
+  },
+  {
+    "id": "roupa_tier2_chest",
+    "base": "roupa_tier2",
+    "slot": "CHEST",
+    "tingivel": false
+  },
+  {
+    "id": "roupa_tier2_legs",
+    "base": "roupa_tier2",
+    "slot": "LEGS",
+    "tingivel": false
+  },
+  {
+    "id": "roupa_tier2_boots",
+    "base": "roupa_tier2",
+    "slot": "FEET",
+    "tingivel": false
+  },
+  {
+    "id": "roupa_tier3_chest",
+    "base": "roupa_tier3",
+    "slot": "CHEST",
+    "tingivel": false
+  },
+  {
+    "id": "roupa_tier3_legs",
+    "base": "roupa_tier3",
+    "slot": "LEGS",
+    "tingivel": false
+  },
+  {
+    "id": "roupa_tier3_boots",
+    "base": "roupa_tier3",
+    "slot": "FEET",
+    "tingivel": false
+  },
+  {
+    "id": "roupa_tier4_chest",
+    "base": "roupa_tier4",
+    "slot": "CHEST",
+    "tingivel": false
+  },
+  {
+    "id": "roupa_tier4_legs",
+    "base": "roupa_tier4",
+    "slot": "LEGS",
+    "tingivel": false
+  },
+  {
+    "id": "roupa_tier4_boots",
+    "base": "roupa_tier4",
+    "slot": "FEET",
+    "tingivel": false
+  },
+  {
+    "id": "roupa_tier5_chest",
+    "base": "roupa_tier5",
+    "slot": "CHEST",
+    "tingivel": false
+  },
+  {
+    "id": "roupa_tier5_legs",
+    "base": "roupa_tier5",
+    "slot": "LEGS",
+    "tingivel": false
+  },
+  {
+    "id": "roupa_tier5_boots",
+    "base": "roupa_tier5",
+    "slot": "FEET",
+    "tingivel": false
+  },
+  {
+    "id": "roupa_tier6_chest",
+    "base": "roupa_tier6",
+    "slot": "CHEST",
+    "tingivel": false
+  },
+  {
+    "id": "roupa_tier6_legs",
+    "base": "roupa_tier6",
+    "slot": "LEGS",
+    "tingivel": false
+  },
+  {
+    "id": "roupa_tier6_boots",
+    "base": "roupa_tier6",
+    "slot": "FEET",
+    "tingivel": false
+  },
+  {
+    "id": "roupa_tier7_chest",
+    "base": "roupa_tier7",
+    "slot": "CHEST",
+    "tingivel": false
+  },
+  {
+    "id": "roupa_tier7_boots",
+    "base": "roupa_tier7",
+    "slot": "FEET",
+    "tingivel": false
+  },
+  {
+    "id": "roupa_tier8_chest",
+    "base": "roupa_tier8",
+    "slot": "CHEST",
+    "tingivel": false
+  },
+  {
+    "id": "roupa_tier8_boots",
+    "base": "roupa_tier8",
+    "slot": "FEET",
+    "tingivel": false
+  },
+  {
+    "id": "roupa_tier9_chest",
+    "base": "roupa_tier9",
+    "slot": "CHEST",
+    "tingivel": false
+  },
+  {
+    "id": "roupa_tier9_legs",
+    "base": "roupa_tier9",
+    "slot": "LEGS",
+    "tingivel": false
+  },
+  {
+    "id": "roupa_tier9_boots",
+    "base": "roupa_tier9",
+    "slot": "FEET",
+    "tingivel": false
+  },
+  {
+    "id": "roupa_tracksuit_chest",
+    "base": "roupa_tracksuit",
+    "slot": "CHEST",
+    "tingivel": false
+  },
+  {
+    "id": "roupa_tracksuit_legs",
+    "base": "roupa_tracksuit",
+    "slot": "LEGS",
+    "tingivel": false
+  },
+  {
+    "id": "roupa_tracksuit_boots",
+    "base": "roupa_tracksuit",
+    "slot": "FEET",
+    "tingivel": false
+  },
+  {
+    "id": "roupa_uub_chest",
+    "base": "roupa_uub",
+    "slot": "CHEST",
+    "tingivel": false
+  },
+  {
+    "id": "roupa_uub_legs",
+    "base": "roupa_uub",
+    "slot": "LEGS",
+    "tingivel": false
+  },
+  {
+    "id": "roupa_vegetas_chest",
+    "base": "roupa_vegetas",
+    "slot": "CHEST",
+    "tingivel": false
+  },
+  {
+    "id": "roupa_vegetas_legs",
+    "base": "roupa_vegetas",
+    "slot": "LEGS",
+    "tingivel": false
+  },
+  {
+    "id": "roupa_vegetas_boots",
+    "base": "roupa_vegetas",
+    "slot": "FEET",
+    "tingivel": false
+  },
+  {
+    "id": "roupa_videl_chest",
+    "base": "roupa_videl",
+    "slot": "CHEST",
+    "tingivel": false
+  },
+  {
+    "id": "roupa_videl_legs",
+    "base": "roupa_videl",
+    "slot": "LEGS",
+    "tingivel": false
+  },
+  {
+    "id": "roupa_videl_boots",
+    "base": "roupa_videl",
+    "slot": "FEET",
+    "tingivel": false
+  },
+  {
+    "id": "roupa_videl2_chest",
+    "base": "roupa_videl2",
+    "slot": "CHEST",
+    "tingivel": false
+  },
+  {
+    "id": "roupa_videl2_legs",
+    "base": "roupa_videl2",
+    "slot": "LEGS",
+    "tingivel": false
+  },
+  {
+    "id": "roupa_videl2_boots",
+    "base": "roupa_videl2",
+    "slot": "FEET",
+    "tingivel": false
+  },
+  {
+    "id": "roupa_videl3_chest",
+    "base": "roupa_videl3",
+    "slot": "CHEST",
+    "tingivel": false
+  },
+  {
+    "id": "roupa_whis_chest",
+    "base": "roupa_whis",
+    "slot": "CHEST",
+    "tingivel": false
+  },
+  {
+    "id": "roupa_whis_legs",
+    "base": "roupa_whis",
+    "slot": "LEGS",
+    "tingivel": false
+  },
+  {
+    "id": "roupa_whis_boots",
+    "base": "roupa_whis",
+    "slot": "FEET",
+    "tingivel": false
+  },
+  {
+    "id": "roupa_xenogoku01_chest",
+    "base": "roupa_xenogoku01",
+    "slot": "CHEST",
+    "tingivel": false
+  },
+  {
+    "id": "roupa_xenogoku01_legs",
+    "base": "roupa_xenogoku01",
+    "slot": "LEGS",
+    "tingivel": false
+  },
+  {
+    "id": "roupa_xenogoku01_boots",
+    "base": "roupa_xenogoku01",
+    "slot": "FEET",
+    "tingivel": false
+  },
+  {
+    "id": "roupa_yamcha_chest",
+    "base": "roupa_yamcha",
+    "slot": "CHEST",
+    "tingivel": false
+  },
+  {
+    "id": "roupa_yamcha_legs",
+    "base": "roupa_yamcha",
+    "slot": "LEGS",
+    "tingivel": false
+  },
+  {
+    "id": "roupa_yamcha_boots",
+    "base": "roupa_yamcha",
+    "slot": "FEET",
+    "tingivel": false
+  },
+  {
+    "id": "roupa_zfighter1_chest",
+    "base": "roupa_zfighter1",
+    "slot": "CHEST",
+    "tingivel": false
+  },
+  {
+    "id": "roupa_zfighter1_legs",
+    "base": "roupa_zfighter1",
+    "slot": "LEGS",
+    "tingivel": false
+  },
+  {
+    "id": "roupa_zfighter1_boots",
+    "base": "roupa_zfighter1",
+    "slot": "FEET",
+    "tingivel": false
+  },
+  {
+    "id": "roupa_zfighter2_chest",
+    "base": "roupa_zfighter2",
+    "slot": "CHEST",
+    "tingivel": false
+  },
+  {
+    "id": "roupa_zfighter2_legs",
+    "base": "roupa_zfighter2",
+    "slot": "LEGS",
+    "tingivel": false
+  },
+  {
+    "id": "roupa_zfighter2_boots",
+    "base": "roupa_zfighter2",
+    "slot": "FEET",
+    "tingivel": false
+  }
+]

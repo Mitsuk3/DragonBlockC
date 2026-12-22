@@ -1,0 +1,7 @@
+{
+  "parent": "block/cube_column",
+  "textures": {
+    "end": "dragonblockc:block/namek_log_end",
+    "side": "dragonblockc:block/namek_log_side"
+  }
+}

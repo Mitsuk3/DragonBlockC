@@ -1,0 +1,25 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "#G#",
+    "GWG",
+    "#R#"
+  ],
+  "key": {
+    "#": {
+      "item": "dragonblockc:dlog_ingot"
+    },
+    "G": {
+      "item": "minecraft:glass_pane"
+    },
+    "W": {
+      "item": "dragonblockc:warenai_crystal"
+    },
+    "R": {
+      "item": "minecraft:redstone"
+    }
+  },
+  "result": {
+    "item": "dragonblockc:dragon_radar"
+  }
+}

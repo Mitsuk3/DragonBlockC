@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    {
+      "item": "dragonblockc:lehnori_block"
+    }
+  ],
+  "result": {
+    "item": "dragonblockc:lehnori_ingot",
+    "count": 9
+  }
+}

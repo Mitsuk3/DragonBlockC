@@ -1,0 +1,570 @@
+[
+  {
+    "id": "namekfrog",
+    "nome": "Namekfrog"
+  },
+  {
+    "id": "saibaiman",
+    "nome": "Saibaiman"
+  },
+  {
+    "id": "angel_camparri",
+    "nome": "Angel Camparri"
+  },
+  {
+    "id": "angel_cognac",
+    "nome": "Angel Cognac"
+  },
+  {
+    "id": "angel_cukatail",
+    "nome": "Angel Cukatail"
+  },
+  {
+    "id": "angel_korn",
+    "nome": "Angel Korn"
+  },
+  {
+    "id": "angel_kusu",
+    "nome": "Angel Kusu"
+  },
+  {
+    "id": "angel_marcarita",
+    "nome": "Angel Marcarita"
+  },
+  {
+    "id": "angel_mohito",
+    "nome": "Angel Mohito"
+  },
+  {
+    "id": "angel_sour",
+    "nome": "Angel Sour"
+  },
+  {
+    "id": "basil",
+    "nome": "Basil"
+  },
+  {
+    "id": "beerus",
+    "nome": "Beerus"
+  },
+  {
+    "id": "beerus_monaka",
+    "nome": "Beerus Monaka"
+  },
+  {
+    "id": "beerus_monaka2",
+    "nome": "Beerus Monaka2"
+  },
+  {
+    "id": "beerus_monaka3",
+    "nome": "Beerus Monaka3"
+  },
+  {
+    "id": "bergamo",
+    "nome": "Bergamo"
+  },
+  {
+    "id": "berryblue",
+    "nome": "Berryblue"
+  },
+  {
+    "id": "caulifla",
+    "nome": "Caulifla"
+  },
+  {
+    "id": "caulifla_ssj",
+    "nome": "Caulifla Ssj"
+  },
+  {
+    "id": "champa",
+    "nome": "Champa"
+  },
+  {
+    "id": "cheelai1",
+    "nome": "Cheelai1"
+  },
+  {
+    "id": "cheelai2",
+    "nome": "Cheelai2"
+  },
+  {
+    "id": "chiaotzu_a",
+    "nome": "Chiaotzu A"
+  },
+  {
+    "id": "chiaotzu_b",
+    "nome": "Chiaotzu B"
+  },
+  {
+    "id": "chiaotzu_buusaga",
+    "nome": "Chiaotzu Buusaga"
+  },
+  {
+    "id": "chiaotzu_super",
+    "nome": "Chiaotzu Super"
+  },
+  {
+    "id": "cocotte",
+    "nome": "Cocotte"
+  },
+  {
+    "id": "colonel_silver",
+    "nome": "Colonel Silver"
+  },
+  {
+    "id": "colonel_violet",
+    "nome": "Colonel Violet"
+  },
+  {
+    "id": "commander_red",
+    "nome": "Commander Red"
+  },
+  {
+    "id": "dbsparagusold",
+    "nome": "Dbsparagusold"
+  },
+  {
+    "id": "dyspo",
+    "nome": "Dyspo"
+  },
+  {
+    "id": "evilmajinbuu",
+    "nome": "Evilmajinbuu"
+  },
+  {
+    "id": "fangs_the_vampire",
+    "nome": "Fangs The Vampire"
+  },
+  {
+    "id": "ganos",
+    "nome": "Ganos"
+  },
+  {
+    "id": "general_blue",
+    "nome": "General Blue"
+  },
+  {
+    "id": "general_blue2",
+    "nome": "General Blue2"
+  },
+  {
+    "id": "general_white",
+    "nome": "General White"
+  },
+  {
+    "id": "general_white2",
+    "nome": "General White2"
+  },
+  {
+    "id": "god_arak",
+    "nome": "God Arak"
+  },
+  {
+    "id": "god_belmod",
+    "nome": "God Belmod"
+  },
+  {
+    "id": "god_giin",
+    "nome": "God Giin"
+  },
+  {
+    "id": "god_liquiir",
+    "nome": "God Liquiir"
+  },
+  {
+    "id": "god_quitela",
+    "nome": "God Quitela"
+  },
+  {
+    "id": "god_rumsshi",
+    "nome": "God Rumsshi"
+  },
+  {
+    "id": "grandpa_gohan",
+    "nome": "Grandpa Gohan"
+  },
+  {
+    "id": "grandpa_gohan_masked",
+    "nome": "Grandpa Gohan Masked"
+  },
+  {
+    "id": "hell01",
+    "nome": "Hell01"
+  },
+  {
+    "id": "hell02",
+    "nome": "Hell02"
+  },
+  {
+    "id": "hit",
+    "nome": "Hit"
+  },
+  {
+    "id": "hop",
+    "nome": "Hop"
+  },
+  {
+    "id": "jackie_chun",
+    "nome": "Jackie Chun"
+  },
+  {
+    "id": "jackie_chun_no_shirt",
+    "nome": "Jackie Chun No Shirt"
+  },
+  {
+    "id": "kahseral",
+    "nome": "Kahseral"
+  },
+  {
+    "id": "kaionorthold",
+    "nome": "Kaionorthold"
+  },
+  {
+    "id": "kakunsa",
+    "nome": "Kakunsa"
+  },
+  {
+    "id": "kale",
+    "nome": "Kale"
+  },
+  {
+    "id": "kale_ssj",
+    "nome": "Kale Ssj"
+  },
+  {
+    "id": "kami",
+    "nome": "Kami"
+  },
+  {
+    "id": "karin",
+    "nome": "Karin"
+  },
+  {
+    "id": "kefla",
+    "nome": "Kefla"
+  },
+  {
+    "id": "kefla_ssj",
+    "nome": "Kefla Ssj"
+  },
+  {
+    "id": "kidmajinbuu",
+    "nome": "Kidmajinbuu"
+  },
+  {
+    "id": "king_chappa",
+    "nome": "King Chappa"
+  },
+  {
+    "id": "krillin",
+    "nome": "Krillin"
+  },
+  {
+    "id": "kunshi",
+    "nome": "Kunshi"
+  },
+  {
+    "id": "launch_bad",
+    "nome": "Launch Bad"
+  },
+  {
+    "id": "launch_good",
+    "nome": "Launch Good"
+  },
+  {
+    "id": "lavender",
+    "nome": "Lavender"
+  },
+  {
+    "id": "lemo",
+    "nome": "Lemo"
+  },
+  {
+    "id": "mai",
+    "nome": "Mai"
+  },
+  {
+    "id": "manwolf",
+    "nome": "Manwolf"
+  },
+  {
+    "id": "master_roshi",
+    "nome": "Master Roshi"
+  },
+  {
+    "id": "master_roshi_no_shirt",
+    "nome": "Master Roshi No Shirt"
+  },
+  {
+    "id": "master_shen",
+    "nome": "Master Shen"
+  },
+  {
+    "id": "mercenary_tao",
+    "nome": "Mercenary Tao"
+  },
+  {
+    "id": "mercenary_tao_cyborg_a",
+    "nome": "Mercenary Tao Cyborg A"
+  },
+  {
+    "id": "mercenary_tao_cyborg_b",
+    "nome": "Mercenary Tao Cyborg B"
+  },
+  {
+    "id": "monaka",
+    "nome": "Monaka"
+  },
+  {
+    "id": "nam",
+    "nome": "Nam"
+  },
+  {
+    "id": "namek01",
+    "nome": "Namek01"
+  },
+  {
+    "id": "namek02",
+    "nome": "Namek02"
+  },
+  {
+    "id": "namek03",
+    "nome": "Namek03"
+  },
+  {
+    "id": "namek04",
+    "nome": "Namek04"
+  },
+  {
+    "id": "ninja_murasaki",
+    "nome": "Ninja Murasaki"
+  },
+  {
+    "id": "obni",
+    "nome": "Obni"
+  },
+  {
+    "id": "office_ogre_a",
+    "nome": "Office Ogre A"
+  },
+  {
+    "id": "office_ogre_b",
+    "nome": "Office Ogre B"
+  },
+  {
+    "id": "office_ogre_c",
+    "nome": "Office Ogre C"
+  },
+  {
+    "id": "office_ogre_d",
+    "nome": "Office Ogre D"
+  },
+  {
+    "id": "office_ogre_e",
+    "nome": "Office Ogre E"
+  },
+  {
+    "id": "officer_black_a",
+    "nome": "Officer Black A"
+  },
+  {
+    "id": "officer_black_b",
+    "nome": "Officer Black B"
+  },
+  {
+    "id": "oolong",
+    "nome": "Oolong"
+  },
+  {
+    "id": "paparoni",
+    "nome": "Paparoni"
+  },
+  {
+    "id": "piano",
+    "nome": "Piano"
+  },
+  {
+    "id": "pilaf",
+    "nome": "Pilaf"
+  },
+  {
+    "id": "puar",
+    "nome": "Puar"
+  },
+  {
+    "id": "redribbon_soldier",
+    "nome": "Redribbon Soldier"
+  },
+  {
+    "id": "redribbon_soldier2",
+    "nome": "Redribbon Soldier2"
+  },
+  {
+    "id": "redribbon_soldier3",
+    "nome": "Redribbon Soldier3"
+  },
+  {
+    "id": "redribbon_soldierb",
+    "nome": "Redribbon Soldierb"
+  },
+  {
+    "id": "redribbon_soldierb2",
+    "nome": "Redribbon Soldierb2"
+  },
+  {
+    "id": "redribbon_soldierb3",
+    "nome": "Redribbon Soldierb3"
+  },
+  {
+    "id": "roasie",
+    "nome": "Roasie"
+  },
+  {
+    "id": "roshi",
+    "nome": "Roshi"
+  },
+  {
+    "id": "roshi_super",
+    "nome": "Roshi Super"
+  },
+  {
+    "id": "roshishell",
+    "nome": "Roshishell"
+  },
+  {
+    "id": "saiyan01",
+    "nome": "Saiyan01"
+  },
+  {
+    "id": "saiyan02",
+    "nome": "Saiyan02"
+  },
+  {
+    "id": "shisami",
+    "nome": "Shisami"
+  },
+  {
+    "id": "shosa",
+    "nome": "Shosa"
+  },
+  {
+    "id": "shu",
+    "nome": "Shu"
+  },
+  {
+    "id": "sorbet",
+    "nome": "Sorbet"
+  },
+  {
+    "id": "sorrel",
+    "nome": "Sorrel"
+  },
+  {
+    "id": "spike_the_devil",
+    "nome": "Spike The Devil"
+  },
+  {
+    "id": "spirit",
+    "nome": "Spirit"
+  },
+  {
+    "id": "supermajinbuu",
+    "nome": "Supermajinbuu"
+  },
+  {
+    "id": "supermajinbuu_buffed",
+    "nome": "Supermajinbuu Buffed"
+  },
+  {
+    "id": "supermajinbuu_fusion",
+    "nome": "Supermajinbuu Fusion"
+  },
+  {
+    "id": "supermajinbuu_ultimate",
+    "nome": "Supermajinbuu Ultimate"
+  },
+  {
+    "id": "tagoma",
+    "nome": "Tagoma"
+  },
+  {
+    "id": "tien_shinhan",
+    "nome": "Tien Shinhan"
+  },
+  {
+    "id": "tien_shinhan2",
+    "nome": "Tien Shinhan2"
+  },
+  {
+    "id": "tien_shinhan3",
+    "nome": "Tien Shinhan3"
+  },
+  {
+    "id": "tien_shinhan_buusaga_a",
+    "nome": "Tien Shinhan Buusaga A"
+  },
+  {
+    "id": "tien_shinhan_buusaga_b",
+    "nome": "Tien Shinhan Buusaga B"
+  },
+  {
+    "id": "tien_shinhan_d",
+    "nome": "Tien Shinhan D"
+  },
+  {
+    "id": "tien_shinhan_super",
+    "nome": "Tien Shinhan Super"
+  },
+  {
+    "id": "tournament_announcer",
+    "nome": "Tournament Announcer"
+  },
+  {
+    "id": "upa",
+    "nome": "Upa"
+  },
+  {
+    "id": "vados",
+    "nome": "Vados"
+  },
+  {
+    "id": "whis",
+    "nome": "Whis"
+  },
+  {
+    "id": "yajirobe",
+    "nome": "Yajirobe"
+  },
+  {
+    "id": "yamcha1",
+    "nome": "Yamcha1"
+  },
+  {
+    "id": "yamcha2",
+    "nome": "Yamcha2"
+  },
+  {
+    "id": "yamcha3",
+    "nome": "Yamcha3"
+  },
+  {
+    "id": "yamcha4",
+    "nome": "Yamcha4"
+  },
+  {
+    "id": "yamcha5",
+    "nome": "Yamcha5"
+  },
+  {
+    "id": "zamasu",
+    "nome": "Zamasu"
+  },
+  {
+    "id": "zamasu_fused2",
+    "nome": "Zamasu Fused2"
+  },
+  {
+    "id": "zeno",
+    "nome": "Zeno"
+  }
+]

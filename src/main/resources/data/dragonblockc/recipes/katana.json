@@ -1,0 +1,14 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    {
+      "item": "dragonblockc:katana_blade"
+    },
+    {
+      "item": "dragonblockc:katana_hilt"
+    }
+  ],
+  "result": {
+    "item": "dragonblockc:katana"
+  }
+}

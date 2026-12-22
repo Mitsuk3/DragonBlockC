@@ -1,0 +1,115 @@
+package com.jinryuu.dragonblockc.core;
+
+import com.jinryuu.dragonblockc.DragonBlockC;
+import com.jinryuu.dragonblockc.rede.Rede;
+import net.minecraft.entity.LivingEntity;
+import net.minecraft.entity.player.PlayerEntity;
+import net.minecraft.entity.player.ServerPlayerEntity;
+import net.minecraft.particles.ParticleTypes;
+import net.minecraft.particles.RedstoneParticleData;
+import net.minecraft.util.text.StringTextComponent;
+import net.minecraft.world.server.ServerWorld;
+import net.minecraftforge.event.TickEvent;
+import net.minecraftforge.event.entity.living.LivingDeathEvent;
+import net.minecraftforge.event.entity.living.LivingHurtEvent;
+import net.minecraftforge.event.entity.player.PlayerEvent;
+import net.minecraftforge.eventbus.api.SubscribeEvent;
+import net.minecraftforge.fml.common.Mod;
+
+@Mod.EventBusSubscriber(modid = DragonBlockC.MODID)
+public class CoreEventos {
+
+    @SubscribeEvent
+    public static void login(PlayerEvent.PlayerLoggedInEvent e) {
+        if (e.getPlayer() instanceof ServerPlayerEntity) {
+            ServerPlayerEntity p = (ServerPlayerEntity) e.getPlayer();
+            CoreRegras.CARREGANDO.remove(p.getUniqueID());
+            CoreRegras.aplicarVida(p);
+            Rede.sincronizar(p);
+        }
+    }
+
+    @SubscribeEvent
+    public static void logout(PlayerEvent.PlayerLoggedOutEvent e) {
+        CoreRegras.CARREGANDO.remove(e.getPlayer().getUniqueID());
+    }
+
+    @SubscribeEvent
+    public static void respawn(PlayerEvent.PlayerRespawnEvent e) {
+        if (e.getPlayer() instanceof ServerPlayerEntity) {
+            ServerPlayerEntity p = (ServerPlayerEntity) e.getPlayer();
+            CoreDados.setForma(p, -1);
+            CoreRegras.aplicarVida(p);
+            CoreDados.setKi(p, CoreRegras.kiMax(p));
+            Rede.sincronizar(p);
+        }
+    }
+
+    @SubscribeEvent
+    public static void clone(PlayerEvent.Clone e) {
+        e.getPlayer().getPersistentData().put("jrmc", e.getOriginal().getPersistentData().getCompound("jrmc").copy());
+    }
+
+    @SubscribeEvent
+    public static void tick(TickEvent.PlayerTickEvent e) {
+        if (e.phase != TickEvent.Phase.END || e.player.world.isRemote) return;
+        if (!(e.player instanceof ServerPlayerEntity) || e.player.ticksExisted % 10 != 0) return;
+        ServerPlayerEntity p = (ServerPlayerEntity) e.player;
+        ServerWorld mundo = (ServerWorld) p.world;
+        long max = CoreRegras.kiMax(p);
+        long ki = CoreDados.ki(p);
+        boolean carregando = CoreRegras.CARREGANDO.contains(p.getUniqueID());
+        Forma forma = CoreRegras.forma(p);
+
+        if (carregando) {
+            double taxa = 0.025 * (1 + Math.max(0, CoreRegras.efetivo(p, CoreRegras.MEN) - 5) * 0.01);
+            ki = Math.min(max, ki + Math.max(1, (long) (max * taxa)));
+            mundo.spawnParticle(ParticleTypes.END_ROD, p.getPosition().getX() + 0.5, p.getPosition().getY() + 1.0,
+                    p.getPosition().getZ() + 0.5, 6, 0.4, 0.8, 0.4, 0.02);
+        } else if (forma != null) {
+            long gasto = Math.max(1, (long) (max * forma.consumo / 100.0 * 0.5));
+            if (ki <= gasto) {
+                ki = 0;
+                CoreDados.setForma(p, -1);
+                CoreRegras.aplicarVida(p);
+                p.sendStatusMessage(new StringTextComponent("Seu ki acabou: transformação desfeita."), true);
+            } else {
+                ki -= gasto;
+            }
+        } else if (ki < max) {
+            ki = Math.min(max, ki + Math.max(1, (long) (max * 0.005)));
+        }
+        if (ki > max) ki = max;
+        CoreDados.setKi(p, ki);
+
+        forma = CoreRegras.forma(p);
+        if (forma != null) {  // aura colorida
+            float r = ((forma.cor >> 16) & 0xFF) / 255f, g = ((forma.cor >> 8) & 0xFF) / 255f, b = (forma.cor & 0xFF) / 255f;
+            mundo.spawnParticle(new RedstoneParticleData(r, g, b, 1.5f), p.getPosition().getX() + 0.5, p.getPosition().getY() + 1.0,
+                    p.getPosition().getZ() + 0.5, 8, 0.4, 0.9, 0.4, 0.0);
+        }
+        Rede.sincronizar(p);
+    }
+
+    @SubscribeEvent
+    public static void dano(LivingHurtEvent e) {
+        if (e.getSource().getTrueSource() instanceof PlayerEntity) {
+            PlayerEntity atacante = (PlayerEntity) e.getSource().getTrueSource();
+            e.setAmount((float) (e.getAmount() + CoreRegras.bonusDano(atacante)));
+        }
+        if (e.getEntityLiving() instanceof PlayerEntity) {
+            PlayerEntity alvo = (PlayerEntity) e.getEntityLiving();
+            e.setAmount((float) (e.getAmount() * CoreRegras.fatorDefesa(alvo)));
+        }
+    }
+
+    @SubscribeEvent
+    public static void morte(LivingDeathEvent e) {
+        if (e.getSource().getTrueSource() instanceof ServerPlayerEntity && !(e.getEntityLiving() instanceof PlayerEntity)) {
+            ServerPlayerEntity p = (ServerPlayerEntity) e.getSource().getTrueSource();
+            LivingEntity vitima = e.getEntityLiving();
+            CoreDados.setTp(p, CoreDados.tp(p) + Math.max(1, (long) (vitima.getMaxHealth() / 2)));
+            Rede.sincronizar(p);
+        }
+    }
+}

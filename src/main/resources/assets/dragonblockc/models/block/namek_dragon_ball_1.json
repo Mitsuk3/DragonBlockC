@@ -1,0 +1,6 @@
+{
+  "parent": "block/cube_all",
+  "textures": {
+    "all": "dragonblockc:block/namek_dragon_ball_1"
+  }
+}

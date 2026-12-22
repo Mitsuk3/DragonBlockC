@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "###",
+    "###",
+    "###"
+  ],
+  "key": {
+    "#": {
+      "item": "dragonblockc:lehnori_ingot"
+    }
+  },
+  "result": {
+    "item": "dragonblockc:lehnori_block"
+  }
+}

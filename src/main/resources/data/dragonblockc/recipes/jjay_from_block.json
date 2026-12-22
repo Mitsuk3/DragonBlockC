@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    {
+      "item": "dragonblockc:jjay_block"
+    }
+  ],
+  "result": {
+    "item": "dragonblockc:jjay",
+    "count": 9
+  }
+}

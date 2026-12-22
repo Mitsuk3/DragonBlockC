@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    {
+      "item": "dragonblockc:dlog_block"
+    }
+  ],
+  "result": {
+    "item": "dragonblockc:dlog_ingot",
+    "count": 9
+  }
+}

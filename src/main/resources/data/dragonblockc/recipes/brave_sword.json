@@ -1,0 +1,14 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    {
+      "item": "dragonblockc:brave_sword_blade"
+    },
+    {
+      "item": "dragonblockc:brave_sword_hilt"
+    }
+  ],
+  "result": {
+    "item": "dragonblockc:brave_sword"
+  }
+}

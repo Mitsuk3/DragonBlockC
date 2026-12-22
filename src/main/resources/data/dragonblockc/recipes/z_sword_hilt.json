@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "SK",
+    "SL"
+  ],
+  "key": {
+    "S": {
+      "item": "minecraft:stick"
+    },
+    "K": {
+      "item": "dragonblockc:katchin_shard"
+    },
+    "L": {
+      "item": "dragonblockc:strong_fabric"
+    }
+  },
+  "result": {
+    "item": "dragonblockc:z_sword_hilt"
+  }
+}

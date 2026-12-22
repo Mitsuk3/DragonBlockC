@@ -1,0 +1,21 @@
+modLoader="javafml"
+loaderVersion="[31,)"
+license="Todos os direitos reservados - JinRyuu (port autorizado pelo autor)"
+[[mods]]
+modId="dragonblockc"
+version="${file.jarVersion}"
+displayName="Dragon Block C"
+authors="JinRyuu (original); port para 1.15.2"
+description='''Port do Dragon Block C para Minecraft 1.15.2 em portugues, integrando o JRMCore (racas, atributos sem limite, ki, TP) e o cliente JBRA (teclas e HUD). Criado por JinRyuu; port autorizado pelo autor.'''
+[[dependencies.dragonblockc]]
+modId="forge"
+mandatory=true
+versionRange="[31,)"
+ordering="NONE"
+side="BOTH"
+[[dependencies.dragonblockc]]
+modId="minecraft"
+mandatory=true
+versionRange="[1.15.2]"
+ordering="NONE"
+side="BOTH"

@@ -1,0 +1,16 @@
+{
+  "variants": {
+    "axis=y": {
+      "model": "dragonblockc:block/namek_log"
+    },
+    "axis=z": {
+      "model": "dragonblockc:block/namek_log",
+      "x": 90
+    },
+    "axis=x": {
+      "model": "dragonblockc:block/namek_log",
+      "x": 90,
+      "y": 90
+    }
+  }
+}

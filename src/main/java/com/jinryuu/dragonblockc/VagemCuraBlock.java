@@ -1,0 +1,40 @@
+package com.jinryuu.dragonblockc;
+
+import com.jinryuu.dragonblockc.core.CoreDados;
+import com.jinryuu.dragonblockc.core.CoreRegras;
+import com.jinryuu.dragonblockc.rede.Rede;
+import net.minecraft.block.Block;
+import net.minecraft.block.BlockState;
+import net.minecraft.entity.player.PlayerEntity;
+import net.minecraft.entity.player.ServerPlayerEntity;
+import net.minecraft.util.Hand;
+import net.minecraft.util.math.BlockPos;
+import net.minecraft.util.math.BlockRayTraceResult;
+import net.minecraft.util.text.StringTextComponent;
+import net.minecraft.world.World;
+
+/** Vagem de Cura: clique direito restaura vida, fome e ki (recarga de 30 s por jogador). */
+public class VagemCuraBlock extends Block {
+    private static final long RECARGA_TICKS = 20 * 30;
+
+    public VagemCuraBlock(Properties props) { super(props); }
+
+    @Override
+    public boolean onBlockActivated(BlockState estado, World mundo, BlockPos pos, PlayerEntity jogador, Hand mao, BlockRayTraceResult hit) {
+        if (mundo.isRemote) return true;
+        long agora = mundo.getGameTime();
+        long libera = jogador.getPersistentData().getLong("vagemRecarga");
+        if (agora < libera) {
+            jogador.sendStatusMessage(new StringTextComponent("A Vagem de Cura está recarregando (" + ((libera - agora) / 20 + 1) + " s)."), true);
+            return true;
+        }
+        jogador.setHealth(jogador.getMaxHealth());
+        jogador.getFoodStats().setFoodLevel(20);
+        jogador.clearActivePotions();
+        CoreDados.setKi(jogador, CoreRegras.kiMax(jogador));
+        jogador.getPersistentData().putLong("vagemRecarga", agora + RECARGA_TICKS);
+        jogador.sendStatusMessage(new StringTextComponent("Vida, fome e ki restaurados!"), true);
+        if (jogador instanceof ServerPlayerEntity) Rede.sincronizar((ServerPlayerEntity) jogador);
+        return true;
+    }
+}

@@ -1,0 +1,15 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "# #",
+    "# #"
+  ],
+  "key": {
+    "#": {
+      "item": "dragonblockc:dlog_ingot"
+    }
+  },
+  "result": {
+    "item": "dragonblockc:dlog_boots"
+  }
+}
