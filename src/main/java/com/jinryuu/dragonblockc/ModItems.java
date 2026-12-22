@@ -91,6 +91,7 @@ public class ModItems {
     public static final RegistryObject<Item> NAVE_ESPACIAL = ITEMS.register("nave_espacial", () -> new NaveItem(p().maxStackSize(1)));
     public static final RegistryObject<Item> NUVEM_VOADORA = ITEMS.register("nuvem_voadora", () -> new NuvemItem(false, p().maxStackSize(1)));
     public static final RegistryObject<Item> NUVEM_NEGRA = ITEMS.register("nuvem_negra", () -> new NuvemItem(true, p().maxStackSize(1)));
+    public static final RegistryObject<Item> POTARA = ITEMS.register("potara", () -> new Item(p().maxStackSize(1)));
     public static final RegistryObject<Item> ALIEN_CHIP_1 = simples("alien_chip_1");
 
     public static final RegistryObject<Item> KATANA_BLADE = simples("katana_blade");

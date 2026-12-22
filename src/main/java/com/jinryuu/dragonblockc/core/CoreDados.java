@@ -54,6 +54,8 @@ public class CoreDados {
         else if (v.raca == Raca.ARCOSIANO.ordinal()) v.corCabelo = 0x8040A0;
         if (d.contains("corOlhos")) v.corOlhos = d.getInt("corOlhos");
         v.rosto = d.getInt("rosto");
+        v.feminino = d.getInt("feminino");
+        v.mechas = d.getString("mechas");
         v.corpo = !d.contains("corpo") || d.getBoolean("corpo");
         v.caudaEnrolada = d.getBoolean("caudaEnrolada");
         return v;
@@ -64,6 +66,8 @@ public class CoreDados {
         CompoundNBT d = dados(p);
         d.putInt("cabelo", v.cabelo);
         d.putInt("rosto", v.rosto);
+        d.putInt("feminino", v.feminino);
+        d.putString("mechas", v.mechas);
         d.putInt("corPele", v.corPele);
         d.putInt("corCabelo", v.corCabelo);
         d.putInt("corOlhos", v.corOlhos);
@@ -92,6 +96,9 @@ public class CoreDados {
     public static int vidasExtras(PlayerEntity p) { return dados(p).getInt("vidas"); }
     public static void setVidasExtras(PlayerEntity p, int n) { dados(p).putInt("vidas", Math.max(0, n)); }
 
+    /** Morto: vive no Outro Mundo ate ser liberado (ver mundo.Morte). */
+    public static boolean morto(PlayerEntity p) { return dados(p).getBoolean("morto"); }
+
     /** Progresso da saga (ver o pacote saga). */
     public static CompoundNBT saga(PlayerEntity p) { return grupo(p, "saga"); }
 
@@ -105,7 +112,7 @@ public class CoreDados {
 
     public static long totalPontos(PlayerEntity p) {
         long s = 0;
-        for (int i = 0; i < ATRIBUTOS.length; i++) s += attr(p, i);
+        for (int i = 0; i < ATRIBUTOS.length; i++) s += attr(p, i) + Fusao.extra(p, i);
         return s;
     }
 }

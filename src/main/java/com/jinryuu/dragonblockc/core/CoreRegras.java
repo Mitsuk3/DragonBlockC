@@ -19,7 +19,7 @@ public class CoreRegras {
 
     public static double efetivo(PlayerEntity p, int i) {
         Raca r = Raca.porIndice(CoreDados.raca(p));
-        double v = (5 + CoreDados.attr(p, i)) * r.mult[i];
+        double v = (5 + CoreDados.attr(p, i) + Fusao.extra(p, i)) * r.mult[i] * Fusao.fator(p);
         if (i != VON && i != MEN) v *= formaMult(p);
         return v;
     }
@@ -35,8 +35,13 @@ public class CoreRegras {
         if (CoreDados.raca(p) < 0) { aviso(p, "Escolha uma raça primeiro (/jrmc raca)."); return; }
         Forma atual = forma(p);
         int idx = atual == null ? -1 : lista.indexOf(atual);
+        while (idx + 1 < lista.size() && !lista.get(idx + 1).liberada(p)) idx++; // o SSJ4 exige ter dominado o Oozaru dourado
         if (idx + 1 >= lista.size()) { aviso(p, "Você já está na forma máxima."); return; }
         Forma prox = lista.get(idx + 1);
+        if (atual != null && atual.oozaru()) { // do Oozaru so se sobe do dourado, sob controle, direto para o SSJ4
+            if (atual != Forma.OOZARU_DOURADO || !Oozaru.controla(p)) { aviso(p, "Você perdeu o controle!"); return; }
+            prox = Forma.SSJ4;
+        }
         long total = CoreDados.totalPontos(p);
         if (total < prox.limiar) {
             aviso(p, "Poder insuficiente: precisa de " + prox.limiar + " pontos em atributos (você tem " + total + ").");
@@ -62,8 +67,10 @@ public class CoreRegras {
     public static void descerForma(ServerPlayerEntity p) {
         Forma atual = forma(p);
         if (atual == null) return;
+        if (atual.oozaru() && !Oozaru.controla(p)) { aviso(p, "Você perdeu o controle!"); return; }
         java.util.List<Forma> lista = Forma.da(Raca.porIndice(CoreDados.raca(p)));
         int idx = lista.indexOf(atual);
+        while (idx > 0 && !lista.get(idx - 1).liberada(p)) idx--;
         CoreDados.setForma(p, idx <= 0 ? -1 : lista.get(idx - 1).ordinal());
         aplicarVida(p);
         aviso(p, idx <= 0 ? "Forma base." : "Forma reduzida.");

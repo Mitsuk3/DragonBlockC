@@ -28,7 +28,7 @@ public class LutadorRenderer extends MobRenderer<LutadorEntity, EntityModel<Luta
     @Override
     public void render(LutadorEntity e, float yaw, float parcial, MatrixStack pilha, IRenderTypeBuffer buffer, int luz) {
         String modelo = Npcs.modelo(e.getSkin());
-        entityModel = modelo == null ? padrao : MODELOS.computeIfAbsent(modelo, ModeloNpc::new);
+        entityModel = modelo == null ? padrao : MODELOS.computeIfAbsent(modelo, m -> new ModeloNpc<LutadorEntity>(m));
         super.render(e, yaw, parcial, pilha, buffer, luz);
     }
 

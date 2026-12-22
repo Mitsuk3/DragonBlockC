@@ -61,6 +61,7 @@ public class Poses {
         if (a.golpeTicks > 0) golpe(m, a);
         float bloqueio = Anim.v(a.bloqueio);
         if (bloqueio > 0) bracos(m, bloqueio, -1.75f, -0.7f, 0);
+        if (a.danca >= 0) danca(m, a);
         if (a.cena >= 0) cena(m, a, idade);
         m.bipedHeadwear.copyModelAngles(m.bipedHead);
     }
@@ -104,6 +105,29 @@ public class Poses {
             case 3: ir(m.bipedRightLeg, q, -1.6f, -0.2f, 0.1f); bracos(m, q, 0.4f, 0, 0.5f); break; // chute
             default: bracos(m, q, -2.6f, 0.1f, 0.05f); // os dois punhos
         }
+    }
+
+    /** Dedos longe do parceiro, giro dos bracos por cima com o joelho erguido, e as pontas dos dedos juntas. */
+    private static void danca(BipedModel<?> m, Anim a) {
+        float t = (a.danca + Anim.parcial()) / a.dancaTotal;
+        if (a.dancaTotal <= 40) { bracos(m, Math.min(1, t * 3), -0.3f, 0, 0.6f); return; } // Potara: os corpos se atraem
+        boolean esq = a.dancaLado > 0;
+        ModelRenderer perto = esq ? m.bipedLeftArm : m.bipedRightArm, longe = esq ? m.bipedRightArm : m.bipedLeftArm;
+        ModelRenderer pPerto = esq ? m.bipedLeftLeg : m.bipedRightLeg, pLonge = esq ? m.bipedRightLeg : m.bipedLeftLeg;
+        float s = esq ? 1 : -1; // sinal do lado de fora
+        float q1 = MathHelper.clamp(t / 0.12f, 0, 1), q2 = MathHelper.clamp((t - 0.42f) / 0.14f, 0, 1), q3 = MathHelper.clamp((t - 0.7f) / 0.12f, 0, 1);
+        ir(longe, q1, 0, 0, s * 1.5f);
+        ir(perto, q1, -1.5f, s * 1.25f, 0);
+        float anda = MathHelper.sin(t * 40) * 0.3f * q1 * (1 - q2);
+        ir(pPerto, q1, 0, 0, -s * Math.abs(anda));
+        ir(pLonge, q1, 0, 0, s * Math.abs(anda));
+        ir(perto, q2, 0, 0, -s * 1.5f);
+        ir(longe, q2, -1.5f, -s * 1.25f, 0);
+        ir(pPerto, q2 * (1 - q3), -1.1f, 0, 0);
+        ir(perto, q3, -0.2f, 0, -s * 1.9f);
+        ir(longe, q3, -0.3f, 0, -s * 2.6f); // passa por cima da cabeca
+        ir(pLonge, q3, 0, 0, s * 0.45f);
+        ir(m.bipedHead, q2, 0, -s * 0.8f, 0);
     }
 
     private static void cena(BipedModel<?> m, Anim a, float idade) {

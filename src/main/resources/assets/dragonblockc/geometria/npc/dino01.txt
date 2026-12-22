@@ -49,3 +49,4 @@ R 11 pernaD 5 0 -5.5 0
 R 14 corpo 5 0 -5.5 0
 R 35 pernaD 5 0 -5.5 0
 R 41 pernaE 5 0 -5.5 0
+A 24 cabeca

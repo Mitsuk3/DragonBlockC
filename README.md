@@ -1,4 +1,4 @@
-# Dragon Block C - Port 1.15.2 (Etapa 7: voo, cenas, saga, racas e destruicao)
+# Dragon Block C - Port 1.15.2 (Etapa 8: Outro Mundo, Sala do Tempo, Oozaru, fusao e editor de cabelo)
 Mod unico. Original: JinRyuu (Dragon Block C, JRMCore, JBRA). Port para Minecraft 1.15.2 em portugues.
 
 > **Ainda nao compilado com o Forge nem testado em jogo.** O codigo inteiro passa no `javac` contra substitutos das classes do Minecraft escritos a mao; a primeira compilacao de verdade e a do GitHub Actions.
@@ -15,11 +15,33 @@ Mod unico. Original: JinRyuu (Dragon Block C, JRMCore, JBRA). Port para Minecraf
 | X / V | Disparar / trocar tecnica |
 | G / B | Subir / descer transformacao |
 | H | Habilidade da raca |
+| N | Pedir / aceitar fusao, olhando para o parceiro |
 | J | Diario da saga |
 | Setas cima/baixo | Liberacao de poder |
 | P | Personagem |
 
 Quem ja jogou uma etapa anterior mantem as teclas antigas em `options.txt`: use "Redefinir" nos Controles.
+
+## Novo na etapa 8
+- **Corpo feminino:** tronco e rostos originais do JBRA, em tres tamanhos (humano, saiyajin, meio-saiyajin e majin). Gis e armaduras acompanham.
+- **Editor de cabelo** (P > "Editar cabelo"): 60 mechas com comprimento, largura, inclinacao, lado e curva; espelho, modelos prontos e codigo para copiar e colar. Arrepia sozinho no Super Saiyajin. Os codigos do JBRA original nao servem aqui.
+- **Braco em primeira pessoa** com a pele da raca e da forma (mao vazia).
+- **Outro Mundo:** quem morre acorda diante do Enma, com aureola. Volta depois de 2 minutos falando com ele, ou na hora se chegar ao Senhor Kaioh no fim do Caminho da Serpente (3.700 blocos). Kaioh treina uma vez por jogador. Embaixo das nuvens fica o inferno, com ogros; o ogro pacifico (ou morrer) leva de volta. Vivo, da para visitar falando agachado com o Kami.
+- **Sala do Tempo:** porta na Plataforma Celeste (X 70, Y 217, Z 44). 10 minutos por visita, 1 dia do jogo de espera, TP enquanto treina e maestria mais rapida.
+- **Construcoes originais:** Plataforma Celeste e Torre do Karin (perto de X 77, Z 42; suba voando), Casa do Mestre Kame, Casa do Goku e Arena do Cell na Terra; Nave do Freeza e Casa do Patriarca em Namekusei. As que nao tem lugar fixo aparecem conforme se explora. `/jrmc lugares` lista as ja encontradas.
+- **Mestres:** Goku, Mestre Kame, Piccolo e Vegeta dao TP uma vez por dia; Karin da 2 Sementes dos Deuses.
+- **Oozaru:** saiyajin de cauda solta que olha para a lua cheia, ou usa a tecnica Lua Falsa (120 pontos). Sem 600 pontos ou 15% de maestria, perde o controle. Com 800 pontos e SSJ ja usado, vira o dourado; dele, sob controle, G leva ao **SSJ4** (1500 pontos).
+- **Fusao:** danca (8 min, pode falhar), Brincos Potara na mao (25 min) e fusao de namekuseijim com moradores de Namekusei (ate 3). Quem pediu controla; o outro assiste.
+- **Dinossauros:** quatro especies com modelos originais, em planicie, savana, selva, montanha e taiga. Dao carne.
+
+> **Mundo antigo:** a Torre do Karin sai do chao em X 68 a 86, Z 30 a 51, e a Plataforma Celeste ocupa X 25 a 129, Z -10 a 94 (acima de Y 168), mesmo em terreno ja gerado. Se houver algo seu ali, faca uma copia do mundo ou desligue `construcoes` na config antes de entrar.
+
+Config (`dragonblockc-common.toml`, secao `mundo`): `outroMundo`, `esperaEnma`, `minutosSala`, `construcoes`.
+
+### Limitacoes da etapa 8
+- O corpo gigante do Oozaru e so desenho: a caixa de colisao continua a de um jogador.
+- Fusao precisa de dois jogadores em servidor ou LAN.
+- Reino Nulo, planeta Vegeta e musgo ainda nao foram portados.
 
 ## Novo na etapa 7
 - **Movimento:** voo com inercia, dash, esquiva, bloqueio, sequencia de 4 golpes com arremesso (dash em seguida persegue o alvo), corrida mais rapida com Destreza, poses proprias. Mesma dinamica do Dragon Mine Z, com codigo escrito do zero (o DMZ e GPLv3; nada foi copiado).
@@ -34,8 +56,7 @@ Quem ja jogou uma etapa anterior mantem as teclas antigas em `options.txt`: use 
 - **Balanceamento:** Kaioken caiu de x1,8 para x1,35 (era mais forte que o Super Saiyajin, agora x1,7).
 
 ### Limitacoes da etapa 7
-- Em primeira pessoa o braco ainda mostra a skin normal. Sem corpo feminino e sem editor de cabelo mecha a mecha.
-- Sem Outro Mundo, Sala do Tempo, Oozaru, fusao, dinossauros e musgo. Os capitulos da saga que usavam esses lugares foram adaptados.
+- Os capitulos da saga que usavam Outro Mundo e Sala do Tempo seguem na versao adaptada.
 - Formas maiores mudam so o desenho, nao a caixa de colisao.
 
 ## Novo na etapa 6
@@ -47,8 +68,6 @@ Quem ja jogou uma etapa anterior mantem as teclas antigas em `options.txt`: use 
 - **8 tecnicas de ki:** **V** troca, **X** dispara. Rajada, Dodonpa (30 pontos de atributo), Kamehameha (50), Galick Ho (60), Kienzan (100), Chuva de Ki (120), Makankosappo (150) e Genki Dama (800). Sons originais.
 
 ### Limitacoes conhecidas da etapa 6
-- Em primeira pessoa o braco ainda mostra a skin normal. Roupas e armaduras seguem o modelo padrao.
-- Sem corpo feminino e sem o editor de cabelo mecha a mecha do JBRA.
 - A Nuvem Voadora original exige coracao puro; aqui qualquer um monta.
 
 ## Etapa 5
@@ -61,7 +80,7 @@ Quem ja jogou uma etapa anterior mantem as teclas antigas em `options.txt`: use 
 - **Corrigido da etapa 4:** pacote errado de `FMLJavaModLoadingContext`, retorno de `onBlockActivated` na Vagem de Cura, repositorio Maven antigo e acoes do GitHub desativadas.
 
 ## Desejos originais que faltam
-Reviver outro jogador (depende do Outro Mundo) e jovem/crianca/velho (dependem do mod Years C).
+Reviver outro jogador e jovem/crianca/velho (dependem do mod Years C).
 
 ## O que ja funciona (codigo)
 - **Core (JRMCore):** 6 racas, 6 atributos (forca, destreza, constituicao, vontade, mente, espirito) SEM LIMITE de pontos, TP, ki, liberacao de poder.
@@ -81,7 +100,7 @@ Reviver outro jogador (depende do Outro Mundo) e jovem/crianca/velho (dependem d
 - Chaves de idioma antigas do DBC em `legacy.*`.
 
 ## Ainda NAO portado
-- Outras dimensoes (Reino Nulo, Vegeta, Outro Mundo, Sala do Tempo), missoes secundarias.
+- Outras dimensoes (Reino Nulo, Vegeta), missoes secundarias.
 - Conjuntos de roupa sem icone original: vanity_d_0..7, zfighter3.
 
 ## Compilar

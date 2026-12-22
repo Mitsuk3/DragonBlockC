@@ -21,7 +21,9 @@ import net.minecraft.inventory.EquipmentSlotType;
 import net.minecraft.util.ResourceLocation;
 import net.minecraft.util.math.MathHelper;
 
+import java.util.ArrayList;
 import java.util.HashMap;
+import java.util.List;
 import java.util.Map;
 
 /** Corpo da raca, rosto, cabelo, antenas, chifres, cauda e aura sobre o modelo normal do jogador. */
@@ -32,12 +34,15 @@ public class CamadaPersonagem extends LayerRenderer<AbstractClientPlayerEntity, 
     private static final Map<String, ResourceLocation> CACHE = new HashMap<>();
     private static final int CHIFRE = 0x302838, CAUDA = 0x6B3A26;
     private final ModeloPecas pecas = new ModeloPecas("jogador.txt", 64, 32);
+    private final ModeloPecas tronco = new ModeloPecas("feminino.txt", 64, 64), focinho = new ModeloPecas("oozaru.txt", 64, 32);
+    private final CabeloProprio mechas = new CabeloProprio();
+    private static final float[] CINTURA = {0.92f, 0.75f, 0.85f, 0.95f};
     private final PlanoAura aura = new PlanoAura();
 
     public CamadaPersonagem(IEntityRenderer<AbstractClientPlayerEntity, PlayerModel<AbstractClientPlayerEntity>> pai) { super(pai); }
 
     private static ResourceLocation tex(String nome) { return new ResourceLocation(DragonBlockC.MODID, "textures/entity/" + nome + ".png"); }
-    private static ResourceLocation jogador(String nome) { return CACHE.computeIfAbsent(nome, n -> tex("jogador/" + n)); }
+    static ResourceLocation jogador(String nome) { return CACHE.computeIfAbsent(nome, n -> tex("jogador/" + n)); }
 
     @Override
     public void render(MatrixStack pilha, IRenderTypeBuffer buffer, int luz, AbstractClientPlayerEntity j, float passo, float forcaPasso,
@@ -55,73 +60,114 @@ public class CamadaPersonagem extends LayerRenderer<AbstractClientPlayerEntity, 
         }
         boolean ssj = forma != null && forma.corCabelo() >= 0; // cabelo arrepiado
         int corCabelo = ssj ? forma.corCabelo() : v.corCabelo;
-        int pele = forma != null && forma.corPele() >= 0 ? forma.corPele() : v.corPele;
+        int pele = corPele(v, forma);
 
         if (v.corpo) corpo(pilha, buffer, luz, camada, v, raca, forma, pele, ssj, corCabelo);
 
         pilha.push();
         getEntityModel().bipedHead.translateRotate(pilha);
         cabeca(pilha, buffer, luz, camada, j, v, raca, forma, pele, ssj, corCabelo);
+        if (v.morto) mechas.aureola(pilha, buffer.getBuffer(RenderType.getEntityCutoutNoCull(BRANCO)), OverlayTexture.NO_OVERLAY, idade);
         pilha.pop();
 
         pilha.push();
         getEntityModel().bipedBody.translateRotate(pilha);
-        cauda(pilha, buffer, luz, camada, v, raca, pele, ssj, corCabelo, idade, forcaPasso);
+        cauda(pilha, buffer, luz, camada, v, raca, forma, pele, ssj, corCabelo, idade, forcaPasso);
         pilha.pop();
 
         if (v.carregando || forma != null || a != null && a.cena >= 0) aura(pilha, buffer, forma != null ? forma.cor : v.corAura >= 0 ? v.corAura : 0x80C8FF, idade, v.carregando || a != null && a.cena >= 0);
     }
 
-    private void corpo(MatrixStack pilha, IRenderTypeBuffer buffer, int luz, int camada, Visual v, Raca raca, Forma forma, int pele, boolean ssj, int corCabelo) {
-        String rosto;
-        switch (raca) {
+    /** Uma textura do corpo e a cor que a tinge. */
+    static class Pintura { final String tex; final int cor; Pintura(String t, int c) { tex = t; cor = c; } }
+
+    static boolean feminino(Visual v) { return v.corpo && v.feminino > 0 && Visual.temFeminino(v.raca); }
+    static int corPele(Visual v, Forma forma) { return forma != null && forma.corPele() >= 0 ? forma.corPele() : v.corPele; }
+    static int corPelo(Forma forma) { return forma == Forma.SSJ4 ? 0xC02840 : forma == Forma.OOZARU_DOURADO ? 0xE8B830 : CAUDA; }
+
+    /** Pele da raca, sem o rosto. O braco em primeira pessoa usa a mesma lista. */
+    static List<Pintura> pinturas(Visual v, Forma forma) {
+        List<Pintura> l = new ArrayList<>();
+        int pele = corPele(v, forma);
+        switch (Raca.porIndice(v.raca)) {
             case NAMEKUSEIJIN:
-                pintar(pilha, buffer, luz, camada, "namek_0", pele);
-                pintar(pilha, buffer, luz, camada, "namek_1", 0xE8A0A0);
-                pintar(pilha, buffer, luz, camada, "namek_2", 0xC04040);
-                pintar(pilha, buffer, luz, camada, "namek_3", 0xFFFFFF);
-                rosto = "namek";
+                l.add(new Pintura("namek_0", pele));
+                l.add(new Pintura("namek_1", 0xE8A0A0));
+                l.add(new Pintura("namek_2", 0xC04040));
+                l.add(new Pintura("namek_3", 0xFFFFFF));
                 break;
-            case MAJIN:
-                pintar(pilha, buffer, luz, camada, "majin_0", pele);
-                rosto = "majin";
-                break;
+            case MAJIN: l.add(new Pintura("majin_0", pele)); break;
             case ARCOSIANO:
                 int f = forma == Forma.ARCO_FINAL || forma == Forma.ARCO_100 || forma == Forma.ARCO_DOURADA || forma == Forma.ARCO_NEGRA ? 1 : forma == Forma.ARCO_3 ? 2 : 0;
-                pintar(pilha, buffer, luz, camada, "arco" + f + "_0", pele);
-                if (f == 0) pintar(pilha, buffer, luz, camada, "arco0_1", 0xE88A8A);
-                pintar(pilha, buffer, luz, camada, "arco" + f + "_2", v.corCabelo);
-                if (f == 0) pintar(pilha, buffer, luz, camada, "arco0_3", 0xC8A8D8);
-                pintar(pilha, buffer, luz, camada, "arco" + f + "_4", 0xFFFFFF);
-                rosto = "arco";
+                l.add(new Pintura("arco" + f + "_0", pele));
+                if (f == 0) l.add(new Pintura("arco0_1", 0xE88A8A));
+                l.add(new Pintura("arco" + f + "_2", v.corCabelo));
+                if (f == 0) l.add(new Pintura("arco0_3", 0xC8A8D8));
+                l.add(new Pintura("arco" + f + "_4", 0xFFFFFF));
                 break;
             default:
-                pintar(pilha, buffer, luz, camada, "humano_0", pele);
-                rosto = "humano";
+                l.add(new Pintura(feminino(v) ? "humana_0" : "humano_0", pele));
+                if (forma == Forma.SSJ4) l.add(new Pintura("ssj4_pelo", corPelo(forma)));
+                if (forma != null && forma.oozaru()) {
+                    l.add(new Pintura("oozaru_pelo", corPelo(forma)));
+                    l.add(new Pintura("oozaru_pele", pele));
+                }
         }
+        return l;
+    }
+
+    private void corpo(MatrixStack pilha, IRenderTypeBuffer buffer, int luz, int camada, Visual v, Raca raca, Forma forma, int pele, boolean ssj, int corCabelo) {
+        int busto = feminino(v) && (forma == null || !forma.oozaru()) ? v.feminino : 0;
+        for (Pintura p : pinturas(v, forma)) pintar(pilha, buffer, luz, camada, p.tex, p.cor, busto);
+        if (forma != null && forma.oozaru()) { pintar(pilha, buffer, LUZ_MAXIMA, camada, "oozaru_olhos", 0xFFFFFF, 0); return; }
+        String rosto = raca == Raca.NAMEKUSEIJIN ? "namek" : raca == Raca.MAJIN ? "majin" : raca == Raca.ARCOSIANO ? "arco" : busto > 0 ? "humana" : "humano";
         rosto = "rosto_" + rosto + "_" + v.rosto + "_";
         int olhos = forma != null && forma.corOlhos() >= 0 ? forma.corOlhos() : v.corOlhos;
-        pintar(pilha, buffer, luz, camada, rosto + "branco", 0xFFFFFF);
-        pintar(pilha, buffer, luz, camada, rosto + "iris", olhos);
-        if (Visual.temCabelo(v.raca)) pintar(pilha, buffer, luz, camada, rosto + "sobrancelha", corCabelo);
-        else if (raca == Raca.NAMEKUSEIJIN) pintar(pilha, buffer, luz, camada, rosto + "sobrancelha", escurecer(pele));
-        pintar(pilha, buffer, luz, camada, rosto + "pele", pele);
+        pintar(pilha, buffer, luz, camada, rosto + "branco", 0xFFFFFF, 0);
+        pintar(pilha, buffer, luz, camada, rosto + "iris", olhos, 0);
+        if (Visual.temCabelo(v.raca)) pintar(pilha, buffer, luz, camada, rosto + "sobrancelha", corCabelo, 0);
+        else if (raca == Raca.NAMEKUSEIJIN) pintar(pilha, buffer, luz, camada, rosto + "sobrancelha", escurecer(pele), 0);
+        pintar(pilha, buffer, luz, camada, rosto + "pele", pele, 0);
     }
 
     private static int escurecer(int c) { return ((c >> 1) & 0x7F7F7F) + ((c >> 3) & 0x1F1F1F); }
 
-    /** Redesenha o proprio modelo do jogador (ja na pose certa) com outra textura. */
-    private void pintar(MatrixStack pilha, IRenderTypeBuffer buffer, int luz, int camada, String textura, int cor) {
-        getEntityModel().render(pilha, buffer.getBuffer(RenderType.getEntityCutoutNoCull(jogador(textura))), luz, camada,
-                ((cor >> 16) & 255) / 255f, ((cor >> 8) & 255) / 255f, (cor & 255) / 255f, 1.0f);
+    /** Redesenha o proprio modelo do jogador (ja na pose certa) com outra textura. busto > 0 = tronco feminino no lugar do normal. */
+    private void pintar(MatrixStack pilha, IRenderTypeBuffer buffer, int luz, int camada, String textura, int cor, int busto) {
+        IVertexBuilder v = buffer.getBuffer(RenderType.getEntityCutoutNoCull(jogador(textura)));
+        getEntityModel().render(pilha, v, luz, camada, ((cor >> 16) & 255) / 255f, ((cor >> 8) & 255) / 255f, (cor & 255) / 255f, 1.0f);
+        if (busto == 0) return;
+        pilha.push();
+        getEntityModel().bipedBody.translateRotate(pilha);
+        for (int i = 0; i < 4; i++) {
+            pilha.push();
+            pilha.scale(CINTURA[i], 1, i == 1 ? 0.88f : 0.97f);
+            tronco.desenhar("t" + i, pilha, v, luz, camada, cor);
+            pilha.pop();
+        }
+        pilha.scale(0.9f, 1, 1);
+        for (ModelRenderer m : tronco.grupo("busto")) m.rotateAngleX = inclinaBusto(busto);
+        tronco.desenhar("busto", pilha, v, luz, camada, cor);
+        pilha.pop();
     }
+
+    static float inclinaBusto(int tamanho) { return -0.36f - 0.07f * tamanho; }
 
     private void cabeca(MatrixStack pilha, IRenderTypeBuffer buffer, int luz, int camada, AbstractClientPlayerEntity j, Visual v, Raca raca,
                         Forma forma, int pele, boolean ssj, int corCabelo) {
+        if (forma != null && forma.oozaru() && v.corpo) {
+            focinho.desenhar("focinho", pilha, buffer.getBuffer(RenderType.getEntityCutoutNoCull(jogador("oozaru_focinho"))), luz, camada, pele);
+            return;
+        }
         if (!j.getItemStackFromSlot(EquipmentSlotType.HEAD).isEmpty()) return; // nao atravessa capacetes
         if (Visual.temCabelo(v.raca)) {
             if (v.cabelo <= 0) return;
-            String estado = forma == Forma.SSJ || forma == Forma.SSJ_BLUE || forma == Forma.DIVINO_HUMANO ? "B" : forma == Forma.SSJ2 || forma == Forma.FERA ? "C" : forma == Forma.SSJ3 ? "D" : "A";
+            if (v.cabelo == Visual.CABELO_PROPRIO) {
+                int estilo = forma == Forma.SSJ3 || forma == Forma.SSJ4 ? 2 : ssj ? 1 : 0;
+                mechas.cabelo(v.mechas, estilo, pilha, buffer.getBuffer(RenderType.getEntityCutoutNoCull(BRANCO)), luz, camada, corCabelo);
+                return;
+            }
+            String estado = forma == Forma.SSJ || forma == Forma.SSJ_BLUE || forma == Forma.DIVINO_HUMANO ? "B" : forma == Forma.SSJ2 || forma == Forma.FERA ? "C" : forma == Forma.SSJ3 || forma == Forma.SSJ4 ? "D" : "A";
             IVertexBuilder b = buffer.getBuffer(RenderType.getEntityCutoutNoCull(ssj ? CABELO_SUPER : CABELO));
             pecas.desenhar(estado + v.cabelo, pilha, b, luz, camada, corCabelo);
             return;
@@ -141,11 +187,11 @@ public class CamadaPersonagem extends LayerRenderer<AbstractClientPlayerEntity, 
         }
     }
 
-    private void cauda(MatrixStack pilha, IRenderTypeBuffer buffer, int luz, int camada, Visual v, Raca raca, int pele, boolean ssj,
+    private void cauda(MatrixStack pilha, IRenderTypeBuffer buffer, int luz, int camada, Visual v, Raca raca, Forma forma, int pele, boolean ssj,
                        int corCabelo, float idade, float forcaPasso) {
         String grupo;
         int cor;
-        if (Visual.temCaudaSaiyajin(v.raca)) { grupo = v.caudaEnrolada ? "cauda_enrolada" : "cauda"; cor = ssj ? corCabelo : CAUDA; }
+        if (Visual.temCaudaSaiyajin(v.raca)) { grupo = v.caudaEnrolada ? "cauda_enrolada" : "cauda"; cor = forma == Forma.SSJ4 || forma != null && forma.oozaru() ? corPelo(forma) : ssj ? corCabelo : CAUDA; }
         else if (raca == Raca.ARCOSIANO) { grupo = "cauda_arco"; cor = pele; }
         else return;
         if (!v.caudaEnrolada || raca == Raca.ARCOSIANO) {

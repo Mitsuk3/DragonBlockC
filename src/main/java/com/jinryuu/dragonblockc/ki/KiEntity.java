@@ -107,6 +107,7 @@ public class KiEntity extends Entity {
     }
 
     private void ferir(LivingEntity alvo, double quanto) {
+        if (quanto <= 0) return;
         DamageSource fonte = new IndirectEntityDamageSource(TIPO_DANO, this, dono).setProjectile();
         alvo.hurtResistantTime = 0; // varios tiros seguidos contam
         boolean vivo = alvo.isAlive();

@@ -110,7 +110,8 @@ public class TecnicasKi {
         }
         KiEntity k = ModEntidades.KI.get().create(p.world);
         if (k != null) {
-            Vec3d dir = p.getLookVec();
+            Vec3d dir = t == Tecnica.LUA_FALSA ? new Vec3d(0, 1, 0) : p.getLookVec();
+            if (t == Tecnica.LUA_FALSA) com.jinryuu.dragonblockc.core.Oozaru.luaFalsa(p);
             if (t.rajada()) dir = dir.add(p.getRNG().nextGaussian() * 0.06, p.getRNG().nextGaussian() * 0.06, p.getRNG().nextGaussian() * 0.06);
             k.preparar(p, t, t.cor >= 0 ? t.cor : corKi(p), pr.dano, saida(p, t), dir);
             p.world.addEntity(k);

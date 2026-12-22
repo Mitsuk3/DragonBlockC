@@ -57,6 +57,9 @@ public class ModSons {
     public static final RegistryObject<SoundEvent> KI_GRANADA = som("ki.granada");
     public static final RegistryObject<SoundEvent> MUSICA_BATALHA = som("musica.batalha");
 
+    public static final RegistryObject<SoundEvent> FUSAO_COMECO = som("fusao.comeco");
+    public static final RegistryObject<SoundEvent> FUSAO_FIM = som("fusao.fim");
+
     /** Toca na posicao da entidade, para todos em volta (use so no servidor). */
     public static void tocar(net.minecraft.entity.Entity e, SoundEvent s, float volume) {
         e.world.playSound(null, e.getPosX(), e.getPosY(), e.getPosZ(), s, net.minecraft.util.SoundCategory.PLAYERS, volume, 0.95f + e.world.rand.nextFloat() * 0.1f);

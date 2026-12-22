@@ -24,7 +24,7 @@ public class PacotePersonagem {
             if (j == null) return;
             Visual v = p.visual;
             v.limitar();
-            if (v.raca < 0) return;
+            if (v.raca < 0 || com.jinryuu.dragonblockc.core.Fusao.ativa(j)) return; // fundido, as cores sao de dois
             boolean nova = !CoreDados.racaEscolhida(j);
             if ((nova || j.hasPermissionLevel(2)) && v.raca != CoreDados.raca(j)) {
                 CoreDados.setRaca(j, v.raca);

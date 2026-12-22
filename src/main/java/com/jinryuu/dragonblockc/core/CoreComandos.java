@@ -35,6 +35,12 @@ public class CoreComandos {
         raiz.then(Commands.literal("tp").requires(s -> s.hasPermissionLevel(2))
                 .then(Commands.literal("dar").then(Commands.argument("quantidade", LongArgumentType.longArg(1))
                         .executes(CoreComandos::darTp))));
+        raiz.then(Commands.literal("lugares").executes(CoreComandos::lugares));
+        raiz.then(Commands.literal("reviver").requires(s -> s.hasPermissionLevel(2)).executes(c -> {
+            ServerPlayerEntity p = c.getSource().asPlayer();
+            if (CoreDados.morto(p)) com.jinryuu.dragonblockc.mundo.Morte.reviver(p);
+            return 1;
+        }));
         d.register(raiz);
     }
 
@@ -53,6 +59,19 @@ public class CoreComandos {
         }
         msg(c, sb.toString());
         msg(c, "Ki: " + CoreDados.ki(p) + "/" + CoreRegras.kiMax(p));
+        return 1;
+    }
+
+    /** Onde estao as construcoes ja encontradas neste mundo. */
+    private static int lugares(CommandContext<CommandSource> c) throws CommandSyntaxException {
+        ServerPlayerEntity p = c.getSource().asPlayer();
+        com.jinryuu.dragonblockc.mundo.Lugares l = com.jinryuu.dragonblockc.mundo.Lugares.obter(p.getServerWorld());
+        for (com.jinryuu.dragonblockc.mundo.Lugares.Tipo t : com.jinryuu.dragonblockc.mundo.Lugares.Tipo.values()) {
+            net.minecraft.util.math.BlockPos o = l.onde(t);
+            if (o == null) continue;
+            if (t == com.jinryuu.dragonblockc.mundo.Lugares.Tipo.KAMI) o = new net.minecraft.util.math.BlockPos(77, 217, 42);
+            c.getSource().sendFeedback(new net.minecraft.util.text.TranslationTextComponent("dragonblockc.lugar." + t.id).appendText(": " + o.getX() + " " + o.getY() + " " + o.getZ()), false);
+        }
         return 1;
     }
 

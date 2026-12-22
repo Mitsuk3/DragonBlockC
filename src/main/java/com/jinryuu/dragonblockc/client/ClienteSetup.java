@@ -3,6 +3,7 @@ package com.jinryuu.dragonblockc.client;
 import com.jinryuu.dragonblockc.ModBlocks;
 import com.jinryuu.dragonblockc.ModEntidades;
 import com.jinryuu.dragonblockc.ModRoupas;
+import com.jinryuu.dragonblockc.bicho.DinoEntity;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.entity.player.AbstractClientPlayerEntity;
 import net.minecraft.client.renderer.RenderType;
@@ -37,6 +38,9 @@ public class ClienteSetup {
     private static void cliente(FMLClientSetupEvent e) {
         RenderTypeLookup.setRenderLayer(ModBlocks.NAMEK_LEAVES.get(), RenderType.getCutoutMipped());
         RenderTypeLookup.setRenderLayer(ModBlocks.YELLOW_CLOUD.get(), RenderType.getTranslucent());
+        RenderTypeLookup.setRenderLayer(ModBlocks.NUVEM_ALEM.get(), RenderType.getTranslucent());
+        RenderTypeLookup.setRenderLayer(ModBlocks.PORTA_DO_TEMPO.get(), RenderType.getTranslucent());
+        for (DinoEntity.Especie d : DinoEntity.Especie.values()) RenderingRegistry.registerEntityRenderingHandler(DinoEntity.TIPOS.get(d).get(), m -> new DinoRenderer(m, d));
         RenderingRegistry.registerEntityRenderingHandler(ModEntidades.LUTADOR.get(), LutadorRenderer::new);
         RenderingRegistry.registerEntityRenderingHandler(ModEntidades.CHEFE.get(), LutadorRenderer::new);
         RenderingRegistry.registerEntityRenderingHandler(ModEntidades.DRAGAO.get(), DragaoRenderer::new);

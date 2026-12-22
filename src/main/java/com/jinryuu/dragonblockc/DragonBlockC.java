@@ -38,11 +38,13 @@ public class DragonBlockC {
         Config.registrar();
         ModEsferas.carregar();
         ModRoupas.carregar();
+        com.jinryuu.dragonblockc.bicho.DinoEntity.registrar();
         ModBlocks.BLOCKS.register(bus);
         ModItems.ITEMS.register(bus);
         ModEntidades.ENTIDADES.register(bus);
         ModSons.SONS.register(bus);
         ModNamek.registrar(bus);
+        com.jinryuu.dragonblockc.mundo.ModMundos.registrar(bus);
         bus.addListener(this::comum);
         DistExecutor.runWhenOn(Dist.CLIENT, () -> () -> ClienteSetup.registrar(bus));
         MinecraftForge.EVENT_BUS.register(this);
@@ -51,6 +53,8 @@ public class DragonBlockC {
     private void comum(FMLCommonSetupEvent e) {
         GeracaoMinerios.registrar();
         ModNamek.configurar();
+        com.jinryuu.dragonblockc.mundo.ModMundos.configurar();
+        GeracaoBichos.registrar();
         Rede.registrar();
     }
 

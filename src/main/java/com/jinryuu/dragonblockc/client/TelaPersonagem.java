@@ -1,6 +1,7 @@
 package com.jinryuu.dragonblockc.client;
 
 import com.jinryuu.dragonblockc.core.ClienteEstado;
+import com.jinryuu.dragonblockc.core.Mechas;
 import com.jinryuu.dragonblockc.core.Raca;
 import com.jinryuu.dragonblockc.core.Visual;
 import com.jinryuu.dragonblockc.rede.PacotePersonagem;
@@ -51,12 +52,15 @@ public class TelaPersonagem extends Screen {
         menos.active = podeTrocarRaca;
         mais.active = podeTrocarRaca;
         boolean cabelo = Visual.temCabelo(v.raca);
+        if (v.mechas.isEmpty()) v.mechas = Mechas.escrever(Mechas.modelo(0, null));
         seta(2, "<", () -> v.cabelo = (v.cabelo + Visual.CABELOS) % (Visual.CABELOS + 1)).active = cabelo;
         seta(2, ">", () -> v.cabelo = (v.cabelo + 1) % (Visual.CABELOS + 1)).active = cabelo;
         seta(3, "<", () -> v.rosto = (v.rosto + Visual.ROSTOS - 1) % Visual.ROSTOS).active = v.corpo;
         seta(3, ">", () -> v.rosto = (v.rosto + 1) % Visual.ROSTOS).active = v.corpo;
-        opcao(4, v.corpo ? "dragonblockc.personagem.corpo_mod" : "dragonblockc.personagem.corpo_skin", () -> v.corpo = !v.corpo);
-        opcao(5, v.caudaEnrolada ? "dragonblockc.personagem.cauda_enrolada" : "dragonblockc.personagem.cauda_solta",
+        meia(4, 0, v.corpo ? "dragonblockc.personagem.corpo_mod" : "dragonblockc.personagem.corpo_skin", () -> v.corpo = !v.corpo);
+        meia(4, 1, "dragonblockc.personagem.sexo." + v.feminino, () -> v.feminino = (v.feminino + 1) % 4).active = v.corpo && Visual.temFeminino(v.raca);
+        addButton(new Button(x + LARG / 2 + 2, linha(5), LARG / 2 - 2, 20, I18n.format("dragonblockc.personagem.editar"), b -> Minecraft.getInstance().displayGuiScreen(new TelaCabelo(this, v)))).active = cabelo;
+        meia(5, 0, v.caudaEnrolada ? "dragonblockc.personagem.cauda_enrolada" : "dragonblockc.personagem.cauda_solta",
                 () -> v.caudaEnrolada = !v.caudaEnrolada).active = Visual.temCaudaSaiyajin(v.raca);
         opcao(6, "dragonblockc.personagem.cor." + alvoCor, () -> alvoCor = (alvoCor + 1) % 4);
         int y = amostraY(12) + AMOSTRA + 5;
@@ -70,6 +74,10 @@ public class TelaPersonagem extends Screen {
 
     private Button opcao(int i, String chave, Runnable acao) {
         return addButton(new Button(esquerda(), linha(i), LARG, 20, I18n.format(chave), b -> { acao.run(); refazer(); }));
+    }
+
+    private Button meia(int i, int lado, String chave, Runnable acao) {
+        return addButton(new Button(esquerda() + lado * (LARG / 2 + 2), linha(i), LARG / 2 - 2, 20, I18n.format(chave), b -> { acao.run(); refazer(); }));
     }
 
     private void refazer() { init(Minecraft.getInstance(), width, height); }
@@ -92,11 +100,14 @@ public class TelaPersonagem extends Screen {
     /** Chamado sempre que a tela sai: sem confirmar, volta a aparencia anterior. */
     @Override
     public void removed() {
-        if (!confirmado) {
-            if (original != null) ClienteEstado.VISUAIS.put(eu, original);
-            else ClienteEstado.VISUAIS.remove(eu);
-        }
+        restaurar();
         super.removed();
+    }
+
+    void restaurar() {
+        if (confirmado) return;
+        if (original != null) ClienteEstado.VISUAIS.put(eu, original);
+        else ClienteEstado.VISUAIS.remove(eu);
     }
 
     @Override
@@ -120,7 +131,7 @@ public class TelaPersonagem extends Screen {
         drawCenteredString(font, title.getFormattedText(), width / 2, topo() - 16, 0xFFDD55);
         drawCenteredString(font, I18n.format("dragonblockc.personagem.raca", I18n.format("dragonblockc.raca." + v.raca)), meio, linha(0) + 6, 0xFFFFFF);
         drawCenteredString(font, I18n.format(podeTrocarRaca ? "dragonblockc.personagem.desc." + v.raca : "dragonblockc.personagem.fixa"), meio, linha(1) + 4, 0xAAAAAA);
-        String cabelo = !Visual.temCabelo(v.raca) ? "-" : v.cabelo == 0 ? I18n.format("dragonblockc.personagem.careca") : String.valueOf(v.cabelo);
+        String cabelo = !Visual.temCabelo(v.raca) ? "-" : v.cabelo == 0 ? I18n.format("dragonblockc.personagem.careca") : v.cabelo == Visual.CABELO_PROPRIO ? I18n.format("dragonblockc.personagem.proprio") : String.valueOf(v.cabelo);
         drawCenteredString(font, I18n.format("dragonblockc.personagem.cabelo", cabelo), meio, linha(2) + 6, 0xFFFFFF);
         drawCenteredString(font, I18n.format("dragonblockc.personagem.rosto", v.rosto + 1), meio, linha(3) + 6, 0xFFFFFF);
         int atual = alvoCor == 0 ? v.corPele : alvoCor == 1 ? v.corCabelo : alvoCor == 2 ? v.corOlhos : v.corAura;

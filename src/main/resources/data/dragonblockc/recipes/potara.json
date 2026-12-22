@@ -1,0 +1,1 @@
+{"type": "minecraft:crafting_shaped", "pattern": ["G G", "DWD", "G G"], "key": {"G": {"item": "minecraft:gold_ingot"}, "D": {"item": "minecraft:diamond"}, "W": {"item": "dragonblockc:warenai_crystal"}}, "result": {"item": "dragonblockc:potara"}}

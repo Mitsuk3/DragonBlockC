@@ -249,5 +249,15 @@
         "stream": true
       }
     ]
+  },
+  "fusao.comeco": {
+    "sounds": [
+      "dragonblockc:fusao/comeco"
+    ]
+  },
+  "fusao.fim": {
+    "sounds": [
+      "dragonblockc:fusao/fim"
+    ]
   }
 }

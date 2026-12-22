@@ -54,6 +54,8 @@ public class Efeitos {
 
     private static SimpleSound musica;
     private static int musicaDe = -1;
+    /** Ticks ate a camera voltar a primeira pessoa, depois da danca. */
+    private static int dancaVista;
 
     // ------------------------------------------------------------------ chegada dos pacotes
 
@@ -88,6 +90,12 @@ public class Efeitos {
                 Anim c = Anim.de(e.getUniqueID());
                 c.cena = b > 0 ? (int) a : -1; c.cenaTicks = 0;
                 if (e == mc.player) { if (b > 0) Cinema.comecar(Forma.porOrdinal((int) a)); else Cinema.acabar(); }
+                break;
+            case PacoteEfeito.DANCA:
+                if (e == null) break;
+                Anim n = Anim.de(e.getUniqueID());
+                n.danca = 0; n.dancaLado = (int) a; n.dancaTotal = (int) b;
+                if (e == mc.player && mc.gameSettings.thirdPersonView == 0) { mc.gameSettings.thirdPersonView = 2; dancaVista = (int) b; }
                 break;
             case PacoteEfeito.MUSICA:
                 if (a > 0) tocar(mc, id); else if (id == musicaDe) parar(mc);
@@ -134,6 +142,7 @@ public class Efeitos {
             return;
         }
         if (mc.isGamePaused()) return;
+        if (dancaVista > 0 && --dancaVista == 0) mc.gameSettings.thirdPersonView = 0;
         if (tremorTicks > 0) tremorTicks--;
         for (Iterator<Numero> i = NUMEROS.iterator(); i.hasNext(); ) if (++i.next().idade > 28) i.remove();
         if (!TITULOS.isEmpty() && ++TITULOS.peek().idade > 90) TITULOS.poll();
@@ -159,7 +168,8 @@ public class Efeitos {
     /** Parado durante a cena. */
     @SubscribeEvent
     public static void teclas(InputUpdateEvent e) {
-        if (!Cinema.ativo()) return;
+        Anim a = Minecraft.getInstance().player == null ? null : Anim.olhar(Minecraft.getInstance().player.getUniqueID());
+        if (!Cinema.ativo() && (a == null || a.danca < 0)) return;
         e.getMovementInput().moveForward = 0;
         e.getMovementInput().moveStrafe = 0;
         e.getMovementInput().jump = false;
@@ -170,6 +180,7 @@ public class Efeitos {
     @SubscribeEvent
     public static void camera(EntityViewRenderEvent.CameraSetup e) {
         Cinema.camera(e);
+        Cinema.gigante(e);
         if (tremorTicks <= 0) return;
         float f = tremor * (tremorTicks - (float) e.getRenderPartialTicks()) / tremorTotal;
         if (f <= 0) return;

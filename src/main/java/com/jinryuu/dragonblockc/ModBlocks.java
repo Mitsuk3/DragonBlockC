@@ -60,4 +60,10 @@ public class ModBlocks {
             Block.Properties.create(Material.IRON).hardnessAndResistance(4.0f, 8.0f).harvestTool(ToolType.PICKAXE).sound(SoundType.METAL).lightValue(6)));
     public static final RegistryObject<Block> YELLOW_CLOUD = reg("yellow_cloud", () -> new Block(
             Block.Properties.create(Material.GLASS).hardnessAndResistance(0.3f).sound(SoundType.CLOTH).notSolid()));
+
+    /** Mar de nuvens do Outro Mundo: nao segura ninguem. */
+    public static final RegistryObject<Block> NUVEM_ALEM = reg("nuvem_alem", () -> new com.jinryuu.dragonblockc.mundo.NuvemAlemBlock(
+            Block.Properties.create(Material.GLASS).hardnessAndResistance(0.1f).doesNotBlockMovement().sound(SoundType.CLOTH).notSolid()));
+    public static final RegistryObject<Block> PORTA_DO_TEMPO = reg("porta_do_tempo", () -> new com.jinryuu.dragonblockc.mundo.PortaTempoBlock(
+            Block.Properties.create(Material.PORTAL).hardnessAndResistance(-1.0f, 3600000.0f).doesNotBlockMovement().sound(SoundType.GLASS).lightValue(12).notSolid()));
 }

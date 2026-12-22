@@ -24,7 +24,9 @@ public enum Tecnica {
     RAIO_MORTE("raio_morte",  40, 0.10, 2.8, 3.0, 0.20, 40,   4, true,  0.0, Forma.RAIO, 0xD060FF, null, ModSons.KI_RAIO_MORTE, Raca.ARCOSIANO),
     SUPERNOVA("supernova",   900, 0.60, 15.0, 0.55, 3.00, 160, 110, false, 10.0, Forma.ESFERA, 0xFF8030, ModSons.KI_SUPERNOVA_CARGA, ModSons.KI_SUPERNOVA, Raca.ARCOSIANO),
     RAIO_DOCE("raio_doce",    50, 0.12, 2.4, 2.0, 0.30, 40,   8, false, 0.0, Forma.RAIO, 0xFF80D0, null, ModSons.RACA_PSIQUICO, Raca.MAJIN),
-    BOLA_VINGANCA("bola_vinganca", 600, 0.50, 12.0, 0.9, 1.80, 90, 60, false, 8.0, Forma.ESFERA, 0xFF50B0, ModSons.KI_SUPERNOVA_CARGA, ModSons.KI_SUPERNOVA, Raca.MAJIN);
+    BOLA_VINGANCA("bola_vinganca", 600, 0.50, 12.0, 0.9, 1.80, 90, 60, false, 8.0, Forma.ESFERA, 0xFF50B0, ModSons.KI_SUPERNOVA_CARGA, ModSons.KI_SUPERNOVA, Raca.MAJIN),
+    /** Nao fere: vira uma lua que transforma saiyajins em Oozaru. */
+    LUA_FALSA("lua_falsa",  120, 0.40, 0.0, 0.5, 0.80, 60,  40, true, 0.0, Forma.ESFERA, 0xF8F8FF, ModSons.KI_GENKI_CARGA, ModSons.RACA_TAIYOKEN, Raca.SAIYAJIN);
 
     public enum Forma { ESFERA, RAIO, DISCO }
 
@@ -58,7 +60,7 @@ public enum Tecnica {
         this.somCarga = somCarga; this.somDisparo = somDisparo; this.raca = raca;
     }
 
-    public boolean serve(int racaDoJogador) { return raca == null || raca.ordinal() == racaDoJogador; }
+    public boolean serve(int racaDoJogador) { return raca == null || raca.ordinal() == racaDoJogador || this == LUA_FALSA && racaDoJogador == Raca.MEIO_SAIYAJIN.ordinal(); }
     /** Solta varios tiros em sequencia. */
     public boolean rajada() { return this == CHUVA || this == GRANADA; }
 

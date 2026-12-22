@@ -12,8 +12,8 @@ import java.util.function.Supplier;
 
 /** Servidor -> cliente: tremor de tela, numeros de dano, animacoes e cenas. */
 public class PacoteEfeito {
-    /** TREMOR: a = forca, b = ticks. DANO: a = valor, b = 1 se foi ki. DASH: a = lado, b = frente. GOLPE: a = numero do golpe. CENA: a = forma, b = duracao (0 encerra). MUSICA: a = 1 liga. */
-    public static final int TREMOR = 0, DANO = 1, DASH = 2, GOLPE = 3, CENA = 4, MUSICA = 5, IMPULSO = 6;
+    /** TREMOR: a = forca, b = ticks. DANO: a = valor, b = 1 se foi ki. DASH: a = lado, b = frente. GOLPE: a = numero do golpe. CENA: a = forma, b = duracao (0 encerra). MUSICA: a = 1 liga. DANCA: a = lado, b = duracao. */
+    public static final int TREMOR = 0, DANO = 1, DASH = 2, GOLPE = 3, CENA = 4, MUSICA = 5, DANCA = 6;
     private final int tipo, entidade;
     private final float a, b;
 

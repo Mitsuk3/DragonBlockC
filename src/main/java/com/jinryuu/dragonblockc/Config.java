@@ -6,8 +6,8 @@ import net.minecraftforge.fml.config.ModConfig;
 
 /** config/dragonblockc-common.toml */
 public class Config {
-    public static final ForgeConfigSpec.BooleanValue DESTRUICAO, CHEFES_DESTROEM, CENAS;
-    public static final ForgeConfigSpec.IntValue RAIO_MAXIMO, BLOCOS_POR_TICK;
+    public static final ForgeConfigSpec.BooleanValue DESTRUICAO, CHEFES_DESTROEM, CENAS, OUTRO_MUNDO, CONSTRUCOES;
+    public static final ForgeConfigSpec.IntValue RAIO_MAXIMO, BLOCOS_POR_TICK, ESPERA_ENMA, MINUTOS_SALA;
     private static final ForgeConfigSpec SPEC;
 
     static {
@@ -20,6 +20,12 @@ public class Config {
         b.pop();
         b.push("cenas");
         CENAS = b.comment("Cena na primeira vez em cada transformacao").define("ativas", true);
+        b.pop();
+        b.push("mundo");
+        OUTRO_MUNDO = b.comment("Quem morre acorda no Outro Mundo").define("outroMundo", true);
+        ESPERA_ENMA = b.comment("Segundos ate o Enma deixar voltar a vida").defineInRange("esperaEnma", 120, 0, 86400);
+        MINUTOS_SALA = b.comment("Minutos por visita a Sala do Tempo").defineInRange("minutosSala", 10, 1, 240);
+        CONSTRUCOES = b.comment("Coloca as construcoes originais (Plataforma do Kami perto de 0, 0; casas e arena longe dali)").define("construcoes", true);
         b.pop();
         SPEC = b.build();
     }

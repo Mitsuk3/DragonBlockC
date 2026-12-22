@@ -34,6 +34,7 @@ public class Teclas {
     public static final KeyBinding LIB_MENOS = tecla("liberacao_menos", GLFW.GLFW_KEY_DOWN);
     public static final KeyBinding SAGA = tecla("saga", GLFW.GLFW_KEY_J);
     public static final KeyBinding PERSONAGEM = tecla("personagem", GLFW.GLFW_KEY_P);
+    public static final KeyBinding FUSAO = tecla("fusao", GLFW.GLFW_KEY_N);
     private static boolean carregando, bloqueando, criacaoAberta;
     private static int desdeDash = 100;
 
@@ -98,6 +99,7 @@ public class Teclas {
         while (FORMA_DESCER.isPressed()) enviar(PacoteAcao.FORMA_DESCER);
         while (TECNICA.isPressed()) enviar(PacoteAcao.TECNICA);
         while (RACIAL.isPressed()) enviar(PacoteAcao.RACIAL);
+        while (FUSAO.isPressed()) enviar(PacoteAcao.FUSAO);
         if (SAGA.isPressed() && ClienteEstado.raca >= 0) mc.displayGuiScreen(new TelaSaga());
         else if (PERSONAGEM.isPressed()) mc.displayGuiScreen(new TelaPersonagem());
     }

@@ -27,6 +27,8 @@ public class Anim {
     int dash, dashLado, dashFrente, golpe, golpeTicks, disparo, preparo = -1, ultimoPreparo = -1;
     /** Forma da cena em andamento (-1 = nenhuma) e ticks passados. */
     int cena = -1, cenaTicks;
+    /** Danca da fusao: ticks passados (-1 = nao), duracao e de que lado esta o parceiro (1 = esquerda). */
+    int danca = -1, dancaTotal, dancaLado;
     private float yawAntes;
     private int visto;
 
@@ -36,6 +38,12 @@ public class Anim {
     static float v(float[] a) { return MathHelper.lerp(Minecraft.getInstance().getRenderPartialTicks(), a[1], a[0]); }
     private static void ir(float[] a, float alvo, float passo) { a[1] = a[0]; a[0] += MathHelper.clamp(alvo - a[0], -passo, passo); }
     static float parcial() { return Minecraft.getInstance().getRenderPartialTicks(); }
+
+    /** Inclinacao do corpo no fim da danca, em graus. */
+    float tombo() {
+        if (danca < 0 || dancaTotal <= 40) return 0;
+        return dancaLado * 24 * MathHelper.clamp(((danca + parcial()) / dancaTotal - 0.7f) / 0.12f, 0, 1);
+    }
 
     @SubscribeEvent
     public static void tick(TickEvent.ClientTickEvent e) {
@@ -69,6 +77,9 @@ public class Anim {
         ir(inclina, veloz ? MathHelper.clamp(MathHelper.wrapDegrees(p.rotationYaw - yawAntes) * 4, -50, 50) : 0, 6f);
         yawAntes = p.rotationYaw;
         if (veloz) { p.renderYawOffset = p.rotationYawHead; p.prevRenderYawOffset = p.prevRotationYawHead; }
+        com.jinryuu.dragonblockc.core.Forma f2 = com.jinryuu.dragonblockc.core.Forma.porOrdinal(v.forma);
+        p.ignoreFrustumCheck = f2 != null && f2.escala() > 1.5f; // o corpo gigante sai da caixa normal
+        if (danca >= 0 && ++danca >= dancaTotal) danca = -1;
         if (dash > 0) dash--;
         if (golpeTicks > 0) golpeTicks--;
         if (disparo > 0) disparo--;

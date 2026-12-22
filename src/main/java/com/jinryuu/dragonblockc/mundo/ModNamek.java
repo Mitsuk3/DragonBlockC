@@ -95,7 +95,9 @@ public class ModNamek {
         b.criatura(EntityClassification.MONSTER, new Biome.SpawnListEntry(EntityType.ZOMBIE, 100, 1, 4));
         b.criatura(EntityClassification.MONSTER, new Biome.SpawnListEntry(EntityType.SPIDER, 100, 1, 4));
         EntitySpawnPlacementRegistry.<LutadorEntity>register(ModEntidades.LUTADOR.get(), EntitySpawnPlacementRegistry.PlacementType.ON_GROUND,
-                Heightmap.Type.MOTION_BLOCKING_NO_LEAVES, MobEntity::canSpawnOn);
+                Heightmap.Type.MOTION_BLOCKING_NO_LEAVES,
+                // No Outro Mundo, so no inferno, embaixo das nuvens.
+                (t, m, motivo, p, r) -> (!ModMundos.ehAlem(m) || p.getY() < 60) && MobEntity.canSpawnOn(t, m, motivo, p, r));
     }
 
     @SubscribeEvent
@@ -139,7 +141,7 @@ public class ModNamek {
     }
 
     /** Procura chao seco em volta do ponto; se so houver agua, pousa na superficie dela. */
-    private static BlockPos pouso(ServerWorld mundo, BlockPos centro) {
+    static BlockPos pouso(ServerWorld mundo, BlockPos centro) {
         BlockPos reserva = null;
         for (int raio = 0; raio <= 96; raio += 24) {
             for (int lado = 0; lado < (raio == 0 ? 1 : 8); lado++) {

@@ -1,10 +1,10 @@
 package com.jinryuu.dragonblockc.client;
 
-import com.jinryuu.dragonblockc.LutadorEntity;
 import com.mojang.blaze3d.matrix.MatrixStack;
 import com.mojang.blaze3d.vertex.IVertexBuilder;
 import net.minecraft.client.renderer.entity.model.EntityModel;
 import net.minecraft.client.renderer.model.ModelRenderer;
+import net.minecraft.entity.LivingEntity;
 import net.minecraft.util.math.MathHelper;
 
 import java.io.BufferedReader;
@@ -16,8 +16,9 @@ import java.util.List;
 /**
  * Modelo original de um NPC, lido de geometria/npc/*.txt.
  * T largura altura | P posicao rotacao|filhos|cubos[|textura] | R peca tipo escala x y z
+ * | A peca tipo: peca filha que tambem se mexe
  */
-public class ModeloNpc extends EntityModel<LutadorEntity> {
+public class ModeloNpc<T extends LivingEntity> extends EntityModel<T> {
     private enum Tipo { cabeca, corpo, bracoD, bracoE, pernaD, pernaE }
 
     private static class Raiz {
@@ -26,7 +27,7 @@ public class ModeloNpc extends EntityModel<LutadorEntity> {
         float x, y, z, escala, tx, ty, tz;
     }
 
-    private final List<Raiz> raizes = new ArrayList<>();
+    private final List<Raiz> raizes = new ArrayList<>(), mexem = new ArrayList<>();
 
     public ModeloNpc(String nome) {
         List<ModelRenderer> pecas = new ArrayList<>();
@@ -55,11 +56,13 @@ public class ModeloNpc extends EntityModel<LutadorEntity> {
                     }
                     pecas.add(m);
                     filhos.add(partes[1]);
-                } else if (l.startsWith("R ")) {
+                } else if (l.startsWith("R ") || l.startsWith("A ")) {
                     Raiz z = new Raiz();
                     z.peca = pecas.get(Integer.parseInt(q[1]));
                     z.tipo = Tipo.valueOf(q[2]);
                     z.x = z.peca.rotateAngleX; z.y = z.peca.rotateAngleY; z.z = z.peca.rotateAngleZ;
+                    mexem.add(z);
+                    if (l.startsWith("A ")) continue;
                     z.escala = Float.parseFloat(q[3]);
                     z.tx = Float.parseFloat(q[4]); z.ty = Float.parseFloat(q[5]); z.tz = Float.parseFloat(q[6]);
                     raizes.add(z);
@@ -82,10 +85,10 @@ public class ModeloNpc extends EntityModel<LutadorEntity> {
     }
 
     @Override
-    public void setRotationAngles(LutadorEntity e, float passo, float forca, float idade, float yaw, float pitch) {
+    public void setRotationAngles(T e, float passo, float forca, float idade, float yaw, float pitch) {
         float a = MathHelper.cos(passo * 0.6662f) * forca, soco = MathHelper.sin(swingProgress * (float) Math.PI);
         float respira = MathHelper.cos(idade * 0.09f) * 0.04f + 0.04f;
-        for (Raiz r : raizes) {
+        for (Raiz r : mexem) {
             float x = 0, y = 0, z = 0;
             switch (r.tipo) {
                 case cabeca: x = (float) Math.toRadians(pitch); y = (float) Math.toRadians(yaw); break;

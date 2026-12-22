@@ -69,6 +69,12 @@ public class LutadorEntity extends CreatureEntity {
             String nome = Npcs.nomes().get(id);
             if (nome != null) setCustomName(new StringTextComponent(nome));
         }
+        if ((motivo == SpawnReason.NATURAL || motivo == SpawnReason.CHUNK_GENERATION) && com.jinryuu.dragonblockc.mundo.ModMundos.ehAlem(mundo)) {
+            hostil = true;
+            vestir(rand.nextBoolean() ? "hell01" : "hell02");
+            getAttribute(SharedMonsterAttributes.MAX_HEALTH).setBaseValue(120);
+            setHealth(120);
+        }
         return super.onInitialSpawn(mundo, dificuldade, motivo, dados, nbt);
     }
 
@@ -84,8 +90,13 @@ public class LutadorEntity extends CreatureEntity {
         return true;
     }
 
+    public boolean inimigo() { return hostil; }
     public LutadorEntity comoMorador() { hostil = false; enablePersistence(); return this; }
     public LutadorEntity comoInimigo() { hostil = true; return this; }
+
+    /** Nao se afasta deste ponto. */
+    public void fixar(net.minecraft.util.math.BlockPos p) { setHomePosAndDistance(p, 5); casa = p; }
+    private net.minecraft.util.math.BlockPos casa;
 
     /** Skin e nome de uma vez. */
     public void vestir(String id) {
@@ -115,12 +126,14 @@ public class LutadorEntity extends CreatureEntity {
         super.writeAdditional(nbt);
         nbt.putString("skin", getSkin());
         nbt.putBoolean("hostil", hostil);
+        if (casa != null) nbt.putLong("casa", casa.toLong());
     }
 
     @Override
     public void readAdditional(CompoundNBT nbt) {
         super.readAdditional(nbt);
         hostil = nbt.getBoolean("hostil");
+        if (nbt.contains("casa")) fixar(net.minecraft.util.math.BlockPos.fromLong(nbt.getLong("casa")));
         if (nbt.contains("skin")) setSkin(nbt.getString("skin"));
     }
 

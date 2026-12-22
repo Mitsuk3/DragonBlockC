@@ -33,7 +33,11 @@ public enum Forma {
     ARCO_NEGRA("arco_negra", 3500, 6.0, 3.0, 0xA030E0, Raca.ARCOSIANO),
     MAJIN_SUPER("majin_super", 350, 2.1, 1.1, 0xFF70B0, Raca.MAJIN),
     MAJIN_ABSOLUTO("majin_absoluto", 1300, 3.4, 1.8, 0xD040A0, Raca.MAJIN),
-    MAJIN_DIVINO("majin_divino", 2500, 5.0, 2.4, 0xFF40FF, Raca.MAJIN);
+    MAJIN_DIVINO("majin_divino", 2500, 5.0, 2.4, 0xFF40FF, Raca.MAJIN),
+    // Etapa 8. As duas formas de Oozaru nao pertencem a lista de nenhuma raca: so a lua cheia chega nelas (ver Oozaru).
+    SSJ4("ssj4", 1500, 3.9, 1.6, 0xE03050, Raca.SAIYAJIN, Raca.MEIO_SAIYAJIN),
+    OOZARU("oozaru", 0, 3.0, 0.3, 0x8A5A30),
+    OOZARU_DOURADO("oozaru_dourado", 800, 4.5, 0.5, 0xFFD840);
 
     public final String id;
     public final long limiar;
@@ -58,12 +62,16 @@ public enum Forma {
     /** Posicao da forma na lista da raca, a partir de 1. Usada pela saga, para valer para qualquer raca. */
     public static int nivel(Raca raca, Forma f) { return f == null ? 0 : da(raca).indexOf(f) + 1; }
 
+    public boolean oozaru() { return this == OOZARU || this == OOZARU_DOURADO; }
+    public boolean liberada(net.minecraft.entity.player.PlayerEntity p) { return this != SSJ4 || CoreDados.jaUsou(p, OOZARU_DOURADO); }
+
     /** Cor do cabelo durante a forma, ou -1 para manter a do personagem. */
     public int corCabelo() {
         switch (this) {
             case SSJ: case SSJ2: case SSJ3: case SSJ_BLUE: return cor;
             case DIVINO_HUMANO: return 0xD02840;
             case FERA: return 0xE8E8F8;
+            case SSJ4: return 0x201418;
             default: return -1;
         }
     }
@@ -75,7 +83,8 @@ public enum Forma {
             case SSJ_BLUE: return 0x30A0FF;
             case DIVINO_HUMANO: case FERA: case NAMEK_LARANJA: case MAJIN_ABSOLUTO: return 0xE02020;
             case ARCO_NEGRA: return 0xD02060;
-            case MAJIN_DIVINO: return 0xFFE040;
+            case MAJIN_DIVINO: case SSJ4: return 0xFFE040;
+            case OOZARU: case OOZARU_DOURADO: return 0xE02020;
             default: return -1;
         }
     }
@@ -99,6 +108,7 @@ public enum Forma {
             case ARCO_100: case MAJIN_MAIS: case KI_TOTAL: return 1.08f;
             case NAMEK_LARANJA: return 1.2f;
             case MAJIN_PURO: return 0.88f;
+            case OOZARU: case OOZARU_DOURADO: return 4.0f;
             default: return 1.0f;
         }
     }

@@ -1,7 +1,9 @@
 package com.jinryuu.dragonblockc.client;
 
 import com.jinryuu.dragonblockc.cena.Cenas;
+import com.jinryuu.dragonblockc.core.ClienteEstado;
 import com.jinryuu.dragonblockc.core.Forma;
+import com.jinryuu.dragonblockc.core.Visual;
 import com.jinryuu.dragonblockc.rede.PacoteAcao;
 import com.jinryuu.dragonblockc.rede.Rede;
 import net.minecraft.client.Minecraft;
@@ -78,6 +80,7 @@ public class Cinema {
             s = suave((t - Cenas.EXPLODE) / (Cenas.FIM - Cenas.EXPLODE));
             giro = 30 - 45 * s; dist = 3.2 + 1.6 * s; alto = 0.35 + 0.5 * s; olhaAlto = 1.25;
         }
+        if (t >= Cenas.EXPLODE && forma.escala() > 1.5f) { dist *= forma.escala() * 0.9; olhaAlto *= forma.escala() * 0.9; }
         double ang = Math.toRadians(giroBase + giro);
         Vec3d pe = new Vec3d(MathHelper.lerp(t % 1, p.prevPosX, p.getPosX()), MathHelper.lerp(t % 1, p.prevPosY, p.getPosY()), MathHelper.lerp(t % 1, p.prevPosZ, p.getPosZ()));
         Vec3d centro = pe.add(0, olhaAlto, 0);
@@ -89,6 +92,30 @@ public class Cinema {
         if (!colocar(e.getInfo(), cam, yaw, pitch)) return; // sem acesso a camera, fica a terceira pessoa normal
         e.setYaw(yaw);
         e.setPitch(pitch);
+    }
+
+    /** Nas formas gigantes a camera sobe e se afasta junto com o corpo. */
+    static void gigante(EntityViewRenderEvent.CameraSetup e) {
+        Minecraft mc = Minecraft.getInstance();
+        PlayerEntity p = mc.player;
+        if (ativo() || p == null || mc.getRenderViewEntity() != p) return;
+        Visual v = ClienteEstado.VISUAIS.get(p.getUniqueID());
+        Forma f = v == null || !v.corpo ? null : Forma.porOrdinal(v.forma);
+        if (f == null || f.escala() < 1.5f) return;
+        float t = (float) e.getRenderPartialTicks();
+        Vec3d pe = new Vec3d(MathHelper.lerp(t, p.prevPosX, p.getPosX()), MathHelper.lerp(t, p.prevPosY, p.getPosY()), MathHelper.lerp(t, p.prevPosZ, p.getPosZ()));
+        Vec3d olho = livre(p, pe.add(0, 1.5, 0), pe.add(0, 1.55 * f.escala(), 0)), cam = olho;
+        if (mc.gameSettings.thirdPersonView > 0) {
+            double yaw = Math.toRadians(e.getYaw()), pitch = Math.toRadians(e.getPitch());
+            Vec3d frente = new Vec3d(-Math.sin(yaw) * Math.cos(pitch), -Math.sin(pitch), Math.cos(yaw) * Math.cos(pitch));
+            cam = livre(p, olho, olho.subtract(frente.scale(3.2 * f.escala())));
+        }
+        colocar(e.getInfo(), cam, e.getYaw(), e.getPitch());
+    }
+
+    private static Vec3d livre(PlayerEntity p, Vec3d de, Vec3d ate) {
+        BlockRayTraceResult r = p.world.rayTraceBlocks(new RayTraceContext(de, ate, RayTraceContext.BlockMode.COLLIDER, RayTraceContext.FluidMode.NONE, p));
+        return r.getType() == RayTraceResult.Type.MISS ? ate : de.add(r.getHitVec().subtract(de).scale(0.88));
     }
 
     private static float suave(float x) { x = MathHelper.clamp(x, 0, 1); return x * x * (3 - 2 * x); }
