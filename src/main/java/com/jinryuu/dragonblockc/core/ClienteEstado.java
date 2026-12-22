@@ -9,7 +9,9 @@ public class ClienteEstado {
     public static long ki, kiMax, tp;
     public static int lib = 100, raca = -1, forma = -1;
     public static boolean carregando;
-    public static int tecnica;
+    public static int tecnica, recargaRacial;
+    /** Multiplicador da velocidade de voo e maestria da forma atual (0 a 100). */
+    public static float velocidade = 1, maestria;
     /** true depois do primeiro pacote do servidor (antes disso raca = -1 nao quer dizer nada). */
     public static boolean recebido;
     public static final Map<UUID, Visual> VISUAIS = new HashMap<>();
@@ -17,7 +19,8 @@ public class ClienteEstado {
     /** Ao sair do mundo. */
     public static void limpar() { recebido = false; raca = -1; forma = -1; tecnica = 0; carregando = false; VISUAIS.clear(); }
 
-    public static void atualizar(long ki, long kiMax, long tp, int lib, int raca, int forma, boolean carregando, int tecnica) {
+    public static void atualizar(long ki, long kiMax, long tp, int lib, int raca, int forma, boolean carregando, int tecnica, int recarga, float velocidade, float maestria) {
+        recargaRacial = recarga; ClienteEstado.velocidade = velocidade; ClienteEstado.maestria = maestria;
         recebido = true; ClienteEstado.tecnica = tecnica;
         ClienteEstado.ki = ki; ClienteEstado.kiMax = kiMax; ClienteEstado.tp = tp;
         ClienteEstado.lib = lib; ClienteEstado.raca = raca; ClienteEstado.forma = forma; ClienteEstado.carregando = carregando;

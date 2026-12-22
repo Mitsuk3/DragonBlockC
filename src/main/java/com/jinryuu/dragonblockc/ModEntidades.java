@@ -1,6 +1,7 @@
 package com.jinryuu.dragonblockc;
 
 import com.jinryuu.dragonblockc.ki.KiEntity;
+import com.jinryuu.dragonblockc.saga.ChefeEntity;
 import net.minecraft.entity.EntityClassification;
 import net.minecraft.entity.EntityType;
 import net.minecraftforge.fml.RegistryObject;
@@ -13,6 +14,11 @@ public class ModEntidades {
     public static final RegistryObject<EntityType<LutadorEntity>> LUTADOR = ENTIDADES.register("lutador",
             () -> EntityType.Builder.<LutadorEntity>create(LutadorEntity::new, EntityClassification.CREATURE)
                     .size(0.6f, 1.95f).build(DragonBlockC.MODID + ":lutador"));
+
+    public static final RegistryObject<EntityType<ChefeEntity>> CHEFE = ENTIDADES.register("chefe",
+            () -> EntityType.Builder.<ChefeEntity>create(ChefeEntity::new, EntityClassification.MISC)
+                    .size(0.7f, 1.95f).immuneToFire().setTrackingRange(8).setUpdateInterval(2).setShouldReceiveVelocityUpdates(true)
+                    .build(DragonBlockC.MODID + ":chefe"));
 
     public static final RegistryObject<EntityType<DragaoEntity>> DRAGAO = ENTIDADES.register("dragao",
             () -> EntityType.Builder.<DragaoEntity>create(DragaoEntity::new, EntityClassification.MISC)

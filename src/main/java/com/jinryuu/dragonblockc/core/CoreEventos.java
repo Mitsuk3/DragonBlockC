@@ -56,6 +56,7 @@ public class CoreEventos {
             ServerPlayerEntity p = (ServerPlayerEntity) e.getPlayer();
             CoreDados.setForma(p, -1);
             CoreRegras.aplicarVida(p);
+            p.setHealth(p.getMaxHealth());
             CoreDados.setKi(p, CoreRegras.kiMax(p));
             Rede.sincronizar(p);
         }
@@ -84,7 +85,7 @@ public class CoreEventos {
             if (cor >= 0) aura(mundo, p, cor);
             else mundo.spawnParticle(ParticleTypes.END_ROD, p.getPosX(), p.getPosY() + 1.0, p.getPosZ(), 6, 0.4, 0.8, 0.4, 0.02);
         } else if (forma != null) {
-            long gasto = Math.max(1, (long) (max * forma.consumo / 100.0 * 0.5));
+            long gasto = Math.max(1, (long) (max * CoreRegras.consumo(p, forma) / 100.0 * 0.5));
             if (ki <= gasto) {
                 ki = 0;
                 CoreDados.setForma(p, -1);
@@ -92,10 +93,12 @@ public class CoreEventos {
                 p.sendStatusMessage(new StringTextComponent("Seu ki acabou: transformação desfeita."), true);
             } else {
                 ki -= gasto;
+                CoreDados.somarMaestria(p, forma, 0.05); // 100% em cerca de 17 minutos de uso
             }
         } else if (ki < max) {
             ki = Math.min(max, ki + Math.max(1, (long) (max * 0.005)));
         }
+        ki -= com.jinryuu.dragonblockc.movimento.Movimento.gastoVoo(p, max);
         if (ki > max) ki = max;
         CoreDados.setKi(p, ki);
 
@@ -130,7 +133,7 @@ public class CoreEventos {
         if (e.getSource().getTrueSource() instanceof ServerPlayerEntity && !(e.getEntityLiving() instanceof PlayerEntity)) {
             ServerPlayerEntity p = (ServerPlayerEntity) e.getSource().getTrueSource();
             LivingEntity vitima = e.getEntityLiving();
-            CoreDados.setTp(p, CoreDados.tp(p) + Math.max(1, (long) (vitima.getMaxHealth() / 2)));
+            CoreDados.setTp(p, CoreDados.tp(p) + Racas.bonusTp(p, Math.max(1, (long) (vitima.getMaxHealth() / 2))));
             Rede.sincronizar(p);
         }
     }

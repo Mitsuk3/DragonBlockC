@@ -15,7 +15,7 @@ import java.util.List;
 public class TelaDesejos extends Screen {
     private static final String[] CORES_ID = {"branca", "azul", "vermelha", "amarela", "verde", "roxa", "rosa", "laranja"};
     private static final int[] CORES = {0xFFFFFF, 0x30A0FF, 0xFF3030, 0xFFE030, 0x40FF50, 0xA040FF, 0xFF80C0, 0xFF9020};
-    private static final int LARGURA = 150, ALTURA = 20, ESPACO = 4, TOPO = 50;
+    private static final int LARGURA = 150, ALTURA = 20, ESPACO = 2, TOPO = 44;
     private final int entidade, restantes;
     private final boolean porunga, escolhendoCor;
 

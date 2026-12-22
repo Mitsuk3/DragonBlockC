@@ -29,7 +29,9 @@ public class DragaoRenderer extends MobRenderer<DragaoEntity, ModeloDragao> {
 
     @Override
     protected void preRenderCallback(DragaoEntity e, MatrixStack pilha, float parcial) {
-        float s = e.ehPorunga() ? 3.0f : 2.0f;
+        // Surge crescendo do chao em 3 segundos.
+        float t = Math.min(1, (e.ticksExisted + parcial) / 60f);
+        float s = (e.ehPorunga() ? 3.0f : 2.0f) * (0.05f + 0.95f * t * t * (3 - 2 * t));
         pilha.scale(s, s, s);
     }
 

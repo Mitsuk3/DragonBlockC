@@ -3,7 +3,9 @@ package com.jinryuu.dragonblockc.client;
 import com.jinryuu.dragonblockc.DragonBlockC;
 import com.jinryuu.dragonblockc.core.ClienteEstado;
 import com.jinryuu.dragonblockc.rede.PacoteAcao;
+import com.jinryuu.dragonblockc.rede.PacoteMovimento;
 import com.jinryuu.dragonblockc.rede.Rede;
+import net.minecraft.client.GameSettings;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.settings.KeyBinding;
 import net.minecraftforge.api.distmarker.Dist;
@@ -13,51 +15,81 @@ import net.minecraftforge.fml.client.registry.ClientRegistry;
 import net.minecraftforge.fml.common.Mod;
 import org.lwjgl.glfw.GLFW;
 
-/** Teclas do core: C carregar ki (segurar), R/V liberacao de poder, X disparar ki, Z trocar tecnica, G/B formas, P personagem. */
+/** Teclas do mod. F (voar), R (dash), Z (mira) e C (ki) ficam nos mesmos lugares do Dragon Mine Z. */
 @Mod.EventBusSubscriber(modid = DragonBlockC.MODID, value = Dist.CLIENT)
 public class Teclas {
     private static final String CAT = "key.categories.dragonblockc";
-    public static final KeyBinding CARREGAR = new KeyBinding("key.dragonblockc.carregar_ki", GLFW.GLFW_KEY_C, CAT);
-    public static final KeyBinding LIB_MAIS = new KeyBinding("key.dragonblockc.liberacao_mais", GLFW.GLFW_KEY_R, CAT);
-    public static final KeyBinding LIB_MENOS = new KeyBinding("key.dragonblockc.liberacao_menos", GLFW.GLFW_KEY_V, CAT);
-    public static final KeyBinding DISPARAR = new KeyBinding("key.dragonblockc.disparar_ki", GLFW.GLFW_KEY_X, CAT);
-    public static final KeyBinding FORMA_SUBIR = new KeyBinding("key.dragonblockc.forma_subir", GLFW.GLFW_KEY_G, CAT);
-    public static final KeyBinding FORMA_DESCER = new KeyBinding("key.dragonblockc.forma_descer", GLFW.GLFW_KEY_B, CAT);
-    public static final KeyBinding TECNICA = new KeyBinding("key.dragonblockc.tecnica", GLFW.GLFW_KEY_Z, CAT);
-    public static final KeyBinding PERSONAGEM = new KeyBinding("key.dragonblockc.personagem", GLFW.GLFW_KEY_P, CAT);
-    private static boolean carregando, criacaoAberta;
+    private static final int JANELA_DUPLO = 14;
+    private static final java.util.List<KeyBinding> TODAS = new java.util.ArrayList<>();
+    public static final KeyBinding CARREGAR = tecla("carregar_ki", GLFW.GLFW_KEY_C);
+    public static final KeyBinding VOAR = tecla("voar", GLFW.GLFW_KEY_F);
+    public static final KeyBinding DASH = tecla("dash", GLFW.GLFW_KEY_R);
+    public static final KeyBinding MIRA = tecla("mira", GLFW.GLFW_KEY_Z);
+    public static final KeyBinding DISPARAR = tecla("disparar_ki", GLFW.GLFW_KEY_X);
+    public static final KeyBinding TECNICA = tecla("tecnica", GLFW.GLFW_KEY_V);
+    public static final KeyBinding RACIAL = tecla("racial", GLFW.GLFW_KEY_H);
+    public static final KeyBinding FORMA_SUBIR = tecla("forma_subir", GLFW.GLFW_KEY_G);
+    public static final KeyBinding FORMA_DESCER = tecla("forma_descer", GLFW.GLFW_KEY_B);
+    public static final KeyBinding LIB_MAIS = tecla("liberacao_mais", GLFW.GLFW_KEY_UP);
+    public static final KeyBinding LIB_MENOS = tecla("liberacao_menos", GLFW.GLFW_KEY_DOWN);
+    public static final KeyBinding SAGA = tecla("saga", GLFW.GLFW_KEY_J);
+    public static final KeyBinding PERSONAGEM = tecla("personagem", GLFW.GLFW_KEY_P);
+    private static boolean carregando, bloqueando, criacaoAberta;
+    private static int desdeDash = 100;
 
-    public static void registrar() {
-        ClientRegistry.registerKeyBinding(CARREGAR);
-        ClientRegistry.registerKeyBinding(LIB_MAIS);
-        ClientRegistry.registerKeyBinding(LIB_MENOS);
-        ClientRegistry.registerKeyBinding(DISPARAR);
-        ClientRegistry.registerKeyBinding(FORMA_SUBIR);
-        ClientRegistry.registerKeyBinding(FORMA_DESCER);
-        ClientRegistry.registerKeyBinding(TECNICA);
-        ClientRegistry.registerKeyBinding(PERSONAGEM);
+    private static KeyBinding tecla(String nome, int codigo) {
+        KeyBinding k = new KeyBinding("key.dragonblockc." + nome, codigo, CAT);
+        TODAS.add(k);
+        return k;
     }
+
+    public static void registrar() { for (KeyBinding k : TODAS) ClientRegistry.registerKeyBinding(k); }
 
     private static void enviar(int acao) { Rede.CANAL.sendToServer(new PacoteAcao(acao)); }
 
     @SubscribeEvent
     public static void tick(TickEvent.ClientTickEvent e) {
-        if (e.phase != TickEvent.Phase.END) return;
         Minecraft mc = Minecraft.getInstance();
-        if (mc.world == null) { criacaoAberta = false; if (ClienteEstado.recebido) ClienteEstado.limpar(); }
-        if (mc.player == null || mc.currentScreen != null) {
-            if (carregando) { carregando = false; enviar(PacoteAcao.CARREGAR_OFF); }
+        if (e.phase == TickEvent.Phase.START) {
+            // F tambem troca de mao no jogo normal: enquanto as teclas forem a mesma, so o voo responde.
+            KeyBinding troca = mc.gameSettings.keyBindSwapHands;
+            if (mc.player != null && ClienteEstado.raca >= 0 && troca.getKey().equals(VOAR.getKey())) while (troca.isPressed()) { }
             return;
         }
+        if (mc.world == null) { criacaoAberta = false; if (ClienteEstado.recebido) ClienteEstado.limpar(); }
+        if (mc.player == null) { carregando = bloqueando = false; return; }
+        if (!mc.isGamePaused()) Voo.tick(mc, mc.player);
+        desdeDash++;
+        boolean livre = mc.currentScreen == null && !Cinema.ativo();
+
+        boolean carrega = livre && CARREGAR.isKeyDown();
+        if (carrega != carregando) {
+            carregando = carrega;
+            enviar(carrega ? PacoteAcao.CARREGAR_ON : PacoteAcao.CARREGAR_OFF);
+        }
+        // Bloqueio: botao direito com as duas maos vazias, como no Dragon Mine Z.
+        GameSettings g = mc.gameSettings;
+        boolean bloqueia = livre && ClienteEstado.raca >= 0 && g.keyBindUseItem.isKeyDown() && mc.player.getHeldItemMainhand().isEmpty()
+                && mc.player.getHeldItemOffhand().isEmpty() && !mc.player.isPassenger();
+        if (bloqueia != bloqueando) {
+            bloqueando = bloqueia;
+            Rede.CANAL.sendToServer(new PacoteMovimento(bloqueia ? PacoteMovimento.BLOQUEIO_ON : PacoteMovimento.BLOQUEIO_OFF));
+        }
+        if (!livre) { for (KeyBinding k : TODAS) while (k.isPressed()) { } return; }
+
         if (ClienteEstado.recebido && ClienteEstado.raca < 0 && !criacaoAberta) { // primeira vez neste mundo
             criacaoAberta = true;
             mc.displayGuiScreen(new TelaPersonagem());
             return;
         }
-        boolean agora = CARREGAR.isKeyDown();
-        if (agora != carregando) {
-            carregando = agora;
-            enviar(agora ? PacoteAcao.CARREGAR_ON : PacoteAcao.CARREGAR_OFF);
+        while (VOAR.isPressed()) Voo.tecla(mc.player);
+        while (MIRA.isPressed()) Mira.alternar(mc.player);
+        while (DASH.isPressed()) {
+            float frente = (g.keyBindForward.isKeyDown() ? 1 : 0) - (g.keyBindBack.isKeyDown() ? 1 : 0);
+            float lado = (g.keyBindRight.isKeyDown() ? 1 : 0) - (g.keyBindLeft.isKeyDown() ? 1 : 0);
+            boolean duplo = desdeDash <= JANELA_DUPLO;
+            Rede.CANAL.sendToServer(new PacoteMovimento(duplo ? PacoteMovimento.DASH_DUPLO : PacoteMovimento.DASH, lado, frente));
+            desdeDash = duplo ? 100 : 0;
         }
         while (LIB_MAIS.isPressed()) enviar(PacoteAcao.LIB_MAIS);
         while (LIB_MENOS.isPressed()) enviar(PacoteAcao.LIB_MENOS);
@@ -65,6 +97,8 @@ public class Teclas {
         while (FORMA_SUBIR.isPressed()) enviar(PacoteAcao.FORMA_SUBIR);
         while (FORMA_DESCER.isPressed()) enviar(PacoteAcao.FORMA_DESCER);
         while (TECNICA.isPressed()) enviar(PacoteAcao.TECNICA);
-        if (PERSONAGEM.isPressed()) mc.displayGuiScreen(new TelaPersonagem());
+        while (RACIAL.isPressed()) enviar(PacoteAcao.RACIAL);
+        if (SAGA.isPressed() && ClienteEstado.raca >= 0) mc.displayGuiScreen(new TelaSaga());
+        else if (PERSONAGEM.isPressed()) mc.displayGuiScreen(new TelaPersonagem());
     }
 }

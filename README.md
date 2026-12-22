@@ -1,7 +1,42 @@
-# Dragon Block C - Port 1.15.2 (Etapa 6: Namekusei, personagem, nuvem e tecnicas de ki)
+# Dragon Block C - Port 1.15.2 (Etapa 7: voo, cenas, saga, racas e destruicao)
 Mod unico. Original: JinRyuu (Dragon Block C, JRMCore, JBRA). Port para Minecraft 1.15.2 em portugues.
 
-> **Ainda nao compilado nem testado em jogo.** O codigo foi conferido contra o fonte do Forge 1.15.x e mods 1.15.2 reais, mas a primeira compilacao e a do GitHub Actions.
+> **Ainda nao compilado com o Forge nem testado em jogo.** O codigo inteiro passa no `javac` contra substitutos das classes do Minecraft escritos a mao; a primeira compilacao de verdade e a do GitHub Actions.
+
+## Teclas (mudaram na etapa 7)
+| Tecla | Acao |
+|---|---|
+| F | Voar / parar (10 pontos de atributo) |
+| Correr (Ctrl) voando | Voo rapido |
+| R | Dash; de novo em seguida = dash duplo; logo apos apanhar = aparece atras do atacante |
+| Botao direito, maos vazias | Bloquear; no momento exato, anula o golpe |
+| Z | Travar a mira |
+| C | Carregar ki |
+| X / V | Disparar / trocar tecnica |
+| G / B | Subir / descer transformacao |
+| H | Habilidade da raca |
+| J | Diario da saga |
+| Setas cima/baixo | Liberacao de poder |
+| P | Personagem |
+
+Quem ja jogou uma etapa anterior mantem as teclas antigas em `options.txt`: use "Redefinir" nos Controles.
+
+## Novo na etapa 7
+- **Movimento:** voo com inercia, dash, esquiva, bloqueio, sequencia de 4 golpes com arremesso (dash em seguida persegue o alvo), corrida mais rapida com Destreza, poses proprias. Mesma dinamica do Dragon Mine Z, com codigo escrito do zero (o DMZ e GPLv3; nada foi copiado).
+- **Cena na primeira transformacao** de cada uma das 25 formas: camera, falas, tremor, clarao. Segurar Espaco pula.
+- **Racas:** 10 formas novas, 1 dom passivo e 1 habilidade ativa por raca, 8 tecnicas exclusivas, maestria (menos gasto de ki com o uso).
+- **Saga:** 38 capitulos da historia original + Caminho da Raca (4 capitulos para cada raca). Capitulos de transformacao valem para qualquer raca.
+- **NPCs:** 277 com o modelo original extraido do mod (`/dbc npc <nome>`), inclusive Raditz, Vegeta, Freeza, Cell e Buu.
+- **Destruicao:** crateras, tuneis e cortes conforme o poder. Bau e outros blocos com inventario, obsidiana e esferas aguentam. Config: `config/dragonblockc-common.toml`.
+- **Imersao:** numeros de dano, tremor, musica de luta, ceu escuro com o dragao, titulos e legendas.
+- **Namekusei:** aldeias, casa do Patriarca (aumenta os atributos uma vez) e nave do Freeza. So em terreno ainda nao gerado.
+- **Desejos:** guardar uma vida, cores originais, mais poder (Porunga).
+- **Balanceamento:** Kaioken caiu de x1,8 para x1,35 (era mais forte que o Super Saiyajin, agora x1,7).
+
+### Limitacoes da etapa 7
+- Em primeira pessoa o braco ainda mostra a skin normal. Sem corpo feminino e sem editor de cabelo mecha a mecha.
+- Sem Outro Mundo, Sala do Tempo, Oozaru, fusao, dinossauros e musgo. Os capitulos da saga que usavam esses lugares foram adaptados.
+- Formas maiores mudam so o desenho, nao a caixa de colisao.
 
 ## Novo na etapa 6
 - **Criacao de personagem:** abre sozinha na primeira entrada; depois, tecla **P**. Raca, penteado, rosto, cores e cauda, com previa. A raca so e escolhida uma vez (administradores podem trocar).
@@ -9,12 +44,11 @@ Mod unico. Original: JinRyuu (Dragon Block C, JRMCore, JBRA). Port para Minecraf
 - **Namekusei:** dimensao com ilhas, mar verde, arvores Ajisa, Warenai e dia perpetuo. Viagem pela **Nave Espacial** (segurar o botao direito por 3 s) ou `/dbc viajar` (admin). As esferas de Namekusei se espalham na primeira visita e voltam para la depois do Porunga.
   Nascem namekuseijins (pacificos) e soldados (atacam).
 - **Nuvem Voadora / Nuvem Negra:** use o item para montar; anda para onde voce olha; Shift desce; bater nela devolve o item.
-- **8 tecnicas de ki:** **Z** troca, **X** dispara. Rajada, Dodonpa (30 pontos de atributo), Kamehameha (50), Galick Ho (60), Kienzan (100), Chuva de Ki (120), Makankosappo (150) e Genki Dama (800). Sons originais. Nao quebram blocos: o sistema de destruicao fica para depois (ponto de entrada: `KiEntity.impacto`).
+- **8 tecnicas de ki:** **V** troca, **X** dispara. Rajada, Dodonpa (30 pontos de atributo), Kamehameha (50), Galick Ho (60), Kienzan (100), Chuva de Ki (120), Makankosappo (150) e Genki Dama (800). Sons originais.
 
 ### Limitacoes conhecidas da etapa 6
 - Em primeira pessoa o braco ainda mostra a skin normal. Roupas e armaduras seguem o modelo padrao.
 - Sem corpo feminino e sem o editor de cabelo mecha a mecha do JBRA.
-- Namekusei sem aldeias, nave do Freeza, casa do Guru, dinossauros e musgo medicinal.
 - A Nuvem Voadora original exige coracao puro; aqui qualquer um monta.
 
 ## Etapa 5
@@ -27,13 +61,13 @@ Mod unico. Original: JinRyuu (Dragon Block C, JRMCore, JBRA). Port para Minecraf
 - **Corrigido da etapa 4:** pacote errado de `FMLJavaModLoadingContext`, retorno de `onBlockActivated` na Vagem de Cura, repositorio Maven antigo e acoes do GitHub desativadas.
 
 ## Desejos originais que faltam
-Reviver (3 variantes: o port ainda nao tem alem-vida), reiniciar cores da forma final arcosiana, e jovem/crianca/velho (dependem do mod Years C).
+Reviver outro jogador (depende do Outro Mundo) e jovem/crianca/velho (dependem do mod Years C).
 
 ## O que ja funciona (codigo)
 - **Core (JRMCore):** 6 racas, 6 atributos (forca, destreza, constituicao, vontade, mente, espirito) SEM LIMITE de pontos, TP, ki, liberacao de poder.
   Comandos: `/jrmc status`, `/jrmc raca <raca>`, `/jrmc melhorar <atributo> <qtd>`, `/jrmc tp dar <qtd>` (admin).
   TP ganho ao derrotar mobs. Formulas aproximadas.
-- **Cliente (JBRA-Client):** HUD (barra de ki, liberacao, TP, raca) e teclas: **C** carregar ki (segurar), **R/V** liberacao +/-, **X** disparar ki, **Z** trocar tecnica, **P** personagem.
+- **Cliente (JBRA-Client):** HUD (barra de ki, liberacao, TP, raca) e teclas (tabela no inicio).
 - **Esferas do Dragao:** terra, Namekusei e versoes de pedra, 1 a 7 estrelas (28 itens). `/dbc esferas espalhar [raio]` (admin) espalha as 7.
 - **Radar do Dragao:** clique direito mostra a esfera mais proxima (distancia e direcao, ate 1000 m).
 - **Roupas e Gis:** 216 pecas (80 conjuntos) com texturas originais; 15 sao tingiveis com corante.
@@ -47,7 +81,7 @@ Reviver (3 variantes: o port ainda nao tem alem-vida), reiniciar cores da forma 
 - Chaves de idioma antigas do DBC em `legacy.*`.
 
 ## Ainda NAO portado
-- Outras dimensoes (Reino Nulo, Vegeta, Outro Mundo, Sala do Tempo), estruturas de Namekusei, ~156 NPCs com modelo proprio, sagas e missoes.
+- Outras dimensoes (Reino Nulo, Vegeta, Outro Mundo, Sala do Tempo), missoes secundarias.
 - Conjuntos de roupa sem icone original: vanity_d_0..7, zfighter3.
 
 ## Compilar

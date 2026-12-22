@@ -35,6 +35,7 @@ public class DragonBlockC {
 
     public DragonBlockC() {
         IEventBus bus = FMLJavaModLoadingContext.get().getModEventBus();
+        Config.registrar();
         ModEsferas.carregar();
         ModRoupas.carregar();
         ModBlocks.BLOCKS.register(bus);

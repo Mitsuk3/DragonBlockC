@@ -35,6 +35,10 @@ public class KiEntity extends Entity {
     private final Set<UUID> atingidos = new HashSet<>();
     private LivingEntity dono;
     private double dano;
+    /** Blocos que um raio forte ou um disco ainda atravessa. */
+    private double folego;
+    /** Tamanho do poder; chefes usam menos que 1. */
+    private double fatorCratera = 1;
 
     public KiEntity(EntityType<? extends KiEntity> tipo, World mundo) {
         super(tipo, mundo);
@@ -45,6 +49,8 @@ public class KiEntity extends Entity {
 
     public void preparar(LivingEntity dono, Tecnica t, int cor, double dano, Vec3d pos, Vec3d direcao) {
         this.dono = dono; this.dano = dano;
+        // Discos fatiam; raios so abrem tunel quando sao fortes, como no Dragon Mine Z.
+        folego = t.forma == Tecnica.Forma.DISCO ? 6 + Math.log10(1 + dano) * 10 : t.forma == Tecnica.Forma.RAIO && t.cratera() > 0 ? Math.max(0, Math.log10(1 + dano) - 1.3) * 14 : 0;
         dataManager.set(TECNICA, t.ordinal());
         dataManager.set(COR, cor);
         dataManager.set(OX, (float) pos.x); dataManager.set(OY, (float) pos.y); dataManager.set(OZ, (float) pos.z);
@@ -80,9 +86,21 @@ public class KiEntity extends Entity {
             }
             BlockPos p = new BlockPos(getPosX(), getPosY(), getPosZ());
             if (!world.isBlockLoaded(p)) { remove(); return; }
-            if (world.getBlockState(p).getMaterial().blocksMovement()) { impacto(t); return; }
+            if (world.getBlockState(p).getMaterial().blocksMovement() && !atravessar(t, p)) { impacto(t); return; }
         }
     }
+
+    /** Abre caminho pelo terreno enquanto houver folego. */
+    private boolean atravessar(Tecnica t, BlockPos p) {
+        if (folego <= 0) return false;
+        ServerWorld mundo = (ServerWorld) world;
+        boolean disco = t.forma == Tecnica.Forma.DISCO;
+        if (Destruicao.abrir(mundo, getPositionVec(), disco ? 1.6 : Math.min(4, t.raio * 2.2), disco, dono) == 0) return false;
+        folego--;
+        return !world.getBlockState(p).getMaterial().blocksMovement();
+    }
+
+    public void reduzirCratera(double fator) { fatorCratera = fator; folego *= fator; }
 
     private AxisAlignedBB caixa(double r) {
         return new AxisAlignedBB(getPosX() - r, getPosY() - r, getPosZ() - r, getPosX() + r, getPosY() + r, getPosZ() + r);
@@ -91,12 +109,20 @@ public class KiEntity extends Entity {
     private void ferir(LivingEntity alvo, double quanto) {
         DamageSource fonte = new IndirectEntityDamageSource(TIPO_DANO, this, dono).setProjectile();
         alvo.hurtResistantTime = 0; // varios tiros seguidos contam
+        boolean vivo = alvo.isAlive();
         alvo.attackEntityFrom(fonte, (float) quanto);
+        // Majin: quem cai para o Raio Doce vira biscoito.
+        if (tecnica() == Tecnica.RAIO_DOCE && vivo && !alvo.isAlive() && !(alvo instanceof net.minecraft.entity.player.PlayerEntity)) {
+            alvo.entityDropItem(new net.minecraft.item.ItemStack(net.minecraft.item.Items.COOKIE, 2 + rand.nextInt(4)));
+        }
     }
 
-    /** Fim do projetil. A destruicao de blocos (sistema proprio, para depois) entra aqui. */
+    /** Fim do projetil: dano em area, tremor e cratera. */
     private void impacto(Tecnica t) {
         ServerWorld mundo = (ServerWorld) world;
+        double cratera = Destruicao.raio(t.cratera(), dano) * fatorCratera;
+        Destruicao.cratera(mundo, getPositionVec(), cratera, dono);
+        if (t.explosao > 0) com.jinryuu.dragonblockc.rede.PacoteEfeito.tremor(this, getPosX(), getPosY(), getPosZ(), 24 + t.explosao * 8, (float) (0.8 + t.explosao * 0.35), 8 + (int) (t.explosao * 2));
         if (t.explosao > 0) {
             for (LivingEntity alvo : mundo.getEntitiesWithinAABB(LivingEntity.class, caixa(t.explosao))) {
                 double d = Math.sqrt(alvo.getDistanceSq(getPosX(), getPosY(), getPosZ()));

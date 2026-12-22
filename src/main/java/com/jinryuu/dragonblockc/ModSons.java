@@ -28,6 +28,40 @@ public class ModSons {
     public static final RegistryObject<SoundEvent> KI_CHUVA = som("ki.chuva");
     public static final RegistryObject<SoundEvent> KI_EXPLOSAO = som("ki.explosao");
 
+    public static final RegistryObject<SoundEvent> MOV_DASH = som("mov.dash");
+    public static final RegistryObject<SoundEvent> MOV_TELEPORTE = som("mov.teleporte");
+    public static final RegistryObject<SoundEvent> MOV_VOO = som("mov.voo");
+    public static final RegistryObject<SoundEvent> MOV_MIRA = som("mov.mira");
+    public static final RegistryObject<SoundEvent> MOV_BLOQUEIO = som("mov.bloqueio");
+    public static final RegistryObject<SoundEvent> LUTA_SOCO = som("luta.soco");
+    public static final RegistryObject<SoundEvent> LUTA_FINALIZADOR = som("luta.finalizador");
+    public static final RegistryObject<SoundEvent> FORMA_SUBIR = som("forma.subir");
+    public static final RegistryObject<SoundEvent> FORMA_DESCER = som("forma.descer");
+    public static final RegistryObject<SoundEvent> FORMA_CARGA = som("forma.carga");
+    public static final RegistryObject<SoundEvent> FORMA_PODER = som("forma.poder");
+    public static final RegistryObject<SoundEvent> FORMA_EXPLOSAO = som("forma.explosao");
+    public static final RegistryObject<SoundEvent> FORMA_RAIO = som("forma.raio");
+    public static final RegistryObject<SoundEvent> FORMA_AURA = som("forma.aura");
+    public static final RegistryObject<SoundEvent> RACA_BRADO = som("raca.brado");
+    public static final RegistryObject<SoundEvent> RACA_TAIYOKEN = som("raca.taiyoken");
+    public static final RegistryObject<SoundEvent> RACA_REGENERAR = som("raca.regenerar");
+    public static final RegistryObject<SoundEvent> RACA_PSIQUICO = som("raca.psiquico");
+    public static final RegistryObject<SoundEvent> RACA_ABSORVER = som("raca.absorver");
+    public static final RegistryObject<SoundEvent> KI_FINAL_FLASH_CARGA = som("ki.final_flash_carga");
+    public static final RegistryObject<SoundEvent> KI_FINAL_FLASH = som("ki.final_flash");
+    public static final RegistryObject<SoundEvent> KI_MASENKO_CARGA = som("ki.masenko_carga");
+    public static final RegistryObject<SoundEvent> KI_MASENKO = som("ki.masenko");
+    public static final RegistryObject<SoundEvent> KI_SUPERNOVA_CARGA = som("ki.supernova_carga");
+    public static final RegistryObject<SoundEvent> KI_SUPERNOVA = som("ki.supernova");
+    public static final RegistryObject<SoundEvent> KI_RAIO_MORTE = som("ki.raio_morte");
+    public static final RegistryObject<SoundEvent> KI_GRANADA = som("ki.granada");
+    public static final RegistryObject<SoundEvent> MUSICA_BATALHA = som("musica.batalha");
+
+    /** Toca na posicao da entidade, para todos em volta (use so no servidor). */
+    public static void tocar(net.minecraft.entity.Entity e, SoundEvent s, float volume) {
+        e.world.playSound(null, e.getPosX(), e.getPosY(), e.getPosZ(), s, net.minecraft.util.SoundCategory.PLAYERS, volume, 0.95f + e.world.rand.nextFloat() * 0.1f);
+    }
+
     private static RegistryObject<SoundEvent> som(String nome) {
         return SONS.register(nome, () -> new SoundEvent(new ResourceLocation(DragonBlockC.MODID, nome)));
     }

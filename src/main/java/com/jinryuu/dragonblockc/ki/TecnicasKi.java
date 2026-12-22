@@ -34,8 +34,14 @@ public class TecnicasKi {
         int ticks;
         int tiros;
         Preparo(Tecnica t, double dano) {
-            tecnica = t; this.dano = dano; ticks = t.preparo; tiros = t == Tecnica.CHUVA ? Tecnica.TIROS_CHUVA : 1;
+            tecnica = t; this.dano = dano; ticks = t.preparo; tiros = t.rajada() ? Tecnica.TIROS_CHUVA : 1;
         }
+    }
+
+    /** Numero da tecnica em preparo, ou -1. */
+    public static int preparando(net.minecraft.entity.player.PlayerEntity p) {
+        Preparo pr = PREPAROS.get(p.getUniqueID());
+        return pr == null ? -1 : pr.tecnica.ordinal();
     }
 
     /** Cor de ki do jogador: a escolhida no desejo/criacao, ou azul-claro. */
@@ -48,11 +54,11 @@ public class TecnicasKi {
         Tecnica[] todas = Tecnica.values();
         long pontos = CoreDados.totalPontos(p);
         int i = CoreDados.tecnica(p);
-        do { i = (i + 1) % todas.length; } while (todas[i].pontos > pontos); // RAJADA exige 0: sempre termina
+        do { i = (i + 1) % todas.length; } while (todas[i].pontos > pontos || !todas[i].serve(CoreDados.raca(p))); // RAJADA exige 0: sempre termina
         CoreDados.setTecnica(p, i);
         p.sendStatusMessage(new TranslationTextComponent("dragonblockc.tecnica." + todas[i].id), true);
         for (Tecnica t : todas) {
-            if (t.pontos > pontos) { // mostra a proxima a liberar quando a lista da a volta
+            if (t.pontos > pontos && t.serve(CoreDados.raca(p))) { // mostra a proxima a liberar quando a lista da a volta
                 if (i == 0) p.sendStatusMessage(texto("dragonblockc.tecnica." + todas[i].id, " (próxima técnica: " + t.pontos + " pontos de atributo)"), true);
                 break;
             }
@@ -66,16 +72,18 @@ public class TecnicasKi {
     public static void disparar(ServerPlayerEntity p) {
         if (PREPAROS.containsKey(p.getUniqueID()) || !p.isAlive() || p.isSpectator()) return;
         Tecnica t = Tecnica.porOrdinal(CoreDados.tecnica(p));
-        if (t.pontos > CoreDados.totalPontos(p)) { t = Tecnica.RAJADA; CoreDados.setTecnica(p, 0); }
+        if (t.pontos > CoreDados.totalPontos(p) || !t.serve(CoreDados.raca(p))) { t = Tecnica.RAJADA; CoreDados.setTecnica(p, 0); }
         int lib = CoreDados.lib(p);
         double custo = (10 + CoreRegras.kiMax(p) * t.custo) * lib / 100.0;
         custo *= 100.0 / (100.0 + Math.max(0, CoreRegras.efetivo(p, CoreRegras.MEN) - 5)); // mente alta gasta menos
+        custo *= com.jinryuu.dragonblockc.core.Racas.fatorCustoKi(p);
         long gasto = Math.max(1, (long) custo), ki = CoreDados.ki(p);
         if (ki < gasto) { p.sendStatusMessage(new StringTextComponent("Ki insuficiente!"), true); return; }
         CoreDados.setKi(p, ki - gasto);
         double dano = (4 + CoreRegras.efetivo(p, CoreRegras.ESP) * 0.4 * lib / 100.0) * t.dano;
         PREPAROS.put(p.getUniqueID(), new Preparo(t, dano));
         if (t.somCarga() != null) som(p, t.somCarga());
+        com.jinryuu.dragonblockc.rede.Rede.enviarVisual(p);
     }
 
     private static void som(ServerPlayerEntity p, SoundEvent s) {
@@ -103,18 +111,18 @@ public class TecnicasKi {
         KiEntity k = ModEntidades.KI.get().create(p.world);
         if (k != null) {
             Vec3d dir = p.getLookVec();
-            if (t == Tecnica.CHUVA) dir = dir.add(p.getRNG().nextGaussian() * 0.06, p.getRNG().nextGaussian() * 0.06, p.getRNG().nextGaussian() * 0.06);
+            if (t.rajada()) dir = dir.add(p.getRNG().nextGaussian() * 0.06, p.getRNG().nextGaussian() * 0.06, p.getRNG().nextGaussian() * 0.06);
             k.preparar(p, t, t.cor >= 0 ? t.cor : corKi(p), pr.dano, saida(p, t), dir);
             p.world.addEntity(k);
         }
-        if (t != Tecnica.CHUVA || pr.tiros == Tecnica.TIROS_CHUVA) som(p, t.somDisparo());
-        if (--pr.tiros <= 0) PREPAROS.remove(p.getUniqueID());
+        if (!t.rajada() || pr.tiros == Tecnica.TIROS_CHUVA) som(p, t.somDisparo());
+        if (--pr.tiros <= 0) { PREPAROS.remove(p.getUniqueID()); com.jinryuu.dragonblockc.rede.Rede.enviarVisual(p); }
         else pr.ticks = 1;
     }
 
     /** A Genki Dama se forma acima da cabeca; o resto sai da frente do peito. */
     private static Vec3d saida(ServerPlayerEntity p, Tecnica t) {
-        if (t == Tecnica.GENKI) return new Vec3d(p.getPosX(), p.getPosY() + 2.2 + t.raio, p.getPosZ());
+        if (t == Tecnica.GENKI || t == Tecnica.SUPERNOVA || t == Tecnica.BOLA_VINGANCA) return new Vec3d(p.getPosX(), p.getPosY() + 2.2 + t.raio, p.getPosZ());
         return p.getEyePosition(1.0f).add(0, -0.3, 0).add(p.getLookVec().scale(0.8));
     }
 

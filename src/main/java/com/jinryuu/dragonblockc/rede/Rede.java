@@ -9,7 +9,7 @@ import net.minecraftforge.fml.network.PacketDistributor;
 import net.minecraftforge.fml.network.simple.SimpleChannel;
 
 public class Rede {
-    private static final String PROTOCOLO = "3";
+    private static final String PROTOCOLO = "4";
     public static final SimpleChannel CANAL = NetworkRegistry.newSimpleChannel(
             new ResourceLocation(DragonBlockC.MODID, "principal"), () -> PROTOCOLO, PROTOCOLO::equals, PROTOCOLO::equals);
 
@@ -21,6 +21,10 @@ public class Rede {
         CANAL.registerMessage(id++, PacoteDesejo.class, PacoteDesejo::codificar, PacoteDesejo::decodificar, PacoteDesejo::tratar);
         CANAL.registerMessage(id++, PacoteVisual.class, PacoteVisual::codificar, PacoteVisual::decodificar, PacoteVisual::tratar);
         CANAL.registerMessage(id++, PacotePersonagem.class, PacotePersonagem::codificar, PacotePersonagem::decodificar, PacotePersonagem::tratar);
+        CANAL.registerMessage(id++, PacoteMovimento.class, PacoteMovimento::codificar, PacoteMovimento::decodificar, PacoteMovimento::tratar);
+        CANAL.registerMessage(id++, PacoteEfeito.class, PacoteEfeito::codificar, PacoteEfeito::decodificar, PacoteEfeito::tratar);
+        CANAL.registerMessage(id++, PacoteTexto.class, PacoteTexto::codificar, PacoteTexto::decodificar, PacoteTexto::tratar);
+        CANAL.registerMessage(id++, PacoteSaga.class, PacoteSaga::codificar, PacoteSaga::decodificar, PacoteSaga::tratar);
     }
 
     /** Aparencia de p para ele mesmo e para todos que o enxergam. */

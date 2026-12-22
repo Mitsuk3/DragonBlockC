@@ -33,8 +33,8 @@ import javax.annotation.Nullable;
 public class LutadorEntity extends CreatureEntity {
     private static final DataParameter<String> SKIN = EntityDataManager.createKey(LutadorEntity.class, DataSerializers.STRING);
     private static final String[] NAMEKS = {"namek01", "namek02", "namek03", "namek04"};
-    private static final String[] SOLDADOS = {"shisami", "tagoma", "sorbet", "cheelai1", "lemo", "berryblue"};
-    private boolean hostil;
+    private static final String[] SOLDADOS = {"soldier1", "soldier2", "soldier3", "cui", "shisami", "tagoma"};
+    protected boolean hostil;
 
     public LutadorEntity(EntityType<? extends LutadorEntity> tipo, World mundo) {
         super(tipo, mundo);
@@ -70,6 +70,28 @@ public class LutadorEntity extends CreatureEntity {
             if (nome != null) setCustomName(new StringTextComponent(nome));
         }
         return super.onInitialSpawn(mundo, dificuldade, motivo, dados, nbt);
+    }
+
+    /** Moradores conversam; o Patriarca desperta o potencial de cada jogador uma vez. */
+    @Override
+    public boolean processInteract(PlayerEntity jogador, net.minecraft.util.Hand mao) {
+        if (mao != net.minecraft.util.Hand.MAIN_HAND || hostil || getAttackTarget() != null) return super.processInteract(jogador, mao);
+        if (jogador instanceof net.minecraft.entity.player.ServerPlayerEntity) {
+            net.minecraft.entity.player.ServerPlayerEntity p = (net.minecraft.entity.player.ServerPlayerEntity) jogador;
+            getLookController().setLookPositionWithEntity(p, 30, 30);
+            com.jinryuu.dragonblockc.saga.Conversas.falar(this, p);
+        }
+        return true;
+    }
+
+    public LutadorEntity comoMorador() { hostil = false; enablePersistence(); return this; }
+    public LutadorEntity comoInimigo() { hostil = true; return this; }
+
+    /** Skin e nome de uma vez. */
+    public void vestir(String id) {
+        setSkin(id);
+        String nome = Npcs.nomes().get(id);
+        if (nome != null) setCustomName(new StringTextComponent(nome));
     }
 
     @Override

@@ -61,6 +61,13 @@ public class ModNamek {
     public static final RegistryObject<Biome> BIOMA = BIOMAS.register("namek", NamekBiome::new);
     private static final RegistryObject<Feature<NoFeatureConfig>> AJISA = ESTRUTURAS.register("ajisa", () -> new AjisaFeature(NoFeatureConfig::deserialize));
 
+    private static final List<RegistryObject<Feature<NoFeatureConfig>>> CONSTRUCOES = new ArrayList<>();
+    static {
+        for (ConstrucaoFeature.Tipo t : ConstrucaoFeature.Tipo.values()) {
+            CONSTRUCOES.add(ESTRUTURAS.register(t.name().toLowerCase(java.util.Locale.ROOT), () -> new ConstrucaoFeature(t, NoFeatureConfig::deserialize)));
+        }
+    }
+
     private static final Set<UUID> VIAGENS = new LinkedHashSet<>();
 
     public static void registrar(IEventBus bus) {
@@ -76,6 +83,10 @@ public class ModNamek {
         DefaultBiomeFeatures.addOres(b);
         b.addFeature(GenerationStage.Decoration.VEGETAL_DECORATION, AJISA.get().withConfiguration(IFeatureConfig.NO_FEATURE_CONFIG)
                 .withPlacement(Placement.COUNT_HEIGHTMAP.configure(new FrequencyConfig(2))));
+        for (RegistryObject<Feature<NoFeatureConfig>> f : CONSTRUCOES) {
+            b.addFeature(GenerationStage.Decoration.SURFACE_STRUCTURES, f.get().withConfiguration(IFeatureConfig.NO_FEATURE_CONFIG)
+                    .withPlacement(Placement.COUNT_HEIGHTMAP.configure(new FrequencyConfig(1))));
+        }
         // No original sao 10 veios de Warenai por chunk; 4 ja vem de GeracaoMinerios, que cobre todos os biomas.
         b.addFeature(GenerationStage.Decoration.UNDERGROUND_ORES, Feature.ORE.withConfiguration(new OreFeatureConfig(
                 OreFeatureConfig.FillerBlockType.NATURAL_STONE, ModBlocks.WARENAI_ORE.get().getDefaultState(), 5))

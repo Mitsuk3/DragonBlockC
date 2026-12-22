@@ -72,6 +72,37 @@ public class CoreDados {
         if (v.corAura >= 0) setCorAura(p, v.corAura);
     }
 
+    private static CompoundNBT grupo(PlayerEntity p, String nome) {
+        CompoundNBT d = dados(p);
+        if (!d.contains(nome)) d.put(nome, new CompoundNBT());
+        return d.getCompound(nome);
+    }
+
+    /** A primeira vez em cada forma tem cena propria. */
+    public static boolean jaUsou(PlayerEntity p, Forma f) { return grupo(p, "vistas").getBoolean(f.id); }
+    public static void marcarUsada(PlayerEntity p, Forma f) { grupo(p, "vistas").putBoolean(f.id, true); }
+
+    /** 0 a 100: usar a forma reduz o gasto de ki e, no fim, aumenta o poder. */
+    public static double maestria(PlayerEntity p, Forma f) { return f == null ? 0 : grupo(p, "maestria").getDouble(f.id); }
+    public static void somarMaestria(PlayerEntity p, Forma f, double v) {
+        grupo(p, "maestria").putDouble(f.id, Math.max(0, Math.min(100, maestria(p, f) + v)));
+    }
+
+    /** Vidas guardadas pelo desejo de reviver. */
+    public static int vidasExtras(PlayerEntity p) { return dados(p).getInt("vidas"); }
+    public static void setVidasExtras(PlayerEntity p, int n) { dados(p).putInt("vidas", Math.max(0, n)); }
+
+    /** Progresso da saga (ver o pacote saga). */
+    public static CompoundNBT saga(PlayerEntity p) { return grupo(p, "saga"); }
+
+    /** Momento do mundo em que algo volta a ficar disponivel. */
+    public static boolean emRecarga(PlayerEntity p, String nome) { return restaRecarga(p, nome) > 0; }
+    public static long restaRecarga(PlayerEntity p, String nome) {
+        long resta = grupo(p, "recargas").getLong(nome) - p.world.getGameTime();
+        return Math.max(0, resta);
+    }
+    public static void iniciarRecarga(PlayerEntity p, String nome, long ticks) { grupo(p, "recargas").putLong(nome, p.world.getGameTime() + ticks); }
+
     public static long totalPontos(PlayerEntity p) {
         long s = 0;
         for (int i = 0; i < ATRIBUTOS.length; i++) s += attr(p, i);

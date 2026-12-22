@@ -129,6 +129,11 @@ public class TelaPersonagem extends Screen {
             fill(x, y, x + AMOSTRA, y + AMOSTRA, PALETA[i] == atual ? 0xFFFFFFFF : 0xFF000000);
             fill(x + 1, y + 1, x + AMOSTRA - 1, y + AMOSTRA - 1, 0xFF000000 | PALETA[i]);
         }
+        int ly = topo() + 172; // dons da raca, embaixo da previa
+        for (String l : font.listFormattedStringToWidth(I18n.format("dragonblockc.raca." + v.raca + ".desc"), 124)) {
+            font.drawStringWithShadow(l, esquerda() - 130, ly, 0xC0E0FF);
+            ly += 9;
+        }
         super.render(mx, my, parcial);
         int px = esquerda() - 65, py = topo() + 165;
         v.carregando = alvoCor == 3; // mostra a aura enquanto ela e pintada

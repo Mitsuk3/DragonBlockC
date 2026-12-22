@@ -1,6 +1,7 @@
 package com.jinryuu.dragonblockc.client;
 
 import com.jinryuu.dragonblockc.DragonBlockC;
+import com.jinryuu.dragonblockc.cena.Cenas;
 import com.jinryuu.dragonblockc.core.ClienteEstado;
 import com.jinryuu.dragonblockc.core.Forma;
 import com.jinryuu.dragonblockc.core.Raca;
@@ -29,7 +30,7 @@ public class CamadaPersonagem extends LayerRenderer<AbstractClientPlayerEntity, 
     private static final ResourceLocation BRANCO = tex("branco"), AURA = tex("aura");
     private static final ResourceLocation CABELO = tex("jogador/cabelo"), CABELO_SUPER = tex("jogador/cabelo_super");
     private static final Map<String, ResourceLocation> CACHE = new HashMap<>();
-    private static final int CHIFRE = 0x302838, CAUDA = 0x6B3A26, DOURADO = 0xFFD040;
+    private static final int CHIFRE = 0x302838, CAUDA = 0x6B3A26;
     private final ModeloPecas pecas = new ModeloPecas("jogador.txt", 64, 32);
     private final PlanoAura aura = new PlanoAura();
 
@@ -46,9 +47,15 @@ public class CamadaPersonagem extends LayerRenderer<AbstractClientPlayerEntity, 
         Raca raca = Raca.porIndice(v.raca);
         Forma forma = Forma.porOrdinal(v.forma);
         int camada = j.hurtTime > 0 || j.deathTime > 0 ? 3 << 16 : OverlayTexture.NO_OVERLAY; // linha 3 = vermelho de dano
-        boolean ssj = forma == Forma.SSJ || forma == Forma.SSJ2 || forma == Forma.SSJ3 || forma == Forma.SSJ_BLUE;
-        int corCabelo = ssj ? forma.cor : v.corCabelo;
-        int pele = forma == Forma.ARCO_DOURADA ? DOURADO : v.corPele;
+        Anim a = Anim.olhar(j.getUniqueID());
+        if (a != null && a.cena >= 0 && a.cenaTicks > 45 && a.cenaTicks < Cenas.EXPLODE) {
+            // Durante a cena a forma nova "pisca", cada vez mais rapido.
+            int ritmo = a.cenaTicks < 75 ? 14 : a.cenaTicks < 95 ? 8 : 4;
+            if (a.cenaTicks % ritmo < Math.max(2, ritmo / 3)) forma = Forma.porOrdinal(a.cena);
+        }
+        boolean ssj = forma != null && forma.corCabelo() >= 0; // cabelo arrepiado
+        int corCabelo = ssj ? forma.corCabelo() : v.corCabelo;
+        int pele = forma != null && forma.corPele() >= 0 ? forma.corPele() : v.corPele;
 
         if (v.corpo) corpo(pilha, buffer, luz, camada, v, raca, forma, pele, ssj, corCabelo);
 
@@ -62,7 +69,7 @@ public class CamadaPersonagem extends LayerRenderer<AbstractClientPlayerEntity, 
         cauda(pilha, buffer, luz, camada, v, raca, pele, ssj, corCabelo, idade, forcaPasso);
         pilha.pop();
 
-        if (v.carregando || forma != null) aura(pilha, buffer, forma != null ? forma.cor : v.corAura >= 0 ? v.corAura : 0x80C8FF, idade, v.carregando);
+        if (v.carregando || forma != null || a != null && a.cena >= 0) aura(pilha, buffer, forma != null ? forma.cor : v.corAura >= 0 ? v.corAura : 0x80C8FF, idade, v.carregando || a != null && a.cena >= 0);
     }
 
     private void corpo(MatrixStack pilha, IRenderTypeBuffer buffer, int luz, int camada, Visual v, Raca raca, Forma forma, int pele, boolean ssj, int corCabelo) {
@@ -80,7 +87,7 @@ public class CamadaPersonagem extends LayerRenderer<AbstractClientPlayerEntity, 
                 rosto = "majin";
                 break;
             case ARCOSIANO:
-                int f = forma == Forma.ARCO_FINAL || forma == Forma.ARCO_DOURADA ? 1 : forma == Forma.ARCO_3 ? 2 : 0;
+                int f = forma == Forma.ARCO_FINAL || forma == Forma.ARCO_100 || forma == Forma.ARCO_DOURADA || forma == Forma.ARCO_NEGRA ? 1 : forma == Forma.ARCO_3 ? 2 : 0;
                 pintar(pilha, buffer, luz, camada, "arco" + f + "_0", pele);
                 if (f == 0) pintar(pilha, buffer, luz, camada, "arco0_1", 0xE88A8A);
                 pintar(pilha, buffer, luz, camada, "arco" + f + "_2", v.corCabelo);
@@ -93,7 +100,7 @@ public class CamadaPersonagem extends LayerRenderer<AbstractClientPlayerEntity, 
                 rosto = "humano";
         }
         rosto = "rosto_" + rosto + "_" + v.rosto + "_";
-        int olhos = ssj ? (forma == Forma.SSJ_BLUE ? 0x30A0FF : 0x30D0B0) : v.corOlhos;
+        int olhos = forma != null && forma.corOlhos() >= 0 ? forma.corOlhos() : v.corOlhos;
         pintar(pilha, buffer, luz, camada, rosto + "branco", 0xFFFFFF);
         pintar(pilha, buffer, luz, camada, rosto + "iris", olhos);
         if (Visual.temCabelo(v.raca)) pintar(pilha, buffer, luz, camada, rosto + "sobrancelha", corCabelo);
@@ -114,7 +121,7 @@ public class CamadaPersonagem extends LayerRenderer<AbstractClientPlayerEntity, 
         if (!j.getItemStackFromSlot(EquipmentSlotType.HEAD).isEmpty()) return; // nao atravessa capacetes
         if (Visual.temCabelo(v.raca)) {
             if (v.cabelo <= 0) return;
-            String estado = forma == Forma.SSJ || forma == Forma.SSJ_BLUE ? "B" : forma == Forma.SSJ2 ? "C" : forma == Forma.SSJ3 ? "D" : "A";
+            String estado = forma == Forma.SSJ || forma == Forma.SSJ_BLUE || forma == Forma.DIVINO_HUMANO ? "B" : forma == Forma.SSJ2 || forma == Forma.FERA ? "C" : forma == Forma.SSJ3 ? "D" : "A";
             IVertexBuilder b = buffer.getBuffer(RenderType.getEntityCutoutNoCull(ssj ? CABELO_SUPER : CABELO));
             pecas.desenhar(estado + v.cabelo, pilha, b, luz, camada, corCabelo);
             return;

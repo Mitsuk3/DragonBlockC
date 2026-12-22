@@ -80,6 +80,8 @@ public class DragaoEntity extends CreatureEntity {
         info.setThundering(true);
         mundo.addLightningBolt(new LightningBoltEntity(mundo, x, y, z, true)); // so efeito, sem fogo nem dano
         d.som(ModSons.DRAGAO_INVOCAR.get());
+        com.jinryuu.dragonblockc.rede.PacoteEfeito.tremor(d, x, y, z, 96, 2.5f, 70);
+        com.jinryuu.dragonblockc.rede.PacoteTexto.titulo(jogador, porunga ? "dragonblockc.npc.porunga" : "dragonblockc.npc.shenron", "dragonblockc.dragao.surge");
         jogador.sendMessage(new StringTextComponent(d.nome() + ": Diga o seu desejo. " + (porunga ? "Concederei três." : "Concederei apenas um.")
                 + " (clique em mim com o botão direito)"));
     }
@@ -121,6 +123,14 @@ public class DragaoEntity extends CreatureEntity {
         if (desejo == null || !podePedir(j) || !desejo.disponivel(ehPorunga()) || getDistanceSq(j) > 64 * 64) return;
         if (desejo == Desejo.COR_AURA) {
             CoreDados.setCorAura(j, cor);
+        } else if (desejo == Desejo.REVIVER) {
+            CoreDados.setVidasExtras(j, CoreDados.vidasExtras(j) + 1);
+        } else if (desejo == Desejo.CORES) {
+            for (String c : new String[]{"corPele", "corCabelo", "corOlhos", "corAura"}) CoreDados.dados(j).remove(c);
+            Rede.enviarVisual(j);
+        } else if (desejo == Desejo.PODER) {
+            CoreDados.setTp(j, CoreDados.tp(j) + Math.max(500, CoreDados.totalPontos(j) * CoreDados.totalPontos(j) / 48));
+            Rede.sincronizar(j);
         } else {
             ItemStack premio = desejo.criarItem();
             ItemHandlerHelper.giveItemToPlayer(j, premio);

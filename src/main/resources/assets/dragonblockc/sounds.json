@@ -100,5 +100,154 @@
     "sounds": [
       "dragonblockc:ki/expl"
     ]
+  },
+  "mov.dash": {
+    "sounds": [
+      "dragonblockc:mov/dash1",
+      "dragonblockc:mov/dash2",
+      "dragonblockc:mov/dash3"
+    ]
+  },
+  "mov.teleporte": {
+    "sounds": [
+      "dragonblockc:mov/teleporte"
+    ]
+  },
+  "mov.voo": {
+    "sounds": [
+      "dragonblockc:mov/voo"
+    ]
+  },
+  "mov.mira": {
+    "sounds": [
+      "dragonblockc:mov/mira"
+    ]
+  },
+  "mov.bloqueio": {
+    "sounds": [
+      "dragonblockc:mov/bloqueio1",
+      "dragonblockc:mov/bloqueio2"
+    ]
+  },
+  "luta.soco": {
+    "sounds": [
+      "dragonblockc:luta/soco1",
+      "dragonblockc:luta/soco2",
+      "dragonblockc:luta/soco3"
+    ]
+  },
+  "luta.finalizador": {
+    "sounds": [
+      "dragonblockc:luta/finalizador1",
+      "dragonblockc:luta/finalizador2"
+    ]
+  },
+  "forma.subir": {
+    "sounds": [
+      "dragonblockc:forma/subir"
+    ]
+  },
+  "forma.descer": {
+    "sounds": [
+      "dragonblockc:forma/descer"
+    ]
+  },
+  "forma.carga": {
+    "sounds": [
+      "dragonblockc:forma/carga"
+    ]
+  },
+  "forma.poder": {
+    "sounds": [
+      "dragonblockc:forma/poder"
+    ]
+  },
+  "forma.explosao": {
+    "sounds": [
+      "dragonblockc:forma/explosao"
+    ]
+  },
+  "forma.raio": {
+    "sounds": [
+      "dragonblockc:forma/raio"
+    ]
+  },
+  "forma.aura": {
+    "sounds": [
+      "dragonblockc:forma/aura"
+    ]
+  },
+  "raca.brado": {
+    "sounds": [
+      "dragonblockc:raca/brado"
+    ]
+  },
+  "raca.taiyoken": {
+    "sounds": [
+      "dragonblockc:raca/taiyoken"
+    ]
+  },
+  "raca.regenerar": {
+    "sounds": [
+      "dragonblockc:raca/regenerar"
+    ]
+  },
+  "raca.psiquico": {
+    "sounds": [
+      "dragonblockc:raca/psiquico"
+    ]
+  },
+  "raca.absorver": {
+    "sounds": [
+      "dragonblockc:raca/absorver"
+    ]
+  },
+  "ki.final_flash_carga": {
+    "sounds": [
+      "dragonblockc:ki/final_flash_carga"
+    ]
+  },
+  "ki.final_flash": {
+    "sounds": [
+      "dragonblockc:ki/final_flash"
+    ]
+  },
+  "ki.masenko_carga": {
+    "sounds": [
+      "dragonblockc:ki/masenko_carga"
+    ]
+  },
+  "ki.masenko": {
+    "sounds": [
+      "dragonblockc:ki/masenko"
+    ]
+  },
+  "ki.supernova_carga": {
+    "sounds": [
+      "dragonblockc:ki/supernova_carga"
+    ]
+  },
+  "ki.supernova": {
+    "sounds": [
+      "dragonblockc:ki/supernova"
+    ]
+  },
+  "ki.raio_morte": {
+    "sounds": [
+      "dragonblockc:ki/raio_morte"
+    ]
+  },
+  "ki.granada": {
+    "sounds": [
+      "dragonblockc:ki/granada"
+    ]
+  },
+  "musica.batalha": {
+    "sounds": [
+      {
+        "name": "dragonblockc:musica/batalha",
+        "stream": true
+      }
+    ]
   }
 }

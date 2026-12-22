@@ -10,7 +10,7 @@ import java.util.function.Supplier;
 
 /** Cliente -> servidor: acoes das teclas (carregar ki, liberacao de poder, disparar). */
 public class PacoteAcao {
-    public static final int CARREGAR_ON = 0, CARREGAR_OFF = 1, LIB_MAIS = 2, LIB_MENOS = 3, DISPARAR = 4, FORMA_SUBIR = 5, FORMA_DESCER = 6, TECNICA = 7;
+    public static final int CARREGAR_ON = 0, CARREGAR_OFF = 1, LIB_MAIS = 2, LIB_MENOS = 3, DISPARAR = 4, FORMA_SUBIR = 5, FORMA_DESCER = 6, TECNICA = 7, RACIAL = 8, PULAR_CENA = 9;
     private final int acao;
 
     public PacoteAcao(int acao) { this.acao = acao; }
@@ -21,7 +21,8 @@ public class PacoteAcao {
     public static void tratar(PacoteAcao p, Supplier<NetworkEvent.Context> ctx) {
         ctx.get().enqueueWork(() -> {
             ServerPlayerEntity j = ctx.get().getSender();
-            if (j == null) return;
+            if (j == null || p.acao != CARREGAR_OFF && (!j.isAlive() || j.isSpectator())) return;
+            if (p.acao != PULAR_CENA && p.acao != CARREGAR_OFF && com.jinryuu.dragonblockc.cena.Cenas.emCena(j)) return;
             switch (p.acao) {
                 case CARREGAR_ON: CoreRegras.CARREGANDO.add(j.getUniqueID()); break;
                 case CARREGAR_OFF: CoreRegras.CARREGANDO.remove(j.getUniqueID()); break;
@@ -31,6 +32,8 @@ public class PacoteAcao {
                 case FORMA_SUBIR: CoreRegras.subirForma(j); break;
                 case FORMA_DESCER: CoreRegras.descerForma(j); break;
                 case TECNICA: TecnicasKi.proxima(j); break;
+                case RACIAL: com.jinryuu.dragonblockc.core.Racas.habilidade(j); break;
+                case PULAR_CENA: com.jinryuu.dragonblockc.cena.Cenas.pular(j); break;
                 default: break;
             }
             Rede.sincronizar(j);

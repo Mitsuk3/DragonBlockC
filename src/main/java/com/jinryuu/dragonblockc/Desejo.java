@@ -22,7 +22,13 @@ public enum Desejo {
     JANEMBA("janemba", () -> ModItems.JANEMBA_ESSENCE.get(), 5, true, true),
     CLAVA("clava", () -> ModItems.SMALL_CLUB.get(), 1, true, true),
     BASTAO("bastao", () -> ModItems.POWER_POLE.get(), 1, true, false),
-    LANCA("lanca", () -> ModItems.EVIL_SPEAR.get(), 1, false, true);
+    LANCA("lanca", () -> ModItems.EVIL_SPEAR.get(), 1, false, true),
+    /** Guarda uma vida: a proxima morte e desfeita na hora (o port ainda nao tem o Outro Mundo). */
+    REVIVER("reviver", null, 0, true, true),
+    /** Volta as cores originais do personagem (no mod antigo, so da forma final arcosiana). */
+    CORES("cores", null, 0, true, true),
+    /** 25% do que ja foi treinado, em TP. */
+    PODER("poder", null, 0, false, true);
 
     public final String id;
     public final int quantidade;

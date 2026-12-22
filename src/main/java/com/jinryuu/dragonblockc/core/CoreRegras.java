@@ -25,7 +25,10 @@ public class CoreRegras {
     }
 
     public static Forma forma(PlayerEntity p) { return Forma.porOrdinal(CoreDados.forma(p)); }
-    public static double formaMult(PlayerEntity p) { Forma f = forma(p); return f == null ? 1.0 : f.mult; }
+    public static double formaMult(PlayerEntity p) { Forma f = forma(p); return f == null ? 1.0 : f.mult * (CoreDados.maestria(p, f) >= 100 ? 1.1 : 1.0); }
+
+    /** Gasto de ki por segundo, em % do maximo, ja com a maestria. */
+    public static double consumo(PlayerEntity p, Forma f) { return f.consumo * (1 - 0.7 * CoreDados.maestria(p, f) / 100.0); }
 
     public static void subirForma(ServerPlayerEntity p) {
         java.util.List<Forma> lista = Forma.da(Raca.porIndice(CoreDados.raca(p)));
@@ -40,9 +43,20 @@ public class CoreRegras {
             return;
         }
         if (CoreDados.ki(p) < kiMax(p) * 0.2) { aviso(p, "Ki insuficiente para se transformar (mínimo 20%)."); return; }
-        CoreDados.setForma(p, prox.ordinal());
+        if (com.jinryuu.dragonblockc.cena.Cenas.emCena(p)) return;
+        if (!CoreDados.jaUsou(p, prox)) { com.jinryuu.dragonblockc.cena.Cenas.iniciar(p, prox); return; }
+        transformar(p, prox);
+    }
+
+    /** Muda de forma na hora, com rajada de ar, som e tremor. */
+    public static void transformar(ServerPlayerEntity p, Forma f) {
+        CoreDados.setForma(p, f.ordinal());
+        CoreDados.marcarUsada(p, f);
         aplicarVida(p);
-        p.sendStatusMessage(new net.minecraft.util.text.TranslationTextComponent("dragonblockc.forma." + prox.id), true);
+        com.jinryuu.dragonblockc.cena.Cenas.onda(p, f);
+        p.sendStatusMessage(new net.minecraft.util.text.TranslationTextComponent("dragonblockc.forma." + f.id), true);
+        com.jinryuu.dragonblockc.rede.Rede.enviarVisual(p);
+        com.jinryuu.dragonblockc.saga.SagaServidor.transformou(p, f);
     }
 
     public static void descerForma(ServerPlayerEntity p) {
@@ -53,6 +67,8 @@ public class CoreRegras {
         CoreDados.setForma(p, idx <= 0 ? -1 : lista.get(idx - 1).ordinal());
         aplicarVida(p);
         aviso(p, idx <= 0 ? "Forma base." : "Forma reduzida.");
+        com.jinryuu.dragonblockc.ModSons.tocar(p, com.jinryuu.dragonblockc.ModSons.FORMA_DESCER.get(), 1.0f);
+        com.jinryuu.dragonblockc.rede.Rede.enviarVisual(p);
     }
 
     private static void aviso(ServerPlayerEntity p, String texto) {
