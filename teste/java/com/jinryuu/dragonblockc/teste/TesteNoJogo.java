@@ -62,6 +62,6 @@ public class TesteNoJogo {
         Passo p = PASSOS.get(i);
         if (t++ < p.espera) return;
         t = 0; i++;
-        try { p.a.faz(); diz("ok " + p.nome); } catch (Throwable x) { diz("ERRO em " + p.nome + ": " + x); x.printStackTrace(); }
+        try { p.a.faz(); if (!p.nome.startsWith("espera")) diz("ok " + p.nome); } catch (Throwable x) { diz("ERRO em " + p.nome + ": " + x); x.printStackTrace(); }
     }
 }

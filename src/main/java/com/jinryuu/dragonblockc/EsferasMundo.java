@@ -75,7 +75,7 @@ public class EsferasMundo {
         boolean terra = mundo.getDimension().getType() == DimensionType.OVERWORLD;
         BlockPos centro = terra ? mundo.getSpawnPoint() : new BlockPos(jogador.getPosX(), 0, jogador.getPosZ());
         espalhar(mundo, centro, RAIO_PADRAO, tipo);
-        jogador.sendMessage(new StringTextComponent("As 7 Esferas do Dragão deste planeta foram espalhadas. Use o Radar do Dragão!"));
+        jogador.sendMessage(new net.minecraft.util.text.TranslationTextComponent("dragonblockc.esfera.espalhadas"));
     }
 
     /** A cada 5 s, desperta no maximo uma esfera de pedra cujo tempo acabou. */

@@ -17,7 +17,7 @@ import static com.jinryuu.dragonblockc.teste.TesteNoJogo.*;
 class Roteiro {
     static ServerPlayerEntity eu() { return sv().getPlayerList().getPlayers().get(0); }
     static void noServidor(Acao a) { sv().execute(() -> { try { a.faz(); } catch (Throwable x) { diz("ERRO servidor " + x); x.printStackTrace(); } }); }
-    static void tela(String n, Acao abre) { passo(6, "abre " + n, abre); passo(14, "foto " + n, () -> foto(n)); }
+    static void tela(String n, Acao abre) { passo(2, "fecha", () -> mc.displayGuiScreen(null)); passo(4, "abre " + n, abre); passo(14, "foto " + n, () -> foto(n)); }
     static void escala(int e) { mc.gameSettings.guiScale = e; mc.updateWindowSize(); }
     static void lugar(String id, String skin) {
         passo(5, "ir " + id, () -> noServidor(() -> {
@@ -28,9 +28,9 @@ class Roteiro {
             net.minecraft.world.server.ServerWorld w = sv().getWorld(namek ? ModNamek.tipo() : id.equals("zeno") ? ModMundos.tipoNulo() : DimensionType.OVERWORLD);
             eu().setGameType(GameType.CREATIVE); eu().abilities.isFlying = true; eu().sendPlayerAbilities();
             boolean alto = id.equals("kami") || id.equals("zeno");
-            eu().teleport(w, b.getX() - (alto ? 6 : 20), alto ? b.getY() + 3 : 100, b.getZ() - (alto ? 6 : 24), -40, alto ? 10 : 40);
+            eu().teleport(w, b.getX() - (id.equals("zeno") ? 0 : alto ? 6 : 20), alto ? b.getY() + 2 : 100, b.getZ() - (alto ? 6 : 24), -40, alto ? 10 : 40);
         }));
-        passo(120, "ver " + id, () -> { noServidor(() -> {
+        passo(200, "ver " + id, () -> { noServidor(() -> {
             BlockPos b = ComandosDbc.achar(sv(), id);
             int n = eu().world.getEntitiesWithinAABB(LutadorEntity.class, new AxisAlignedBB(b).grow(60, 90, 60), x -> skin.isEmpty() || x.getSkin().equals(skin)).size();
             diz((n > 0 ? "NPC ok " : "NPC FALTA ") + id + " " + skin + " " + n + " em " + b);
@@ -114,9 +114,9 @@ class Roteiro {
         // construcoes
         lugar("kami", "kami"); lugar("casa_kame", "master_roshi"); lugar("casa_goku", "goku"); lugar("arena_cell", ""); lugar("nave_babidi", "babidi"); lugar("vila_namek", "namek01"); lugar("casa_patriarca", "guru"); lugar("nave_freeza", ""); lugar("zeno", "zeno");
         // saga inteira
-        passo(10, "saga", () -> { mc.gameSettings.thirdPersonView = 0; noServidor(() -> { eu().setGameType(GameType.SURVIVAL); for (int k = 0; k < 5; k++) SagaServidor.pularPara(eu(), k, 0); CoreDados.dados(eu()).remove("premios"); TesteSaga.ativo = true; }); });
+        passo(10, "saga", () -> { mc.gameSettings.thirdPersonView = 0; noServidor(() -> { eu().setGameType(GameType.SURVIVAL); for (int k = 0; k < 5; k++) SagaServidor.pularPara(eu(), k, 0); CoreDados.dados(eu()).remove("premios"); TesteSaga.ativo = true; }); mc.gameSettings.renderDistanceChunks = 2; mc.gameSettings.framerateLimit = 10; mc.getMainWindow().setFramerateLimit(10); });
         passo(200, "luta", () -> foto("27_saga"));
-        passo(40, "espera saga", () -> { if (!TesteSaga.fim && ++voltas < 700) TesteNoJogo.i--; else diz("SAGA fim=" + TesteSaga.fim + " premios " + TecnicasKi.premios(eu())); });
+        passo(40, "espera saga", () -> { if (!TesteSaga.fim && ++voltas < 1500) TesteNoJogo.i--; else diz("SAGA fim=" + TesteSaga.fim + " premios " + TecnicasKi.premios(eu())); });
         passo(20, "saga final", () -> TesteTelas.pagina(7)); passo(20, "foto", () -> foto("28_saga_fim"));
     }
     static int voltas; static double vx;

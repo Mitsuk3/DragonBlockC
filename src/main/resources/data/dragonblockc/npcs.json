@@ -56,22 +56,22 @@
  },
  {
   "id":"beerus",
-  "nome":"Beerus",
+  "nome":"Bills",
   "modelo":"beerus"
  },
  {
   "id":"beerus_monaka",
-  "nome":"Beerus Monaka",
+  "nome":"Bills vestido de Monaka",
   "modelo":"beerusmonaka"
  },
  {
   "id":"beerus_monaka2",
-  "nome":"Beerus Monaka2",
+  "nome":"Bills vestido de Monaka",
   "modelo":"beerusmonaka2"
  },
  {
   "id":"beerus_monaka3",
-  "nome":"Beerus Monaka3",
+  "nome":"Bills vestido de Monaka",
   "modelo":"beerusmonaka3"
  },
  {
@@ -136,7 +136,7 @@
  },
  {
   "id":"colonel_silver",
-  "nome":"Colonel Silver",
+  "nome":"Coronel Silver",
   "modelo":"colonelsilver"
  },
  {
@@ -161,12 +161,12 @@
  },
  {
   "id":"evilmajinbuu",
-  "nome":"Majin Buu Maligno",
+  "nome":"Majin Boo Maligno",
   "modelo":"buuevil"
  },
  {
   "id":"fangs_the_vampire",
-  "nome":"Fangs The Vampire",
+  "nome":"Drácula",
   "modelo":"vampire"
  },
  {
@@ -231,7 +231,7 @@
  },
  {
   "id":"grandpa_gohan_masked",
-  "nome":"Grandpa Gohan Masked",
+  "nome":"Homem Mascarado",
   "modelo":"grandpagohan"
  },
  {
@@ -310,7 +310,7 @@
  },
  {
   "id":"kidmajinbuu",
-  "nome":"Kid Buu",
+  "nome":"Kid Boo",
   "modelo":"buukid"
  },
  {
@@ -360,7 +360,7 @@
  },
  {
   "id":"master_roshi",
-  "nome":"Master Roshi",
+  "nome":"Mestre Kame",
   "modelo":"masterroshi"
  },
  {
@@ -375,12 +375,12 @@
  },
  {
   "id":"mercenary_tao",
-  "nome":"Mercenary Tao",
+  "nome":"Tao Pai Pai",
   "modelo":"mercenarytao"
  },
  {
   "id":"mercenary_tao_cyborg_a",
-  "nome":"Mercenary Tao Cyborg A",
+  "nome":"Tao Pai Pai Ciborgue",
   "modelo":"mercenarytao2"
  },
  {
@@ -488,32 +488,32 @@
  },
  {
   "id":"redribbon_soldier",
-  "nome":"Redribbon Soldier",
+  "nome":"Soldado Red Ribbon",
   "modelo":"redribbonsoldiergunner"
  },
  {
   "id":"redribbon_soldier2",
-  "nome":"Redribbon Soldier2",
+  "nome":"Soldado Red Ribbon",
   "modelo":"redribbonsoldiergunner"
  },
  {
   "id":"redribbon_soldier3",
-  "nome":"Redribbon Soldier3",
+  "nome":"Soldado Red Ribbon",
   "modelo":"redribbonsoldierbazooka"
  },
  {
   "id":"redribbon_soldierb",
-  "nome":"Redribbon Soldierb",
+  "nome":"Soldado Red Ribbon",
   "modelo":"redribbonsoldiergunner"
  },
  {
   "id":"redribbon_soldierb2",
-  "nome":"Redribbon Soldierb2",
+  "nome":"Soldado Red Ribbon",
   "modelo":"redribbonsoldiergunner"
  },
  {
   "id":"redribbon_soldierb3",
-  "nome":"Redribbon Soldierb3",
+  "nome":"Soldado Red Ribbon",
   "modelo":"redribbonsoldierbazooka"
  },
  {
@@ -572,7 +572,7 @@
  },
  {
   "id":"spike_the_devil",
-  "nome":"Spike The Devil",
+  "nome":"Diabo Spike",
   "modelo":"devil"
  },
  {
@@ -582,22 +582,22 @@
  },
  {
   "id":"supermajinbuu",
-  "nome":"Super Buu",
+  "nome":"Super Boo",
   "modelo":"buusuper"
  },
  {
   "id":"supermajinbuu_buffed",
-  "nome":"Super Buu Musculoso",
+  "nome":"Super Boo Musculoso",
   "modelo":"buusuper_buffed"
  },
  {
   "id":"supermajinbuu_fusion",
-  "nome":"Supermajinbuu Fusion",
+  "nome":"Super Boo com Gotenks",
   "modelo":"buusuper_fusion"
  },
  {
   "id":"supermajinbuu_ultimate",
-  "nome":"Supermajinbuu Ultimate",
+  "nome":"Super Boo com Gohan",
   "modelo":"buusuper_ultimate"
  },
  {
@@ -617,7 +617,7 @@
  },
  {
   "id":"tien_shinhan3",
-  "nome":"Tien Shinhan3",
+  "nome":"Tenshinhan",
   "modelo":"tien"
  },
  {
@@ -672,12 +672,12 @@
  },
  {
   "id":"yamcha2",
-  "nome":"Yamcha2",
+  "nome":"Yamcha",
   "modelo":"yamcha2"
  },
  {
   "id":"yamcha3",
-  "nome":"Yamcha3",
+  "nome":"Yamcha",
   "modelo":"yamcha2"
  },
  {
@@ -697,7 +697,7 @@
  },
  {
   "id":"zamasu_fused2",
-  "nome":"Zamasu Fused2",
+  "nome":"Zamasu Fundido",
   "modelo":"zamasu_fused2"
  },
  {
@@ -882,7 +882,7 @@
  },
  {
   "id":"fatmajinbuu",
-  "nome":"Majin Buu",
+  "nome":"Majin Boo",
   "modelo":"buufat"
  },
  {
@@ -892,7 +892,7 @@
  },
  {
   "id":"kcold",
-  "nome":"King Cold",
+  "nome":"Rei Cold",
   "modelo":"raditz_2"
  },
  {
@@ -962,7 +962,7 @@
  },
  {
   "id":"supermajinbuu_piccolo",
-  "nome":"Supermajinbuu Piccolo",
+  "nome":"Super Boo com Piccolo",
   "modelo":"buusuper_piccolo"
  },
  {
@@ -972,7 +972,7 @@
  },
  {
   "id":"frost1",
-  "nome":"Frost1",
+  "nome":"Frost",
   "modelo":"raditz"
  },
  {
@@ -982,12 +982,12 @@
  },
  {
   "id":"frost3",
-  "nome":"Frost3",
+  "nome":"Frost, Forma de Ataque",
   "modelo":"raditz_1.25"
  },
  {
   "id":"frost5",
-  "nome":"Frost5",
+  "nome":"Frost, Forma Final",
   "modelo":"fr4"
  },
  {
@@ -1012,12 +1012,12 @@
  },
  {
   "id":"vegetacopy",
-  "nome":"Vegetacopy",
+  "nome":"Cópia de Vegeta",
   "modelo":"dbczed"
  },
  {
   "id":"vegetacopyblue",
-  "nome":"Vegetacopyblue",
+  "nome":"Cópia de Vegeta Blue",
   "modelo":"dbczed"
  },
  {
@@ -1027,12 +1027,12 @@
  },
  {
   "id":"cabbassj",
-  "nome":"Cabbassj",
+  "nome":"Cabba Super Saiyajin",
   "modelo":"cabba"
  },
  {
   "id":"zamasu_fused",
-  "nome":"Zamasu Fused",
+  "nome":"Zamasu Fundido",
   "modelo":"zamasu_fused"
  },
  {
@@ -1137,7 +1137,7 @@
  },
  {
   "id":"jiren_full_power",
-  "nome":"Jiren Full Power",
+  "nome":"Jiren, Poder Total",
   "modelo":"jiren_full_power"
  },
  {
@@ -1167,7 +1167,7 @@
  },
  {
   "id":"ganos_true_form",
-  "nome":"Ganos True Form",
+  "nome":"Ganos, Forma Verdadeira",
   "modelo":"ganos2"
  },
  {
@@ -1252,22 +1252,22 @@
  },
  {
   "id":"dbsbroly4",
-  "nome":"Dbsbroly4",
+  "nome":"Broly",
   "modelo":"dbsbrolynormal"
  },
  {
   "id":"dbsbrolybuff",
-  "nome":"Dbsbrolybuff",
+  "nome":"Broly Enfurecido",
   "modelo":"dbsbrolybuff"
  },
  {
   "id":"dbsbrolybuffssj",
-  "nome":"Dbsbrolybuffssj",
+  "nome":"Broly Super Saiyajin",
   "modelo":"dbsbrolybuff"
  },
  {
   "id":"dbsbrolylegendary",
-  "nome":"Dbsbrolylegendary",
+  "nome":"Broly Lendário",
   "modelo":"dbsbrolylegendary"
  },
  {
@@ -1282,7 +1282,7 @@
  },
  {
   "id":"bandages_the_ummy",
-  "nome":"Bandages The ,Ummy",
+  "nome":"Múmia",
   "modelo":"mummy"
  },
  {
@@ -1297,12 +1297,12 @@
  },
  {
   "id":"king_piccolo_old",
-  "nome":"King Piccolo Old",
+  "nome":"Rei Piccolo",
   "modelo":"kingpiccolo"
  },
  {
   "id":"king_piccolo_young",
-  "nome":"King Piccolo Young",
+  "nome":"Rei Piccolo Jovem",
   "modelo":"kingpiccolo2"
  },
  {
@@ -1327,22 +1327,22 @@
  },
  {
   "id":"mai_mecha",
-  "nome":"Mai Mecha",
+  "nome":"Robô da Mai",
   "modelo":"maimecha"
  },
  {
   "id":"pilaf_mecha",
-  "nome":"Pilaf Mecha",
+  "nome":"Robô do Pilaf",
   "modelo":"pilafmecha"
  },
  {
   "id":"shu_mecha",
-  "nome":"Shu Mecha",
+  "nome":"Robô do Shu",
   "modelo":"shumecha"
  },
  {
   "id":"pilaf_combined_mecha",
-  "nome":"Pilaf Combined Mecha",
+  "nome":"Robô Combinado do Pilaf",
   "modelo":"pilafmechacombined"
  },
  {
@@ -1357,7 +1357,7 @@
  },
  {
   "id":"jackie_chun_max_power",
-  "nome":"Jackie Chun Max Power",
+  "nome":"Jackie Chun, Poder Total",
   "modelo":"jackiechun2"
  },
  {
@@ -1367,7 +1367,7 @@
  },
  {
   "id":"android_8",
-  "nome":"Android 8",
+  "nome":"Androide 8",
   "modelo":"android8"
  },
  {
@@ -1377,7 +1377,7 @@
  },
  {
   "id":"major_metallitron",
-  "nome":"Major Metallitron",
+  "nome":"Sargento Metallic",
   "modelo":"majormetallitron"
  },
  {
@@ -1397,7 +1397,7 @@
  },
  {
   "id":"officer_black_mecha",
-  "nome":"Officer Black Mecha",
+  "nome":"Robô do Oficial Black",
   "modelo":"officerblack2"
  },
  {

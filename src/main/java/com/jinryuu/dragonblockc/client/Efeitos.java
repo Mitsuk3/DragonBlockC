@@ -297,6 +297,8 @@ public class Efeitos {
         Texto d = FALAS.peek();
         if (d != null) {
             String nome = I18n.format(d.cima), texto = I18n.format(d.baixo);
+            int corte = d.baixo.startsWith("dbc.") ? texto.indexOf(": ") : -1; // no original o nome vem dentro da fala
+            if (corte > 0 && corte < 28) { nome = texto.substring(0, corte); texto = texto.substring(corte + 2); }
             texto = texto.substring(0, Math.min(texto.length(), d.idade * 2)); // letra por letra
             int w = Math.min(300, larg - 40), x = (larg - w) / 2;
             List<String> linhas = f.listFormattedStringToWidth(texto, w - 16);

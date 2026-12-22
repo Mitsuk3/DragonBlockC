@@ -64,7 +64,7 @@ public class ComandosDbc {
         String id = StringArgumentType.getString(c, "nome");
         String nome = Npcs.nomes().get(id);
         if (nome == null) {
-            c.getSource().sendFeedback(new StringTextComponent("NPC desconhecido. Use /dbc npc listar."), false);
+            c.getSource().sendFeedback(new TranslationTextComponent("dragonblockc.npc_desconhecido"), false);
             return 0;
         }
         ServerWorld mundo = c.getSource().getWorld();

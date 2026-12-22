@@ -148,8 +148,13 @@ class TelaAcoes extends Screen {
     }
 
     private void texto(String s, int x, int y, int cor) {
-        s = font.trimStringToWidth(s, W - 6);
-        font.drawString(s, x + (W - font.getStringWidth(s)) / 2f, y, cor);
+        float q = Math.max(0.55f, Math.min(1, (W - 6f) / Math.max(1, font.getStringWidth(s))));
+        s = font.trimStringToWidth(s, (int) ((W - 4) / q));
+        com.mojang.blaze3d.systems.RenderSystem.pushMatrix();
+        com.mojang.blaze3d.systems.RenderSystem.translatef(x + (W - font.getStringWidth(s) * q) / 2f, y + (1 - q) * 4, 0);
+        com.mojang.blaze3d.systems.RenderSystem.scalef(q, q, 1);
+        font.drawString(s, 0, 0, cor);
+        com.mojang.blaze3d.systems.RenderSystem.popMatrix();
     }
 
     /** 0 a 31 icons4 (estados), negativos icons3 (paginas), 100+ tecnica. */

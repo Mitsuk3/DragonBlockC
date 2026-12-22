@@ -27,12 +27,12 @@ public class TelaNave extends Screen {
         int onde = aqui(Minecraft.getInstance().world);
         for (int i = 0; i < PLANETAS.length; i++) {
             int d = i;
-            addButton(Botao.dbc(width / 2 - 75, meioY() - 26 + i * 21, 150, I18n.format("dragonblockc.lugar." + PLANETAS[i]), b -> {
+            addButton(Botao.dbc(width / 2 - 75, meioY() - 26 + i * 21, 150, 20, I18n.format("dragonblockc.lugar." + PLANETAS[i]), b -> {
                 Rede.CANAL.sendToServer(new PacoteViagem(d));
                 Minecraft.getInstance().displayGuiScreen(null);
             })).active = i != onde && onde >= 0;
         }
-        addButton(Botao.dbc(width / 2 - 75, meioY() + 38, 150, I18n.format("gui.cancel"), b -> onClose()));
+        addButton(Botao.dbc(width / 2 - 75, meioY() + 38, 150, 20, I18n.format("gui.cancel"), b -> onClose()));
     }
 
     @Override
@@ -43,10 +43,14 @@ public class TelaNave extends Screen {
         Gui.usar("spacepodgui01"); Gui.normal();
         Gui.inteira((width - w) / 2, 0, w, h);
         String t = title.getFormattedText();
-        font.drawStringWithShadow(t, width / 2f - font.getStringWidth(t) / 2f, h * 0.48f, 0xA0FFA0);
+        font.drawStringWithShadow(t, (width - w) / 2f + w * 0.27f, h * 0.36f, 0xA0FFA0);
         World m = Minecraft.getInstance().world;
         String aqui = aqui(m) < 0 ? "-" : I18n.format("dragonblockc.lugar." + PLANETAS[aqui(m)]);
-        font.drawStringWithShadow(aqui, (width - w) / 2f + w * 0.655f, h * 0.44f, 0x40FF60);
+        com.mojang.blaze3d.systems.RenderSystem.pushMatrix();
+        com.mojang.blaze3d.systems.RenderSystem.translatef((width - w) / 2f + w * 0.65f, h * 0.45f, 0);
+        com.mojang.blaze3d.systems.RenderSystem.scalef(h / 380f, h / 380f, 1);
+        font.drawStringWithShadow(aqui, 0, 0, 0x40FF60);
+        com.mojang.blaze3d.systems.RenderSystem.popMatrix();
         super.render(mx, my, parcial);
     }
 

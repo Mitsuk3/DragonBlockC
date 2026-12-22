@@ -49,7 +49,7 @@ public class EsferaBlock extends Block {
         if (mao != Hand.MAIN_HAND || !jogador.getHeldItem(mao).isEmpty()) return ActionResultType.PASS;
         if (!(mundo instanceof ServerWorld) || !(jogador instanceof ServerPlayerEntity)) return ActionResultType.SUCCESS;
         if (ehPedra()) {
-            jogador.sendStatusMessage(new StringTextComponent("Esta esfera virou pedra. Espere o poder dela voltar."), true);
+            jogador.sendStatusMessage(new net.minecraft.util.text.TranslationTextComponent("dragonblockc.esfera.pedra"), true);
             return ActionResultType.SUCCESS;
         }
         Map<Integer, BlockPos> achadas = new TreeMap<>();
@@ -60,7 +60,7 @@ public class EsferaBlock extends Block {
         if (achadas.size() < 7) {
             StringBuilder faltam = new StringBuilder();
             for (int n = 1; n <= 7; n++) if (!achadas.containsKey(n)) faltam.append(' ').append(n).append('★');
-            jogador.sendStatusMessage(new StringTextComponent("Reúna as 7 esferas aqui perto. Faltam:" + faltam), true);
+            jogador.sendStatusMessage(new net.minecraft.util.text.TranslationTextComponent("dragonblockc.esfera.faltam", faltam.toString()), true);
             return ActionResultType.SUCCESS;
         }
         DragaoEntity.invocar((ServerWorld) mundo, (ServerPlayerEntity) jogador, achadas.values(), ehNamek());

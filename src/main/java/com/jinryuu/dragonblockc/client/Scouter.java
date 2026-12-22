@@ -50,15 +50,15 @@ class Scouter {
         int cor = 0xFFE040;
         if (funcao == 3) { esferas(mc, f, cx, cy, larg, alt); return; }
         if (a == null) { centro(f, "---", cx, cy, cor); return; }
-        centro(f, f.trimStringToWidth(a.getDisplayName().getString(), larg / 4), cx, cy - 26, 0xFFFFFF);
+        centro(f, f.trimStringToWidth(a.getDisplayName().getString(), larg / 4), cx, alt / 4 - 2, 0xFFFFFF);
         double dx = a.getPosX() - mc.player.getPosX(), dz = a.getPosZ() - mc.player.getPosZ();
         if (funcao == 0) { seta(mc, dx, dz, a.getPosY() - mc.player.getPosY(), larg, alt); centro(f, Math.round(a.getDistance(mc.player)) + " m", cx, cy + 14, cor); return; }
         if (funcao == 1) { camada("tavolsag", 0xFFFFFF, 1, larg, alt); centro(f, String.format("%.1f m", a.getDistance(mc.player)), cx + larg / 24, cy, cor); return; }
         long poder = poder(a);
         boolean demais = poder > s.maximo();
         camada("battlepower", 0xFFFFFF, 1, larg, alt);
-        centro(f, demais ? net.minecraft.client.resources.I18n.format("dragonblockc.scouter.demais", Efeitos.curto(s.maximo())) : String.valueOf((long) (poder * (double) contando)), cx, cy + 6, demais ? 0xFF4040 : cor);
-        centro(f, Math.round(a.getHealth() / a.getMaxHealth() * 100) + "%", cx, cy + 18, 0xFFFFFF);
+        centro(f, demais ? net.minecraft.client.resources.I18n.format("dragonblockc.scouter.demais", Efeitos.curto(s.maximo())) : String.valueOf((long) (poder * (double) contando)), larg / 5, alt * 44 / 100, demais ? 0xFF4040 : cor);
+        centro(f, Math.round(a.getHealth() / a.getMaxHealth() * 100) + "%", larg / 5, alt * 44 / 100 + 11, 0xFFFFFF);
         if (demais && contando >= 1 && rachado == 0) { rachado = 200; mc.player.playSound(net.minecraft.util.SoundEvents.BLOCK_GLASS_BREAK, 0.6f, 1); }
     }
 

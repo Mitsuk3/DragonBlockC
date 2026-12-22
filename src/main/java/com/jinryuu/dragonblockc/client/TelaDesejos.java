@@ -15,7 +15,7 @@ import java.util.List;
 public class TelaDesejos extends Screen {
     private static final String[] CORES_ID = {"branca", "azul", "vermelha", "amarela", "verde", "roxa", "rosa", "laranja"};
     private static final int[] CORES = {0xFFFFFF, 0x30A0FF, 0xFF3030, 0xFFE030, 0x40FF50, 0xA040FF, 0xFF80C0, 0xFF9020};
-    private static final int LARGURA = 150, ALTURA = 20, ESPACO = 1, TOPO = 34;
+    private static final int LARGURA = 150, ALTURA = 17, ESPACO = 1, TOPO = 34;
     private final int entidade, restantes;
     private final boolean porunga;
     /** 0 lista de desejos, 1 cores, 2 mortos, 3 planetas. */
@@ -43,32 +43,32 @@ public class TelaDesejos extends Screen {
         if (escolhendoCor) {
             for (int i = 0; i < CORES.length; i++) {
                 final int cor = CORES[i];
-                addButton(Botao.dbc(x(i), y(i), LARGURA, I18n.format("dragonblockc.cor." + CORES_ID[i]), b -> pedir(Desejo.COR_AURA, cor, "")));
+                addButton(Botao.dbc(x(i), y(i), LARGURA, ALTURA, I18n.format("dragonblockc.cor." + CORES_ID[i]), b -> pedir(Desejo.COR_AURA, cor, "")));
             }
             linhas = (CORES.length + 1) / 2;
         } else if (etapa == 2) {
             int n = Math.min(14, mortos.size() / 2);
             for (int i = 0; i < n; i++) {
                 final String id = mortos.get(i * 2);
-                addButton(Botao.dbc(x(i), y(i), LARGURA, mortos.get(i * 2 + 1), b -> pedir(Desejo.REVIVER_OUTRO, 0, id)));
+                addButton(Botao.dbc(x(i), y(i), LARGURA, ALTURA, mortos.get(i * 2 + 1), b -> pedir(Desejo.REVIVER_OUTRO, 0, id)));
             }
             linhas = (n + 1) / 2;
         } else if (etapa == 3) {
             for (int i = 0; i < PLANETAS.length; i++) {
                 final int p = i;
-                addButton(Botao.dbc(x(i), y(i), LARGURA, I18n.format("dragonblockc.lugar." + PLANETAS[i]), b -> pedir(Desejo.PLANETA, p, "")));
+                addButton(Botao.dbc(x(i), y(i), LARGURA, ALTURA, I18n.format("dragonblockc.lugar." + PLANETAS[i]), b -> pedir(Desejo.PLANETA, p, "")));
             }
             linhas = 2;
         } else {
             List<Desejo> desejos = Desejo.lista(porunga);
             for (int i = 0; i < desejos.size(); i++) {
                 final Desejo d = desejos.get(i);
-                addButton(Botao.dbc(x(i), y(i), LARGURA, I18n.format("dragonblockc.desejo." + d.id), b -> escolher(d))).active = d != Desejo.REVIVER_OUTRO && d != Desejo.REVIVER_TODOS || !mortos.isEmpty();
+                addButton(Botao.dbc(x(i), y(i), LARGURA, ALTURA, I18n.format("dragonblockc.desejo." + d.id), b -> escolher(d))).active = d != Desejo.REVIVER_OUTRO && d != Desejo.REVIVER_TODOS || !mortos.isEmpty();
             }
             linhas = (desejos.size() + 1) / 2;
         }
         fundo = linhas;
-        addButton(Botao.dbc(width / 2 - LARGURA / 2, TOPO + linhas * (ALTURA + ESPACO) + 4, LARGURA,
+        addButton(Botao.dbc(width / 2 - LARGURA / 2, TOPO + linhas * (ALTURA + ESPACO) + 4, LARGURA, ALTURA,
                 I18n.format(etapa > 0 ? "gui.back" : "dragonblockc.desejo.depois"), b -> voltar()));
     }
 

@@ -251,8 +251,8 @@ public class Hud {
         String linha = pronto ? "\u00a7a" + I18n.format("dragonblockc.saga.pegue_premio") : passo < o.size() ? TelaSaga.frase(o.get(passo), s.getInt("conta"), false).replace("\u00a78", "\u00a7e") : "";
         // Onde se deve estar aparece junto, para ninguem ficar esperando no lugar errado.
         int y = 6 + (Minecraft.getInstance().player.getActivePotionEffects().isEmpty() ? 0 : 26);
-        String tit = f.trimStringToWidth(I18n.format(m.titulo), larg / 3);
-        f.drawStringWithShadow(tit, larg - f.getStringWidth(tit) - 5, y, 0xFFD040);
+        for (String l : f.listFormattedStringToWidth(I18n.format(m.titulo), Math.max(120, larg / 3))) { f.drawStringWithShadow(l, larg - f.getStringWidth(l) - 5, y, 0xFFD040); y += 10; }
+        y -= 10;
         for (String l : f.listFormattedStringToWidth(linha, Math.max(110, larg / 4))) { y += 10; f.drawStringWithShadow(l, larg - f.getStringWidth(l) - 5, y, 0xFFFFFF); }
     }
 }

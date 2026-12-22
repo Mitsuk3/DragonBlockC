@@ -67,7 +67,7 @@ public class LutadorEntity extends CreatureEntity {
             String id = opcoes[rand.nextInt(opcoes.length)];
             setSkin(id);
             String nome = Npcs.nomes().get(id);
-            if (nome != null) setCustomName(new StringTextComponent(nome));
+            if (nome != null) setCustomName(new net.minecraft.util.text.TranslationTextComponent("dragonblockc.npc." + id));
         }
         if ((motivo == SpawnReason.NATURAL || motivo == SpawnReason.CHUNK_GENERATION) && com.jinryuu.dragonblockc.mundo.ModMundos.ehAlem(mundo)) {
             hostil = true;
@@ -110,7 +110,7 @@ public class LutadorEntity extends CreatureEntity {
     public void vestir(String id) {
         setSkin(id);
         String nome = Npcs.nomes().get(id);
-        if (nome != null) setCustomName(new StringTextComponent(nome));
+        if (nome != null) setCustomName(new net.minecraft.util.text.TranslationTextComponent("dragonblockc.npc." + id));
     }
 
     @Override

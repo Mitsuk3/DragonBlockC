@@ -18,7 +18,7 @@ class Botao extends Button {
     static Botao aba(int x, int y, int w, String t, boolean aberta, IPressable p) { Botao b = new Botao(Estilo.ABA, x, y, w, 20, t, p); b.ligado = aberta; return b; }
     static Botao texto(int x, int y, String t, IPressable p) { return new Botao(Estilo.TEXTO, x, y, Minecraft.getInstance().fontRenderer.getStringWidth(t) + 2, 10, t, p); }
     /** Botoes vermelhos do DBC (dialogos, nave, desejos). */
-    static Botao dbc(int x, int y, int w, String t, IPressable p) { return new Botao(Estilo.DBC, x, y, w, 20, t, p); }
+    static Botao dbc(int x, int y, int w, int h, String t, IPressable p) { return new Botao(Estilo.DBC, x, y, w, h, t, p); }
 
     private static Botao icone(int x, int y, int w, int h, int u, int v, int passo, IPressable p) {
         Botao b = new Botao(Estilo.ICONE, x, y, w, h, "", p);

@@ -184,7 +184,7 @@ public class TelaEditorTecnica extends Screen {
         previa();
         Gui.janela("gui", x - 6, y() + 16, LARG + 12, linha(6) + 42 - y(), 256, 159);
         if (Ajustes.DICAS.get()) { // tutorial: o que decidir em cada aba
-            int dy = 2 + y() + 20;
+            int dy = y() + 23;
             for (String s : font.listFormattedStringToWidth(I18n.format(C + "dica." + ABAS[aba]), 112)) { font.drawStringWithShadow(s, x - 124, dy, 0xFFE890); dy += 9; }
         }
         switch (aba) {
@@ -229,7 +229,7 @@ public class TelaEditorTecnica extends Screen {
     private void previa() {
         int cx = x() - 67, base = y() + 128;
         pose = g.lancamento.ordinal();
-        InventoryScreen.drawEntityOnScreen(cx - 14, base, 42, -40, 0, Minecraft.getInstance().player);
+        InventoryScreen.drawEntityOnScreen(cx - 14, base, 33, -40, 0, Minecraft.getInstance().player);
 
         int carga = Math.max(20, g.preparo), ciclo = carga + 45, t = idade % ciclo;
         boolean solto = t >= carga;

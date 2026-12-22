@@ -313,8 +313,6 @@ public class Movimento {
             p.fallDistance = 0;
             if (p.isPassenger() || p.isSpectator() || !p.isAlive()) voar(p, false);
             else if (!p.abilities.allowFlying) permitirVoo(p); // troca de modo de jogo ou de mundo
-            // O servidor compara o deslocamento com esta velocidade: sem isto, voar acima de 10 blocos por tick seria recusado.
-            if (VOANDO.contains(p.getUniqueID())) p.setMotion(0, com.jinryuu.dragonblockc.Config.VOO_MAXIMO.get() + 4, 0);
         }
         if (p.ticksExisted % 10 == 0) velocidade(p);
     }
@@ -345,6 +343,23 @@ public class Movimento {
         if (!(e.getEntityLiving() instanceof ServerPlayerEntity)) return;
         ServerPlayerEntity p = (ServerPlayerEntity) e.getEntityLiving();
         if (CoreDados.racaEscolhida(p)) e.setDistance((float) (e.getDistance() - CoreRegras.efetivo(p, CoreRegras.CON) * 0.1));
+    }
+
+    /**
+     * O servidor compara o deslocamento com a velocidade que ele conhece e recusa mais de 10 blocos por tick. Entre um tick e outro, quando os
+     * pacotes de movimento sao lidos, quem voa recebe a velocidade permitida; durante o tick ela volta a zero, para nao virar empurrao.
+     */
+    @SubscribeEvent
+    public static void limiteDeVoo(TickEvent.ServerTickEvent e) {
+        net.minecraft.server.MinecraftServer s = net.minecraftforge.fml.server.ServerLifecycleHooks.getCurrentServer();
+        if (s == null || VOANDO.isEmpty()) return;
+        Vec3d v = e.phase == TickEvent.Phase.END ? new Vec3d(0, com.jinryuu.dragonblockc.Config.VOO_MAXIMO.get() + 4, 0) : Vec3d.ZERO;
+        for (ServerPlayerEntity p : s.getPlayerList().getPlayers()) if (VOANDO.contains(p.getUniqueID())) p.setMotion(v);
+    }
+
+    @SubscribeEvent(priority = EventPriority.HIGHEST)
+    public static void antesDoGolpe(LivingAttackEvent e) {
+        if (e.getEntityLiving() instanceof ServerPlayerEntity && VOANDO.contains(e.getEntityLiving().getUniqueID())) e.getEntityLiving().setMotion(Vec3d.ZERO);
     }
 
     /** Aviso para o cliente quando o golpe e anulado pela esquiva. */

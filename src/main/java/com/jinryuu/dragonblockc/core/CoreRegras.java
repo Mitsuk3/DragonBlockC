@@ -80,7 +80,7 @@ public class CoreRegras {
         aplicarVida(p);
         com.jinryuu.dragonblockc.cena.Cenas.onda(p, f);
         com.jinryuu.dragonblockc.ki.Pressao.estouro(p);
-        p.sendStatusMessage(new net.minecraft.util.text.TranslationTextComponent("dragonblockc.forma." + f.id), true);
+        if (!com.jinryuu.dragonblockc.cena.Cenas.emCena(p)) p.sendStatusMessage(new net.minecraft.util.text.TranslationTextComponent("dragonblockc.forma." + f.id), true);
         com.jinryuu.dragonblockc.rede.Rede.enviarVisual(p);
     }
 

@@ -30,7 +30,7 @@ class TelaFicha extends TelaDbc {
             PacoteComando.enviar(PacoteComando.Tipo.DIFICULDADE, (ficha().getInt("dif") + 1) % 4, 0);
             b.setMessage(t(S + "dificuldade." + (ficha().getInt("dif") + 1) % 4));
         }).dica(t(S + "dificuldade.ajuda")));
-        if (ficha().getInt("classe") < 0) for (int i = 0; i < 3; i++) { int c = i; addButton(Botao.texto(gl + 130 + (i % 2) * 58, gt + 114 + i / 2 * 10, t(S + "classe." + i), b -> PacoteComando.enviar(PacoteComando.Tipo.CLASSE, c, 0)).dica(t(S + "classe." + i + ".ajuda"))); }
+        if (ficha().getInt("classe") < 0) for (int i = 0; i < 3; i++) { int c = i; addButton(Botao.texto(gl + 140, gt + 88 + i * 12, t(S + "classe." + i), b -> PacoteComando.enviar(PacoteComando.Tipo.CLASSE, c, 0)).dica(t(S + "classe." + i + ".ajuda"))); }
         addButton(Botao.sinal(gl + 112, gt + 24, 'o', false, b -> Minecraft.getInstance().displayGuiScreen(new TelaPersonagem())).dica(t(S + "aparencia")));
     }
 
@@ -75,8 +75,8 @@ class TelaFicha extends TelaDbc {
         escrever("\u00a71" + t(S + "status"), d, y + 20);
         String[] r = {t(S + "golpe"), Efeitos.curto(s.golpe), t(S + "ki"), Efeitos.curto(s.espirito), t(S + "defesa"), String.format("%.0f%%", s.defesa * 100), t(S + "vida"), Efeitos.curto(s.vida),
                 t(S + "energia"), Efeitos.curto(ClienteEstado.kiMax), t(S + "vigor"), Efeitos.curto(ficha().getInt("vigM")), t(S + "velocidade"), Math.round(ClienteEstado.velocidade * 100) + "%", t(S + "gravidade"), Efeitos.curto(s.gravidade) + " G"};
-        for (int i = 0; i < 8; i++) escrever(r[i * 2] + ": \u00a78" + r[i * 2 + 1], d, y + 30 + i * 10);
-        if (c < 0) escrever("\u00a74" + t(S + "escolha_classe"), gl + 130, gt + 105 + 0);
+        for (int i = 0; i < (c < 0 ? 4 : 8); i++) escrever(r[i * 2] + ": \u00a78" + r[i * 2 + 1], d, y + 30 + i * 10);
+        if (c < 0) escrever("\u00a74" + t(S + "escolha_classe"), d, gt + 77);
         else escrever(t(S + "total") + ": \u00a78" + Efeitos.curto(total), d, y + 112);
         if (em(mx, my, d, y + 40, 118, 10)) dica = t(S + "ki.ajuda");
     }
