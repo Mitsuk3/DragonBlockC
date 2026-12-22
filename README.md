@@ -1,4 +1,4 @@
-# Dragon Block C - Port 1.15.2 (0.10.1: habilidades iguais as do original)
+# Dragon Block C - Port 1.15.2 (0.10.2: barras nas medidas do original)
 Mod unico. Original: JinRyuu (Dragon Block C, JRMCore, JBRA). Port para Minecraft 1.15.2 em portugues.
 
 > **Conferido no Minecraft 1.15.2 de verdade (22/12/2026, computador do GitHub):** compila; o servidor dedicado abre sem erro; todas as telas, barras, scouter, radar, janelas dos mestres, espacos extras, gravidade, receitas, desejos, nave e cenas abriram e foram olhadas em captura; voo com cliente e servidor na mesma posicao; construcoes e mestres no lugar.
@@ -49,6 +49,7 @@ Config (`dragonblockc-common.toml`, secao `equilibrio`): `ganhoTp`, `danoKi`, `c
 
 ### Limitacoes da etapa 10
 - O bioma rochoso do original nao existe na 1.15.2: valem montanhas, badlands e praia de pedra.
+- **0.10.2:** as barras de ki, vida e vigor seguem as medidas do JRMCore (kiBarHelper e renderBodyBar): posicao de cada peca, numeros, texto de BP, marca do poder liberado e icones de estado.
 - **0.10.1:** a pagina Habilidades mostra so o que o jogador sabe, com a habilidade racial na primeira linha. Precos em TP e Mente do JGConfigSkillsDBC; a Mente fica ocupada pelas habilidades. Personagem novo comeca so com a racial: ate pulo, dash, voo, Kaioken e fusao se aprendem com um mestre.
 - **0.10.1:** as formas sao liberadas pelo nivel da racial (SSJ no 1, Graus 2 e 3, Poder Total no 4, SSJ2 no 5, SSJ3 no 6, SSJ4 e divinas no 7), e nao mais pela soma de pontos. Personagens de versoes antigas mantem as formas e habilidades que ja alcancavam.
 - Do original, ainda faltam o Instinto Superior e o Deus da Destruicao como habilidades.
