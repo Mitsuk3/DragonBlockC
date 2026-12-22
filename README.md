@@ -1,5 +1,19 @@
-# Dragon Block C - Port 1.15.2 (Etapa 4: DBC + JRMCore + JBRA-Client integrados)
+# Dragon Block C - Port 1.15.2 (Etapa 5: Shenron, Porunga e desejos)
 Mod unico. Original: JinRyuu (Dragon Block C, JRMCore, JBRA). Port para Minecraft 1.15.2 em portugues.
+
+> **Ainda nao compilado nem testado em jogo.** O codigo foi conferido contra o fonte do Forge 1.15.x e mods 1.15.2 reais, mas a primeira compilacao e a do GitHub Actions.
+
+## Novo na etapa 5
+- **Invocar o dragao:** coloque as 7 esferas do mesmo tipo a ate 4 blocos umas das outras e clique em uma com a **mao vazia**. Esferas da Terra chamam **Shenron** (1 desejo); as de Namekusei chamam **Porunga** (3 desejos). Modelos, texturas e sons originais.
+- **Pedido:** clique direito no dragao abre a tela de desejos. So quem invocou pode pedir; ele espera 5 minutos.
+- **Desejos (itens e quantidades do original):** 3 diamantes, 3 chips tier 1, 5 cristais de Warenai, 3 Sementes dos Deuses, 1 fragmento de Katchin, 5 essencias de Janemba, clava pequena, cor da aura; Bastao Magico (so Shenron); Lanca Maligna (so Porunga).
+- **Depois do desejo:** as esferas viram pedra, se espalham num raio de 1000 blocos e voltam a brilhar apos 1 dia do jogo. O Radar ignora as de pedra.
+- **Mundo novo:** as 7 Esferas da Terra sao espalhadas sozinhas na primeira entrada (raio de 1000 do ponto de origem). Pode travar alguns segundos enquanto gera os chunks.
+- `/dbc esferas espalhar_namek [raio]` (admin), enquanto Namekusei nao existe.
+- **Corrigido da etapa 4:** pacote errado de `FMLJavaModLoadingContext`, retorno de `onBlockActivated` na Vagem de Cura, repositorio Maven antigo e acoes do GitHub desativadas.
+
+## Desejos originais que faltam
+Reviver (3 variantes: o port ainda nao tem alem-vida), reiniciar cores da forma final arcosiana, e jovem/crianca/velho (dependem do mod Years C).
 
 ## O que ja funciona (codigo)
 - **Core (JRMCore):** 6 racas, 6 atributos (forca, destreza, constituicao, vontade, mente, espirito) SEM LIMITE de pontos, TP, ki, liberacao de poder.
@@ -20,7 +34,7 @@ Mod unico. Original: JinRyuu (Dragon Block C, JRMCore, JBRA). Port para Minecraf
 
 ## Ainda NAO portado
 - **JBRA (modelo de jogador):** cabelo, cauda, auras e modelo corporal customizados (o JBRA e uma API de render do jogador).
-- Dimensoes (Namekusei, Reino Nulo), ~158 NPCs com modelo proprio (skins 128x64: Dragao, Porunga, Nimbus, chefes), Nuvem Voadora montavel, pedido de desejos (Shenron), GUI de criacao de personagem, mais tecnicas de ki.
+- Dimensoes (Namekusei, Reino Nulo), ~156 NPCs com modelo proprio (Nimbus, chefes), Nuvem Voadora montavel, GUI de criacao de personagem, mais tecnicas de ki.
 - Conjuntos de roupa sem icone original: vanity_d_0..7, zfighter3.
 
 ## Compilar

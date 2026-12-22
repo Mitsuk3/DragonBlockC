@@ -23,6 +23,7 @@ public class ClienteSetup {
         RenderTypeLookup.setRenderLayer(ModBlocks.NAMEK_LEAVES.get(), RenderType.getCutoutMipped());
         RenderTypeLookup.setRenderLayer(ModBlocks.YELLOW_CLOUD.get(), RenderType.getTranslucent());
         RenderingRegistry.registerEntityRenderingHandler(ModEntidades.LUTADOR.get(), LutadorRenderer::new);
+        RenderingRegistry.registerEntityRenderingHandler(ModEntidades.DRAGAO.get(), DragaoRenderer::new);
         Teclas.registrar();
     }
 

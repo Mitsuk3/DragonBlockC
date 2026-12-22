@@ -1,0 +1,5 @@
+{
+  "dragao.invocar": {"category": "neutral", "sounds": ["dragonblockc:dragao/makeone"]},
+  "dragao.conceder": {"category": "neutral", "sounds": ["dragonblockc:dragao/grant"]},
+  "dragao.partir": {"category": "neutral", "sounds": ["dragonblockc:dragao/fly"]}
+}

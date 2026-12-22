@@ -7,6 +7,7 @@ import net.minecraft.block.Block;
 import net.minecraft.block.BlockState;
 import net.minecraft.entity.player.PlayerEntity;
 import net.minecraft.entity.player.ServerPlayerEntity;
+import net.minecraft.util.ActionResultType;
 import net.minecraft.util.Hand;
 import net.minecraft.util.math.BlockPos;
 import net.minecraft.util.math.BlockRayTraceResult;
@@ -20,13 +21,13 @@ public class VagemCuraBlock extends Block {
     public VagemCuraBlock(Properties props) { super(props); }
 
     @Override
-    public boolean onBlockActivated(BlockState estado, World mundo, BlockPos pos, PlayerEntity jogador, Hand mao, BlockRayTraceResult hit) {
-        if (mundo.isRemote) return true;
+    public ActionResultType onBlockActivated(BlockState estado, World mundo, BlockPos pos, PlayerEntity jogador, Hand mao, BlockRayTraceResult hit) {
+        if (mundo.isRemote) return ActionResultType.SUCCESS;
         long agora = mundo.getGameTime();
         long libera = jogador.getPersistentData().getLong("vagemRecarga");
         if (agora < libera) {
             jogador.sendStatusMessage(new StringTextComponent("A Vagem de Cura está recarregando (" + ((libera - agora) / 20 + 1) + " s)."), true);
-            return true;
+            return ActionResultType.SUCCESS;
         }
         jogador.setHealth(jogador.getMaxHealth());
         jogador.getFoodStats().setFoodLevel(20);
@@ -35,6 +36,6 @@ public class VagemCuraBlock extends Block {
         jogador.getPersistentData().putLong("vagemRecarga", agora + RECARGA_TICKS);
         jogador.sendStatusMessage(new StringTextComponent("Vida, fome e ki restaurados!"), true);
         if (jogador instanceof ServerPlayerEntity) Rede.sincronizar((ServerPlayerEntity) jogador);
-        return true;
+        return ActionResultType.SUCCESS;
     }
 }

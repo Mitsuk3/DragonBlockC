@@ -16,6 +16,7 @@ public enum ModTiers implements IItemTier {
     Z_SWORD(3, 2000, 6.0f, 4.0f, 20, () -> Ingredient.fromItems(ModItems.DNOMAI_INGOT.get())),
     EVIL(2, 800, 6.0f, 3.0f, 12, () -> Ingredient.fromItems(ModItems.DLOG_INGOT.get())),
     DIMENSION(3, 2500, 6.0f, 5.0f, 20, () -> Ingredient.fromItems(ModItems.DNOMAI_INGOT.get())),
+    BASTAO(2, 2000, 6.0f, 4.0f, 18, () -> Ingredient.fromItems(ModItems.KATCHIN_SHARD.get())),
     CLAVA(0, 200, 2.0f, 1.0f, 8, () -> Ingredient.fromItems(ModItems.STRONG_FABRIC.get()));
 
     private final int nivel, usos, encantamento;

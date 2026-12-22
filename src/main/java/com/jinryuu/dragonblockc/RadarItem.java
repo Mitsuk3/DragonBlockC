@@ -29,12 +29,13 @@ public class RadarItem extends Item {
         BlockPos alvo = null;
         int estrelas = 0, dentro = 0;
         for (Map.Entry<Long, Integer> e : BolasDragaoDados.obter((ServerWorld) mundo).todas().entrySet()) {
+            if (BolasDragaoDados.ehPedra(e.getValue())) continue; // de pedra: sem sinal
             BlockPos p = BlockPos.fromLong(e.getKey());
             double dx = p.getX() - eu.getX(), dz = p.getZ() - eu.getZ();
             double dist = Math.sqrt(dx * dx + dz * dz);
             if (dist > RAIO) continue;
             dentro++;
-            if (dist < melhor) { melhor = dist; alvo = p; estrelas = e.getValue(); }
+            if (dist < melhor) { melhor = dist; alvo = p; estrelas = BolasDragaoDados.estrelas(e.getValue()); }
         }
         if (alvo == null) {
             jogador.sendStatusMessage(new StringTextComponent("Radar: nenhuma Esfera do Dragão em " + (int) RAIO + " m."), true);

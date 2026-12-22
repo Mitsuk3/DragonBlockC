@@ -86,6 +86,9 @@ public class ModItems {
     public static final RegistryObject<Item> DIMENSION_SWORD = espada("dimension_sword", ModTiers.DIMENSION, 4, -2.0f);
     public static final RegistryObject<Item> SMALL_CLUB = espada("small_club", ModTiers.CLAVA, 1, -2.6f);
 
+    public static final RegistryObject<Item> POWER_POLE = espada("power_pole", ModTiers.BASTAO, 3, -2.2f);
+    public static final RegistryObject<Item> ALIEN_CHIP_1 = simples("alien_chip_1");
+
     public static final RegistryObject<Item> KATANA_BLADE = simples("katana_blade");
     public static final RegistryObject<Item> KATANA_HILT = simples("katana_hilt");
     public static final RegistryObject<Item> BRAVE_SWORD_BLADE = simples("brave_sword_blade");

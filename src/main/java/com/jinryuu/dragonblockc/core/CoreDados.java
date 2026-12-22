@@ -34,6 +34,10 @@ public class CoreDados {
     public static int forma(PlayerEntity p) { return dados(p).contains("forma") ? dados(p).getInt("forma") : -1; }
     public static void setForma(PlayerEntity p, int o) { dados(p).putInt("forma", o); }
 
+    /** Cor RGB da aura escolhida num desejo, ou -1 se nunca foi escolhida. */
+    public static int corAura(PlayerEntity p) { return dados(p).contains("corAura") ? dados(p).getInt("corAura") : -1; }
+    public static void setCorAura(PlayerEntity p, int cor) { dados(p).putInt("corAura", cor & 0xFFFFFF); }
+
     public static long totalPontos(PlayerEntity p) {
         long s = 0;
         for (int i = 0; i < ATRIBUTOS.length; i++) s += attr(p, i);

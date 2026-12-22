@@ -4,16 +4,27 @@ jobs:
   build:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v3
-      - uses: actions/setup-java@v3
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
         with:
           distribution: temurin
           java-version: 8
-      - uses: gradle/gradle-build-action@v2
+      - name: Baixar Gradle 4.10.3
+        run: |
+          curl -fsSL -o gradle.zip https://services.gradle.org/distributions/gradle-4.10.3-bin.zip
+          unzip -q gradle.zip -d "$RUNNER_TEMP"
+      - name: Compilar
+        shell: bash
+        run: |
+          set -o pipefail
+          "$RUNNER_TEMP/gradle-4.10.3/bin/gradle" build --no-daemon --stacktrace 2>&1 | tee compilacao.log
+      - name: Guardar log
+        if: always()
+        uses: actions/upload-artifact@v4
         with:
-          gradle-version: 4.10.3
-          arguments: build
-      - uses: actions/upload-artifact@v3
+          name: log-da-compilacao
+          path: compilacao.log
+      - uses: actions/upload-artifact@v4
         with:
           name: DragonBlockC-jar
           path: build/libs/*.jar

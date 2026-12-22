@@ -17,7 +17,7 @@ public class ModEsferas {
     public static void carregar() {
         for (String tipo : TIPOS) {
             final boolean pedra = tipo.endsWith("_stone");
-            final RegistryObject<Block> bloco = ModBlocks.BLOCKS.register(tipo, () -> new EsferaBlock(
+            final RegistryObject<Block> bloco = ModBlocks.BLOCKS.register(tipo, () -> new EsferaBlock(tipo,
                     Block.Properties.create(Material.ROCK).hardnessAndResistance(3.0f, 1200.0f)
                             .sound(SoundType.STONE).lightValue(pedra ? 0 : 7)));
             BLOCOS.put(tipo, bloco);

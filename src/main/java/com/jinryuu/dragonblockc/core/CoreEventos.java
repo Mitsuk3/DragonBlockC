@@ -64,8 +64,9 @@ public class CoreEventos {
         if (carregando) {
             double taxa = 0.025 * (1 + Math.max(0, CoreRegras.efetivo(p, CoreRegras.MEN) - 5) * 0.01);
             ki = Math.min(max, ki + Math.max(1, (long) (max * taxa)));
-            mundo.spawnParticle(ParticleTypes.END_ROD, p.getPosition().getX() + 0.5, p.getPosition().getY() + 1.0,
-                    p.getPosition().getZ() + 0.5, 6, 0.4, 0.8, 0.4, 0.02);
+            int cor = CoreDados.corAura(p);
+            if (cor >= 0) aura(mundo, p, cor);
+            else mundo.spawnParticle(ParticleTypes.END_ROD, p.getPosX(), p.getPosY() + 1.0, p.getPosZ(), 6, 0.4, 0.8, 0.4, 0.02);
         } else if (forma != null) {
             long gasto = Math.max(1, (long) (max * forma.consumo / 100.0 * 0.5));
             if (ki <= gasto) {
@@ -83,12 +84,13 @@ public class CoreEventos {
         CoreDados.setKi(p, ki);
 
         forma = CoreRegras.forma(p);
-        if (forma != null) {  // aura colorida
-            float r = ((forma.cor >> 16) & 0xFF) / 255f, g = ((forma.cor >> 8) & 0xFF) / 255f, b = (forma.cor & 0xFF) / 255f;
-            mundo.spawnParticle(new RedstoneParticleData(r, g, b, 1.5f), p.getPosition().getX() + 0.5, p.getPosition().getY() + 1.0,
-                    p.getPosition().getZ() + 0.5, 8, 0.4, 0.9, 0.4, 0.0);
-        }
+        if (forma != null) aura(mundo, p, forma.cor);
         Rede.sincronizar(p);
+    }
+
+    private static void aura(ServerWorld mundo, ServerPlayerEntity p, int cor) {
+        float r = ((cor >> 16) & 0xFF) / 255f, g = ((cor >> 8) & 0xFF) / 255f, b = (cor & 0xFF) / 255f;
+        mundo.spawnParticle(new RedstoneParticleData(r, g, b, 1.5f), p.getPosX(), p.getPosY() + 1.0, p.getPosZ(), 8, 0.4, 0.9, 0.4, 0.0);
     }
 
     @SubscribeEvent

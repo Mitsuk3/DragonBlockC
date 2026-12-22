@@ -14,7 +14,7 @@ import net.minecraftforge.fml.DistExecutor;
 import net.minecraftforge.fml.common.Mod;
 import net.minecraftforge.fml.event.lifecycle.FMLCommonSetupEvent;
 import net.minecraftforge.fml.event.server.FMLServerStartingEvent;
-import net.minecraftforge.fml.javafml.FMLJavaModLoadingContext;
+import net.minecraftforge.fml.javafmlmod.FMLJavaModLoadingContext;
 
 /**
  * Dragon Block C 1.15.2: mod unico que integra o DBC, o JRMCore (core: racas, atributos, ki, TP)
@@ -39,6 +39,7 @@ public class DragonBlockC {
         ModBlocks.BLOCKS.register(bus);
         ModItems.ITEMS.register(bus);
         ModEntidades.ENTIDADES.register(bus);
+        ModSons.SONS.register(bus);
         bus.addListener(this::comum);
         DistExecutor.runWhenOn(Dist.CLIENT, () -> () -> ClienteSetup.registrar(bus));
         MinecraftForge.EVENT_BUS.register(this);
