@@ -1,30 +1,56 @@
-name: Compilar mod
-on: [push, workflow_dispatch]
+name: Teste no jogo
+on: [push]
 jobs:
-  build:
+  teste:
     runs-on: ubuntu-latest
+    timeout-minutes: 40
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-java@v4
+        with: { distribution: temurin, java-version: 8 }
+      - uses: actions/cache@v4
         with:
-          distribution: temurin
-          java-version: 8
-      - name: Baixar Gradle 4.10.3
+          path: ~/.gradle
+          key: gradle-teste-1
+      - name: Preparar
         run: |
           curl -fsSL -o gradle.zip https://services.gradle.org/distributions/gradle-4.10.3-bin.zip
           unzip -q gradle.zip -d "$RUNNER_TEMP"
+          sudo apt-get update -qq; sudo apt-get install -y -qq xvfb libgl1-mesa-dri libglx-mesa0 imagemagick >/dev/null
       - name: Compilar
         shell: bash
         run: |
           set -o pipefail
-          "$RUNNER_TEMP/gradle-4.10.3/bin/gradle" build --no-daemon --stacktrace 2>&1 | tee compilacao.log
-      - name: Guardar log
+          "$RUNNER_TEMP/gradle-4.10.3/bin/gradle" build -Pteste --no-daemon 2>&1 | grep -v "^Download" | tail -300
+      - name: Assinaturas
+        if: hashFiles('pedir_api') != ''
+        shell: bash
+        run: |
+          J=$(find ~/.gradle -name "forge-1.15.2-31.2.0_mapped*.jar" | grep -v sources | head -1); echo "$J"
+          mkdir -p api && cd api && unzip -q "$J" 'net/minecraft/*' 'net/minecraftforge/*' 'com/mojang/blaze3d/*' && find . -name "*.class" > ../l.txt
+          split -l 400 ../l.txt ../p_; for f in ../p_*; do javap -protected $(sed 's/\$/\\$/g' $f | tr '\n' ' ' | sed 's/\\\$/$/g'); done > ../api.txt 2>/dev/null; cd ..; wc api.txt
+          xz -9 -k api.txt; echo "ARQ-INICIO api"; base64 -w 1000 api.txt.xz; echo "ARQ-FIM"
+      - name: Servidor
+        if: hashFiles('sem_servidor') == ''
+        shell: bash
+        run: |
+          mkdir -p run; echo "eula=true" > run/eula.txt; printf 'online-mode=false\nlevel-type=flat\n' > run/server.properties
+          (sleep 100; for i in $(seq 40); do grep -q 'Done (' servidor.log && break; sleep 5; done; echo "jrmc"; sleep 5; echo stop; sleep 20) | timeout 420 "$RUNNER_TEMP/gradle-4.10.3/bin/gradle" runServer -Pteste --no-daemon > servidor.log 2>&1 || true
+          grep -E "ERROR|FATAL|Exception|Done \(|dragonblockc" servidor.log | grep -v "FileNotFound.*ops" | head -80
+          rm -rf run/world run/crash-reports
+      - name: Cliente
+        shell: bash
+        run: |
+          mkdir -p run; printf 'pauseOnLostFocus:false\nguiScale:2\nrenderDistance:6\nsoundCategory_master:0.0\ntutorialStep:none\nmaxFps:60\nskipMultiplayerWarning:true\nfancyGraphics:true\nao:2\n' > run/options.txt
+          export LIBGL_ALWAYS_SOFTWARE=1
+          timeout 1200 xvfb-run -a -s "-screen 0 1280x720x24" "$RUNNER_TEMP/gradle-4.10.3/bin/gradle" runClient -Pteste --no-daemon > cliente.log 2>&1 || true
+          grep -nE "TESTE" cliente.log | cut -c1-400 | head -400
+          echo "=== erros"; grep -nE "ERROR|FATAL|WARN.*dragonblockc|Exception|Caused by|at com.jinryuu" cliente.log | grep -vE "OpenAL|Narrator|realms|Realms" | cut -c1-300 | head -150
+          for f in run/crash-reports/*; do [ -f "$f" ] && head -60 "$f"; done
+      - name: Capturas
         if: always()
-        uses: actions/upload-artifact@v4
-        with:
-          name: log-da-compilacao
-          path: compilacao.log
-      - uses: actions/upload-artifact@v4
-        with:
-          name: DragonBlockC-jar
-          path: build/libs/*.jar
+        shell: bash
+        run: |
+          cd run/capturas 2>/dev/null || exit 0
+          for f in *.png; do convert "$f" -quality 72 "${f%.png}.jpg"; done
+          tar cf ../c.tar *.jpg; echo "ARQ-INICIO capturas"; base64 -w 1000 ../c.tar; echo "ARQ-FIM"

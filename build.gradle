@@ -42,3 +42,4 @@ jar {
         attributes(["Specification-Title": "dragonblockc", "Implementation-Version": "${version}"])
     }
 }
+if (project.hasProperty('teste')) sourceSets.main.java.srcDir 'teste/java'
