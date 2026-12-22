@@ -74,6 +74,7 @@ public class Fusao {
         if (!CoreDados.racaEscolhida(p) || ocupado(p)) return;
         LivingEntity alvo = Racas.naMira(p, 5);
         if (alvo instanceof LutadorEntity && CoreDados.raca(p) == Raca.NAMEKUSEIJIN.ordinal()) { comMorador(p, (LutadorEntity) alvo); return; }
+        if (Habilidade.FUSAO.nivel(p) == 0 && p.getHeldItemMainhand().getItem() != ModItems.POTARA.get()) { aviso(p, "dragonblockc.hab.falta"); return; }
         if (!(alvo instanceof ServerPlayerEntity)) { aviso(p, "dragonblockc.fusao.ninguem"); return; }
         ServerPlayerEntity b = (ServerPlayerEntity) alvo;
         if (!CoreDados.racaEscolhida(b) || ocupado(b)) { aviso(p, "dragonblockc.fusao.ocupado"); return; }

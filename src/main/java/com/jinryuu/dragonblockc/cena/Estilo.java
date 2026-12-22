@@ -33,7 +33,7 @@ public enum Estilo {
 
     public static Estilo de(Forma f) {
         switch (f) {
-            case SSJ: case SSJ2: case POTENCIAL: return RAIOS;
+            case SSJ: case SSJ_G2: case SSJ_G3: case SSJ_TOTAL: case SSJ2: case POTENCIAL: return RAIOS;
             case SSJ3: case SSJ4: case KI_TOTAL: case ARCO_100: case MAJIN_ABSOLUTO: case ANDROIDE_FUSAO: return TERREMOTO;
             case SSJ_GOD: case SSJ_BLUE: case MISTICO: case DIVINO_HUMANO: case ARCO_DOURADA: case MAJIN_DIVINO: case KAIO_RITUAL: case KAIO_LUZ: case KAIO_ROSE: return DIVINO;
             case OOZARU: case OOZARU_DOURADO: return LUA;

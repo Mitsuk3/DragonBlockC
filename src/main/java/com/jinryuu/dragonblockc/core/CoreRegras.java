@@ -34,25 +34,32 @@ public class CoreRegras {
         if (CoreDados.raca(p) < 0) { aviso(p, "dragonblockc.forma.sem_raca"); return; }
         Forma atual = forma(p);
         int idx = atual == null ? -1 : lista.indexOf(atual);
-        while (idx + 1 < lista.size() && !lista.get(idx + 1).liberada(p)) idx++; // o SSJ4 exige ter dominado o Oozaru dourado
-        if (idx + 1 >= lista.size()) { aviso(p, "dragonblockc.forma.maxima"); return; }
-        Forma prox = lista.get(idx + 1);
+        Forma prox = null, trancada = null;
+        for (int i = idx + 1; i < lista.size() && prox == null; i++) {
+            Forma f = lista.get(i);
+            if (f.escada(p)) prox = f; // o SSJ4 exige ter dominado o Oozaru dourado
+            else if (trancada == null && f != Forma.KAIOKEN && f != Forma.MISTICO && f.falta(h -> h.nivel(p)) != null) trancada = f;
+        }
         if (atual != null && atual.oozaru()) { // do Oozaru so se sobe do dourado, sob controle, direto para o SSJ4
             if (atual != Forma.OOZARU_DOURADO || !Oozaru.controla(p)) { aviso(p, "dragonblockc.oozaru.descontrole"); return; }
-            prox = Forma.SSJ4;
+            prox = Forma.SSJ4.liberada(p) ? Forma.SSJ4 : null;
+            trancada = Forma.SSJ4;
         }
-        long total = CoreDados.totalPontos(p);
-        if (total < prox.limiar) {
-            aviso(p, "dragonblockc.forma.fraco", prox.limiar, total);
-            return;
-        }
-        entrar(p, prox);
+        if (prox != null) entrar(p, prox); else if (trancada != null) trancada(p, trancada); else aviso(p, "dragonblockc.forma.maxima");
+    }
+
+    /** Diz qual habilidade falta evoluir. */
+    private static void trancada(ServerPlayerEntity p, Forma f) {
+        Habilidade h = f.falta(x -> x.nivel(p));
+        if (h == null) { aviso(p, "dragonblockc.forma.oozaru_antes"); return; }
+        aviso(p, "dragonblockc.forma.trancada", new net.minecraft.util.text.TranslationTextComponent("dragonblockc.forma." + f.id),
+                new net.minecraft.util.text.TranslationTextComponent(h.chave(CoreDados.raca(p))), f.nivelDe(h));
     }
 
     /** Escolha direta no menu de acoes. A propria forma, ou -1, volta a base. */
     public static void escolherForma(ServerPlayerEntity p, int o) {
         Forma f = Forma.porOrdinal(o), atual = forma(p);
-        if (atual != null && atual.oozaru()) { if (f == Forma.SSJ4 && atual == Forma.OOZARU_DOURADO && Oozaru.controla(p)) entrar(p, f); else descerForma(p); return; }
+        if (atual != null && atual.oozaru()) { if (f == Forma.SSJ4 && atual == Forma.OOZARU_DOURADO && Oozaru.controla(p) && f.liberada(p)) entrar(p, f); else descerForma(p); return; }
         if (f == null || f == atual) {
             if (atual == null) return;
             CoreDados.setForma(p, -1);
@@ -61,8 +68,8 @@ public class CoreRegras {
             com.jinryuu.dragonblockc.rede.Rede.enviarVisual(p);
             return;
         }
-        if (!Forma.da(Raca.porIndice(CoreDados.raca(p))).contains(f) || !f.liberada(p)) return;
-        if (CoreDados.totalPontos(p) < f.limiar) { aviso(p, "dragonblockc.forma.fraco", f.limiar, CoreDados.totalPontos(p)); return; }
+        if (!Forma.da(Raca.porIndice(CoreDados.raca(p))).contains(f)) return;
+        if (!f.liberada(p)) { trancada(p, f); return; }
         entrar(p, f);
     }
 
@@ -90,7 +97,7 @@ public class CoreRegras {
         if (atual.oozaru() && !Oozaru.controla(p)) { aviso(p, "dragonblockc.oozaru.descontrole"); return; }
         java.util.List<Forma> lista = Forma.da(Raca.porIndice(CoreDados.raca(p)));
         int idx = lista.indexOf(atual);
-        while (idx > 0 && !lista.get(idx - 1).liberada(p)) idx--;
+        while (idx > 0 && !lista.get(idx - 1).escada(p)) idx--;
         CoreDados.setForma(p, idx <= 0 ? -1 : lista.get(idx - 1).ordinal());
         aplicarVida(p);
         aviso(p, idx <= 0 ? "dragonblockc.forma.base" : "dragonblockc.forma.reduzida");

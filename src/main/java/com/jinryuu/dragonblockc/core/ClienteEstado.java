@@ -19,7 +19,8 @@ public class ClienteEstado {
     public static com.jinryuu.dragonblockc.rede.PacoteStatus status;
     /** Ficha enviada pelo servidor (ver Ficha.paraCliente). */
     public static net.minecraft.nbt.CompoundNBT ficha = new net.minecraft.nbt.CompoundNBT();
-    public static int hab(Habilidade h) { byte[] b = ficha.getByteArray("hab"); return h.ordinal() < b.length ? b[h.ordinal()] : h.inicial; }
+    public static int hab(Habilidade h) { byte[] b = ficha.getByteArray("hab"); return h.ordinal() < b.length ? b[h.ordinal()] : 0; }
+    public static long menteLivre() { return ficha.getLong("mente") - Habilidade.menteUsada(raca, ClienteEstado::hab); }
     public static boolean op(int bit) { return (ficha.getInt("op") >> bit & 1) != 0; }
     public static final Map<UUID, Visual> VISUAIS = new HashMap<>();
 

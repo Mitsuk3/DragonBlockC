@@ -17,7 +17,7 @@ public class CoreDados {
 
     public static boolean racaEscolhida(PlayerEntity p) { return dados(p).contains("raca"); }
     public static int raca(PlayerEntity p) { return racaEscolhida(p) ? dados(p).getInt("raca") : -1; }
-    public static void setRaca(PlayerEntity p, int r) { dados(p).putInt("raca", r); }
+    public static void setRaca(PlayerEntity p, int r) { Habilidade.arrumar(p); dados(p).putInt("raca", r); }
 
     public static long attr(PlayerEntity p, int i) { return dados(p).getLong("attr" + i); }
     public static void setAttr(PlayerEntity p, int i, long v) { dados(p).putLong("attr" + i, Math.max(0, v)); }
